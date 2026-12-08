@@ -6,13 +6,15 @@ Shared evaluation code, used by every model in src/models/.
 - Same 5-fold stratified CV for every model -> fair comparison
 - Prints and saves the results table to results/<model_name>.csv
 """
+import argparse
 import os
 
 import numpy as np
 import pandas as pd
 from sklearn.metrics import confusion_matrix, fbeta_score, make_scorer
-from sklearn.model_selection import (StratifiedKFold, cross_val_predict,
-                                     cross_validate, learning_curve)
+from sklearn.model_selection import (GridSearchCV, StratifiedKFold,
+                                     cross_val_predict, cross_validate,
+                                     learning_curve)
 
 DATA = "data/labeled.csv"
 SEED = 0
@@ -76,7 +78,30 @@ def evaluate(make_model, model_name):
     path = f"results/{model_name}.csv"
     table.to_csv(path, index=False)
     print(f"\nSaved to {path}")
+
+    # For tuned models: show the hyperparameters chosen on all 200 papers
+    model = make_model()
+    if isinstance(model, GridSearchCV):
+        model.fit(build_text(df, with_extra=True), y)
+        print("Best hyperparameters:", model.best_params_)
+    print()
     return table
+
+
+def tuned(make_model, param_grid, metric="pr_auc"):
+    """Wraps a model in a hyperparameter search (nested cross-validation).
+
+    Inside each of the 5 training parts (160 papers), GridSearchCV tries every
+    combination of param_grid with 3 inner folds and keeps the best one
+    (by PR-AUC by default). The 40 test papers are never used to choose.
+    Returns a new make_model function, usable with evaluate().
+    """
+    inner_cv = StratifiedKFold(n_splits=3, shuffle=True, random_state=SEED)
+
+    def make_tuned_model():
+        return GridSearchCV(make_model(), param_grid, cv=inner_cv,
+                            scoring=METRICS[metric], n_jobs=-1)
+    return make_tuned_model
 
 
 def evaluate_learning_curve(make_model, model_name, with_extra=True,
@@ -106,3 +131,24 @@ def evaluate_learning_curve(make_model, model_name, with_extra=True,
     table.to_csv(path, index=False)
     print(f"\nSaved to {path}")
     return table
+
+
+def run(make_model, param_grid, model_name):
+    """Entry point used by every model file.
+
+    python -m src.models.<file>                    -> normal version + learning curve
+    python -m src.models.<file> --tuned            -> tuned version only
+    python -m src.models.<file> --tuned --metric f2 -> tuned, maximizing F2
+    """
+    p = argparse.ArgumentParser()
+    p.add_argument("--tuned", action="store_true",
+                   help="run the hyperparameter search instead of the normal model")
+    p.add_argument("--metric", default="pr_auc", choices=list(METRICS),
+                   help="metric maximized by the search (default: pr_auc)")
+    args = p.parse_args()
+
+    if args.tuned:
+        evaluate(tuned(make_model, param_grid, args.metric), f"{model_name}_tuned")
+    else:
+        evaluate(make_model, model_name)
+        evaluate_learning_curve(make_model, model_name)

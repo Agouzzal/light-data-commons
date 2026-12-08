@@ -1,0 +1,3 @@
+input,recall,precision,f1,f2,pr_auc,accuracy
+title+abstract,0.73 ± 0.12,0.67 ± 0.06,0.70 ± 0.08,0.72 ± 0.10,0.78 ± 0.04,0.68 ± 0.06
+title+abstract+affiliations+mesh,0.79 ± 0.06,0.74 ± 0.05,0.77 ± 0.06,0.78 ± 0.06,0.84 ± 0.05,0.76 ± 0.05
