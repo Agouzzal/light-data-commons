@@ -257,17 +257,23 @@ def _smoke_test_encoder():
     print("SPECTER2 encoder smoke test: OK")
 
 
-if __name__ == "__main__":
-    # The lookup check needs the cache (Level 1 calls transform), so it cannot
-    # run before the cache exists. Order:
-    #   cache present: sanity check first (fails fast on a stale cache,
-    #                  before any CV work)
-    #   cache absent : encoder smoke test (fails fast, before the long
-    #                  embedding), build the cache, then sanity check
-    if os.path.exists(EMB_PATH) and os.path.exists(INDEX_PATH):
-        _sanity_check_lookup()
-    else:
+def prepare_cache():
+    """Makes sure the SPECTER2 cache exists and is valid. Call before run().
+
+    The lookup check needs the cache (Level 1 calls transform), so it cannot
+    run before the cache exists. Order:
+      cache present: sanity check first (fails fast on a stale cache,
+                     before any CV work)
+      cache absent : encoder smoke test (fails fast, before the long
+                     embedding), build the cache, then sanity check
+    Shared by every model built on SPECTER2 embeddings.
+    """
+    if not (os.path.exists(EMB_PATH) and os.path.exists(INDEX_PATH)):
         _smoke_test_encoder()
         ensure_cache()
-        _sanity_check_lookup()
+    _sanity_check_lookup()
+
+
+if __name__ == "__main__":
+    prepare_cache()
     run(make_model, PARAM_GRID, "rf_specter2")
