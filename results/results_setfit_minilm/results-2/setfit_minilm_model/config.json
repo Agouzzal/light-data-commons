@@ -1,0 +1,14 @@
+{
+  "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "max_seq_length": 256,
+  "input": "title + ' ' + abstract",
+  "num_iterations": 5,
+  "body_lr": 5e-05,
+  "C": 10.0,
+  "score": "head.decision_function(body.encode(texts))",
+  "recall_thresholds": {
+    "0.9": -1.8773771678886957,
+    "0.95": -2.478906219986661,
+    "0.98": -3.208972080194517
+  }
+}

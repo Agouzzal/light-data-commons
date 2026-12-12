@@ -1,0 +1,394 @@
+"""
+SetFit: contrastive fine-tuning of a Sentence Transformer + logistic head.
+
+Question: can a semantic model FINE-TUNED on our 200 labeled papers beat
+TF-IDF and frozen SPECTER2?
+
+How SetFit works
+----------------
+1. Contrastive step: pairs of training papers are generated (same label ->
+   "similar", different labels -> "dissimilar") and the Sentence Transformer
+   is fine-tuned so that its embeddings pull similar pairs together and push
+   dissimilar pairs apart (cosine similarity loss).
+2. Head: a logistic regression is trained on the fine-tuned embeddings.
+
+Pre-trained model: sentence-transformers/all-MiniLM-L6-v2
+- English, contrastively pre-trained on ~1B sentence pairs, INCLUDING
+  title<->abstract pairs from scientific papers (S2ORC): close to our input.
+- Small (22M parameters, 6 layers) -> the nested CV fits on a laptop.
+  BAAI/bge-small-en-v1.5 (512 tokens) was tried first and ran ~150x slower
+  on the 8 GB Mac used here (memory swapping): not usable for nested CV.
+- Limit: 256 tokens max. Median title+abstract = ~440 tokens, so the end of
+  the abstract (results/conclusion) is cut. Methods (where the country and
+  the data source usually are) start at ~25 % of the text, so they are
+  mostly kept.
+
+Input: "title abstract" = build_text(df, with_extra=False), i.e. EXACTLY the
+"title+abstract" input of the TF-IDF models.
+
+Evaluation protocol (no leakage)
+--------------------------------
+Same 5 outer folds (evaluation.CV) and same metrics as every other model.
+In each outer fold, ONLY the 160 training papers are used to:
+- generate the contrastive pairs and fine-tune the body,
+- choose the hyperparameters (inner 3-fold CV = same inner CV as
+  evaluation.tuned(), maximizing PR-AUC like the other tuned models),
+- choose the decision thresholds for the 90/95/98 % recall targets
+  (inner out-of-fold scores, see src/recall_targets.py).
+The 40 test papers are only scored once, at the end.
+
+Reported models (all on the same folds):
+- setfit_minilm        : fixed hyperparameters (DEFAULT below)
+- setfit_minilm_tuned  : hyperparameters chosen by the inner CV
+- minilm_frozen_tuned  : ablation, NO contrastive step (pre-trained MiniLM
+                         embeddings + logistic head, C tuned the same way).
+                         The difference with setfit_minilm_tuned is the effect
+                         of fine-tuning.
+
+Run from the repo root (~2.5 h on an 8 GB M-series Mac):
+    python -m src.models.setfit_minilm               (everything)
+    python -m src.models.setfit_minilm --skip-lc     (no learning curve)
+    python -m src.models.setfit_minilm --skip-final  (no final model saved)
+Outer folds are checkpointed in results/setfit_minilm_cv/: an interrupted run
+resumes where it stopped (delete the folder to start from scratch).
+"""
+import argparse
+import gc
+import json
+import os
+import tempfile
+from collections import Counter
+
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.base import BaseEstimator, ClassifierMixin
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (accuracy_score, average_precision_score,
+                             confusion_matrix, f1_score, fbeta_score,
+                             precision_score, recall_score)
+from sklearn.model_selection import learning_curve
+
+from src.evaluation import CV, METRICS, SEED, build_text, load_data
+from src.recall_targets import (INNER_CV, TARGETS, summarize,
+                                threshold_for_recall)
+
+MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+MAX_SEQ_LENGTH = 256
+BATCH_SIZE = 16          # 8 GB of shared memory: 16 pairs x 256 tokens is safe
+NAME = "setfit_minilm"
+CKPT_DIR = f"results/{NAME}_cv"
+MODEL_DIR = f"results/{NAME}_model"
+
+# Hand-fixed version: SetFit's default learning rate, sklearn's default C.
+# num_iterations = number of (positive, negative) pairs generated per paper.
+DEFAULT = {"num_iterations": 15, "body_lr": 2e-5, "C": 1.0}
+
+# Small grid (small dataset, every body config = a full fine-tuning):
+# 2 x 2 body configs, x 4 head C (cheap: the head is refitted on the same
+# embeddings) = 16 combinations. DEFAULT is one of them.
+BODY_GRID = [{"num_iterations": n, "body_lr": lr}
+             for n in (5, 15) for lr in (2e-5, 5e-5)]
+HEAD_C = [0.1, 1.0, 10.0, 100.0]
+FROZEN = {"num_iterations": 0, "body_lr": 0.0}   # ablation: no fine-tuning
+
+
+# ---------------------------------------------------------------------------
+# Training blocks
+# ---------------------------------------------------------------------------
+def _free_memory():
+    gc.collect()
+    try:
+        import torch
+        if torch.backends.mps.is_available():
+            torch.mps.empty_cache()
+    except ImportError:
+        pass
+
+
+def train_body(texts, labels, num_iterations, body_lr, seed=SEED):
+    """Fresh pre-trained MiniLM, contrastively fine-tuned on (texts, labels).
+
+    Pairs are generated by SetFit from (texts, labels) ONLY: call it with
+    training papers only. num_iterations=0 returns the frozen model.
+    """
+    from setfit import SetFitModel, Trainer, TrainingArguments
+    from transformers import set_seed
+
+    set_seed(seed)   # pair sampling + weight updates reproducible
+    model = SetFitModel.from_pretrained(MODEL_NAME)
+    model.model_body.max_seq_length = MAX_SEQ_LENGTH
+    if num_iterations > 0:
+        # No intermediate checkpoints (SetFit writes ./checkpoints by default)
+        with tempfile.TemporaryDirectory() as tmp:
+            args = TrainingArguments(output_dir=tmp, save_strategy="no",
+                                     batch_size=BATCH_SIZE, num_epochs=1,
+                                     num_iterations=num_iterations,
+                                     body_learning_rate=body_lr, seed=seed,
+                                     report_to="none", show_progress_bar=False)
+            Trainer(model=model, args=args).train_embeddings(
+                list(texts), [int(v) for v in labels], args=args)
+    return model.model_body
+
+
+def encode(body, texts):
+    return body.encode(list(texts), batch_size=32, convert_to_numpy=True,
+                       show_progress_bar=False)
+
+
+def fit_head(emb, y, C):
+    return LogisticRegression(C=C, max_iter=5000).fit(emb, y)
+
+
+class SetFitClassifier(BaseEstimator, ClassifierMixin):
+    """sklearn wrapper (used for the learning curve: same code as the others)."""
+
+    def __init__(self, num_iterations=15, body_lr=2e-5, C=1.0, seed=SEED):
+        self.num_iterations = num_iterations
+        self.body_lr = body_lr
+        self.C = C
+        self.seed = seed
+
+    def fit(self, X, y):
+        _free_memory()
+        self.body_ = train_body(X, y, self.num_iterations, self.body_lr,
+                                self.seed)
+        self.head_ = fit_head(encode(self.body_, X), y, self.C)
+        self.classes_ = self.head_.classes_
+        return self
+
+    def decision_function(self, X):
+        return self.head_.decision_function(encode(self.body_, X))
+
+    def predict_proba(self, X):
+        return self.head_.predict_proba(encode(self.body_, X))
+
+    def predict(self, X):
+        return self.head_.predict(encode(self.body_, X))
+
+
+# ---------------------------------------------------------------------------
+# Nested CV
+# ---------------------------------------------------------------------------
+def _key(body_cfg, C):
+    return f"it={body_cfg['num_iterations']}|lr={body_cfg['body_lr']:g}|C={C:g}"
+
+
+def inner_search(X_tr, y_tr, body_configs):
+    """Inner 3-fold CV on the training papers only.
+
+    Returns {key: {"cfg", "pr_auc" (mean over inner folds), "oof" (inner
+    out-of-fold decision scores, used to choose recall thresholds)}}.
+    """
+    res = {}
+    for body_cfg in body_configs:
+        oof = {C: np.empty(len(y_tr)) for C in HEAD_C}
+        fold_ap = {C: [] for C in HEAD_C}
+        for itr, ite in INNER_CV.split(X_tr, y_tr):
+            body = train_body(X_tr.iloc[itr], y_tr[itr], **body_cfg)
+            e_tr, e_te = encode(body, X_tr.iloc[itr]), encode(body, X_tr.iloc[ite])
+            del body
+            _free_memory()
+            for C in HEAD_C:
+                s = fit_head(e_tr, y_tr[itr], C).decision_function(e_te)
+                oof[C][ite] = s
+                fold_ap[C].append(average_precision_score(y_tr[ite], s))
+        for C in HEAD_C:
+            # Mean of per-fold scores = what GridSearchCV maximizes
+            res[_key(body_cfg, C)] = {"cfg": {**body_cfg, "C": C},
+                                      "pr_auc": float(np.mean(fold_ap[C])),
+                                      "oof": oof[C]}
+        print(f"    inner {body_cfg}: PR-AUC "
+              + ", ".join(f"C={C:g}:{np.mean(fold_ap[C]):.3f}" for C in HEAD_C),
+              flush=True)
+    return res
+
+
+def fit_and_score(X_tr, y_tr, X_te, cfgs):
+    """Fits each config on all training papers, returns test decision scores.
+
+    Configs sharing the same body are fine-tuned only once.
+    """
+    out, bodies = {}, {}
+    for name, cfg in cfgs.items():
+        bkey = (cfg["num_iterations"], cfg["body_lr"])
+        if bkey not in bodies:
+            body = train_body(X_tr, y_tr, cfg["num_iterations"], cfg["body_lr"])
+            bodies[bkey] = (encode(body, X_tr), encode(body, X_te))
+            del body
+            _free_memory()
+        e_tr, e_te = bodies[bkey]
+        out[name] = fit_head(e_tr, y_tr, cfg["C"]).decision_function(e_te)
+    return out
+
+
+def run_outer_fold(k, train_idx, test_idx, X, y):
+    path = f"{CKPT_DIR}/fold{k}.json"
+    if os.path.exists(path):
+        print(f"Outer fold {k}: loaded from {path}")
+        with open(path) as f:
+            return json.load(f)
+    print(f"Outer fold {k}: inner search on {len(train_idx)} training papers",
+          flush=True)
+    X_tr, y_tr, X_te = X.iloc[train_idx], y[train_idx], X.iloc[test_idx]
+
+    inner = inner_search(X_tr, y_tr, BODY_GRID)
+    inner_frozen = inner_search(X_tr, y_tr, [FROZEN])
+    # max() keeps the first best on ties (like GridSearchCV)
+    best = max(inner, key=lambda key: inner[key]["pr_auc"])
+    best_frozen = max(inner_frozen, key=lambda key: inner_frozen[key]["pr_auc"])
+    default = _key(DEFAULT, DEFAULT["C"])
+    picked = {"default": inner[default], "tuned": inner[best],
+              "frozen": inner_frozen[best_frozen]}
+    print(f"  best: {best}  (frozen: {best_frozen})", flush=True)
+
+    test_scores = fit_and_score(X_tr, y_tr, X_te,
+                                {n: p["cfg"] for n, p in picked.items()})
+    fold = {
+        "train_idx": train_idx.tolist(), "test_idx": test_idx.tolist(),
+        "inner_pr_auc": {key: v["pr_auc"] for key, v in
+                         {**inner, **inner_frozen}.items()},
+        "models": {n: {"cfg": p["cfg"],
+                       "test_scores": test_scores[n].tolist(),
+                       # thresholds chosen on INNER out-of-fold scores only
+                       "thresholds": {str(t): float(threshold_for_recall(
+                           p["oof"], y_tr, t)) for t in TARGETS}}
+                   for n, p in picked.items()},
+    }
+    os.makedirs(CKPT_DIR, exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(fold, f)
+    return fold
+
+
+def metrics_row(folds, model, y):
+    """Same metrics as evaluation.METRICS, default threshold (proba >= 0.5)."""
+    fns = {"recall": recall_score, "precision": precision_score,
+           "f1": f1_score, "f2": lambda a, b: fbeta_score(a, b, beta=2),
+           "accuracy": accuracy_score}
+    vals = {m: [] for m in METRICS}
+    for f in folds:
+        y_te = y[f["test_idx"]]
+        s = np.array(f["models"][model]["test_scores"])
+        pred = (s >= 0).astype(int)        # decision >= 0  <=>  proba >= 0.5
+        for m, fn in fns.items():
+            vals[m].append(fn(y_te, pred))
+        vals["pr_auc"].append(average_precision_score(y_te, s))
+    row = {"input": "title+abstract"}
+    row.update({m: f"{np.mean(v):.2f} ± {np.std(v):.2f}"
+                for m, v in vals.items()})
+    return pd.DataFrame([row])
+
+
+def report(folds, df, y):
+    os.makedirs("results", exist_ok=True)
+    names = {"default": NAME, "tuned": f"{NAME}_tuned",
+             "frozen": "minilm_frozen_tuned"}
+    oof = pd.DataFrame({"pmid": df["pmid"], "label": y, "fold": -1})
+    for model, out in names.items():
+        scores = np.empty(len(y))
+        for k, f in enumerate(folds):
+            scores[f["test_idx"]] = f["models"][model]["test_scores"]
+            oof.loc[f["test_idx"], "fold"] = k
+        oof[f"score_{model}"] = scores
+        tn, fp, fn, tp = confusion_matrix(y, (scores >= 0).astype(int)).ravel()
+        print(f"\nConfusion matrix ({out}, title+abstract)")
+        print(f"                 predicted 0   predicted 1")
+        print(f"  true 0 (not)   {tn:>11}   {fp:>11}")
+        print(f"  true 1 (elig.) {fn:>11}   {tp:>11}\n")
+
+        table = metrics_row(folds, model, y)
+        print(f"{out} (5-fold CV)")
+        print(table.to_string(index=False))
+        table.to_csv(f"results/{out}.csv", index=False)
+
+        rt = summarize([{"test_idx": np.array(f["test_idx"]),
+                         "test_scores": np.array(f["models"][model]["test_scores"]),
+                         "thresholds": {t: f["models"][model]["thresholds"][str(t)]
+                                        for t in TARGETS}} for f in folds], y)
+        print(f"\n{out}: precision at recall targets "
+              "(thresholds chosen on inner training folds)")
+        print(rt.to_string(index=False))
+        rt.to_csv(f"results/{out}_recall_targets.csv", index=False)
+        print(f"Saved results/{out}.csv and results/{out}_recall_targets.csv")
+    oof.to_csv(f"results/{NAME}_oof.csv", index=False)
+
+    # Hyperparameter search: chosen config per fold + mean inner PR-AUC
+    tuning = pd.DataFrame([f["inner_pr_auc"] for f in folds]).T
+    tuning.columns = [f"fold{k}" for k in range(len(folds))]
+    tuning["mean"] = tuning.mean(axis=1)
+    tuning = tuning.sort_values("mean", ascending=False).round(3)
+    tuning.to_csv(f"results/{NAME}_tuning.csv")
+    print("\nChosen per fold:",
+          [_key(f["models"]["tuned"]["cfg"], f["models"]["tuned"]["cfg"]["C"])
+           for f in folds])
+    print(f"Saved results/{NAME}_oof.csv and results/{NAME}_tuning.csv")
+
+
+def run_learning_curve(X, y, sizes=(50, 100, 150), metric="f2"):
+    """Same as evaluation.evaluate_learning_curve, but on title+abstract."""
+    print(f"\nLearning curve ({DEFAULT})...", flush=True)
+    sizes_used, _, test_scores = learning_curve(
+        SetFitClassifier(**DEFAULT), X, y, cv=CV, train_sizes=list(sizes),
+        scoring=METRICS[metric], shuffle=True, random_state=SEED)
+    table = pd.DataFrame({
+        "train_size": sizes_used,
+        metric: [f"{s.mean():.2f} ± {s.std():.2f}" for s in test_scores],
+    })
+    print(f"Learning curve - {NAME} ({metric}, 5-fold CV, title+abstract)")
+    print(table.to_string(index=False))
+    table.to_csv(f"results/{NAME}_learning_curve.csv", index=False)
+    print(f"Saved results/{NAME}_learning_curve.csv")
+
+
+def train_final(folds, df, X, y):
+    """Final model on all 200 papers, for later use on new papers.
+
+    Config = the one chosen most often by the outer folds (tie -> best mean
+    inner PR-AUC). Thresholds for the recall targets = pooled out-of-fold
+    scores of the tuned model (each paper scored by a model that did not
+    see it). Not used for any reported number.
+    """
+    cfgs = [_key(f["models"]["tuned"]["cfg"], f["models"]["tuned"]["cfg"]["C"])
+            for f in folds]
+    mean_ap = pd.DataFrame([f["inner_pr_auc"] for f in folds]).mean()
+    counts = Counter(cfgs)
+    key = max(counts, key=lambda c: (counts[c], mean_ap[c]))
+    cfg = next(f["models"]["tuned"]["cfg"] for f in folds
+               if _key(f["models"]["tuned"]["cfg"],
+                       f["models"]["tuned"]["cfg"]["C"]) == key)
+    print(f"\nFinal model on {len(y)} papers with {cfg}", flush=True)
+    body = train_body(X, y, cfg["num_iterations"], cfg["body_lr"])
+    head = fit_head(encode(body, X), y, cfg["C"])
+    oof = pd.read_csv(f"results/{NAME}_oof.csv")["score_tuned"].to_numpy()
+    os.makedirs(MODEL_DIR, exist_ok=True)
+    body.save(f"{MODEL_DIR}/body")
+    joblib.dump(head, f"{MODEL_DIR}/head.joblib")
+    with open(f"{MODEL_DIR}/config.json", "w") as f:
+        json.dump({"base_model": MODEL_NAME, "max_seq_length": MAX_SEQ_LENGTH,
+                   "input": "title + ' ' + abstract", **cfg,
+                   "score": "head.decision_function(body.encode(texts))",
+                   "recall_thresholds": {str(t): float(threshold_for_recall(
+                       oof, y, t)) for t in TARGETS}}, f, indent=2)
+    print(f"Saved {MODEL_DIR}/ (body, head.joblib, config.json)")
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--skip-lc", action="store_true")
+    p.add_argument("--skip-final", action="store_true")
+    args = p.parse_args()
+
+    df, y = load_data()
+    X = build_text(df, with_extra=False)   # same input as TF-IDF title+abstract
+    folds = [run_outer_fold(k, tr, te, X, y)
+             for k, (tr, te) in enumerate(CV.split(X, y))]
+    report(folds, df, y)
+    if not args.skip_lc:
+        run_learning_curve(X, y)
+    if not args.skip_final:
+        train_final(folds, df, X, y)
+
+
+if __name__ == "__main__":
+    main()

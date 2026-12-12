@@ -1,0 +1,2 @@
+input,recall,precision,f1,f2,pr_auc,accuracy
+title+abstract,0.75 ± 0.14,0.69 ± 0.04,0.72 ± 0.09,0.74 ± 0.12,0.79 ± 0.05,0.70 ± 0.06
