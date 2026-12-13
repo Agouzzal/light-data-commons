@@ -1,0 +1,2 @@
+model,papers,input_tokens_total,output_tokens_total,input_tokens_mean,output_tokens_mean,output_tokens_p95,cost_total_usd,cost_per_paper_usd,latency_mean_s,latency_p95_s,throughput_papers_per_s,workers,filter_b_cost_usd,filter_b_cost_batch_usd,filter_b_hours_at_measured_throughput,non_end_turn,parse_failures
+claude-haiku-5-5,397,933663,99856,2351.7959697733,251.5264483627204,319.2,0.14329429999999999,0.00036094282115869015,2.0626992845539207,2.5940154912066644,3.8182589818317214,8,112.32360123047857,56.16180061523929,22.639390352219245,0,0

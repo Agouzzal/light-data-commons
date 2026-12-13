@@ -1,0 +1,28 @@
+{
+ "timestamp": "2026-12-13T18:01:57",
+ "n_requested": 20,
+ "wall_clock_s": 6.184318499988876,
+ "workers": 8,
+ "status": {
+  "35271588": "end_turn",
+  "36312577": "end_turn",
+  "39589968": "end_turn",
+  "42563373": "end_turn",
+  "31043895": "end_turn",
+  "42292201": "end_turn",
+  "39039901": "end_turn",
+  "32256622": "end_turn",
+  "37403198": "end_turn",
+  "29321050": "end_turn",
+  "37835778": "end_turn",
+  "42425243": "end_turn",
+  "40118861": "end_turn",
+  "35308338": "end_turn",
+  "41782885": "end_turn",
+  "42409987": "end_turn",
+  "38334792": "end_turn",
+  "39421833": "end_turn",
+  "38088655": "end_turn",
+  "36288686": "end_turn"
+ }
+}

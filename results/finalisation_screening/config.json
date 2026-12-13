@@ -1,0 +1,40 @@
+{
+  "model": "src.models.svm_tfidf_hand.make_model(hand=True), input model_input(df, with_extra=True)",
+  "original_model": "results/models/svm_tfidf_extra_hand_original200.joblib",
+  "data": [
+    "data/labeled_500.csv",
+    "data/split_500.csv (role == dev)"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "n_splits": 5,
+  "inner_cv": "StratifiedKFold(3, shuffle=True, random_state=0)",
+  "targets": [
+    0.9,
+    0.95,
+    0.98
+  ],
+  "nominal_targets_explored": [
+    0.9,
+    0.92,
+    0.94,
+    0.95,
+    0.96,
+    0.97,
+    0.98,
+    0.99
+  ],
+  "threshold_rule": "highest score keeping recall >= target on calibration scores (src.recall_targets)",
+  "default_threshold": "decision_function >= 0",
+  "final_test_used": false
+}

@@ -1,0 +1,10 @@
+{
+  "frozen_thresholds": "results/llm_screening/frozen_thresholds.json",
+  "svm": "results/models/svm_final_B.json",
+  "bootstrap": {
+    "n": 5000,
+    "seed": 0
+  },
+  "test_cost_usd": 0.035827300000000006,
+  "evaluated_once": true
+}

@@ -1,0 +1,16 @@
+{
+  "thresholds": {
+    "0.98": -1.0640416328471998,
+    "0.95": -0.5955345286594036
+  },
+  "main_target": 0.98,
+  "alternative_target": 0.95,
+  "configuration": "B: original SVM (200 original papers), thresholds recalibrated on the 197 new development papers",
+  "input": "src.models.svm_tfidf_hand.model_input(df, with_extra=True)",
+  "decision": "eligible if decision_function(x) >= thresholds[target]",
+  "original_thresholds_A": {
+    "0.9": -0.10883878873331629,
+    "0.95": -0.3513698675216371,
+    "0.98": -0.5043340864598828
+  }
+}

@@ -226,3 +226,8 @@ __marimo__/
 /checkpoints
 
 data/raw/
+# macOS
+.DS_Store
+
+# Fichiers temporaires (écriture atomique du cache des réponses LLM)
+*.tmp

@@ -1,0 +1,10 @@
+{
+  "bundle": "results/models/svm_final_B.joblib",
+  "test": "data/split_500.csv role == test",
+  "bootstrap": {
+    "n": 5000,
+    "seed": 0,
+    "method": "percentile, resampling test papers"
+  },
+  "evaluated_once": true
+}
