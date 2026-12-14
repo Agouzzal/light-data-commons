@@ -1,5 +1,37 @@
 # Screening zero-shot par LLM (Claude Haiku 5.5) comparé au SVM
 
+> ## Mise à jour du 14 décembre 2026 : labels corrigés
+>
+> Quatre labels sont passés de non éligible à éligible : 3 en développement (30271802, 42506614, 40382429) et 1 dans le test (34643959). Ils ont été corrigés à partir des règles écrites et des DataCards du laboratoire, pas à partir des réponses du LLM. Tout a été recalculé avec les réponses déjà enregistrées, sans nouvel appel.
+>
+> **Les chiffres de cet encadré remplacent ceux des sections suivantes**, qui datent d'avant la correction. Les fichiers de `results/llm_screening/` contiennent les nouveaux chiffres. Les conclusions ne changent pas, et les seuils du LLM restent les mêmes (0.20 pour 95 %, 0.05 pour 98 %).
+>
+> **Validation croisée** (397 articles, dont 203 éligibles, moyenne sur 10 seeds) :
+>
+> | Objectif | Modèle | Recall atteint | Precision | Éliminés | Éligibles manqués / 203 |
+> |---|---|---|---|---|---|
+> | 95 % | **LLM** | 0.960 | 0.87 | **43.4 %** | 8.2 |
+> | | SVM | 0.948 | 0.68 | 28.2 % | 10.5 |
+> | 98 % | **LLM** | 0.980 | 0.75 | **33.2 %** | 4.1 |
+> | | SVM | 0.975 | 0.62 | 19.3 % | 5.1 |
+>
+> PR-AUC : 0.923 pour le LLM, 0.870 pour le SVM. Le LLM élimine plus d'articles dans 10 seeds sur 10 : +15 points à 95 % et +14 points à 98 %. Avec sa décision binaire (champ `eligible`), il manque 53 éligibles sur 203 : il faut utiliser le score.
+>
+> **Second passage du LLM** : 44.1 % d'éliminés et 10.3 éligibles manqués à 95 % ; 30.9 % et 3.4 à 98 %.
+>
+> **Test final** (100 articles, dont 51 éligibles) :
+>
+> | Objectif | Modèle | Éligibles manqués / 51 | Éliminés | Precision |
+> |---|---|---|---|---|
+> | 95 % | **LLM** | 2 | **42 %** | 0.84 |
+> | | SVM B | 1 | 20 % | 0.63 |
+> | 98 % | **LLM** | 0 | **32 %** | 0.75 |
+> | | SVM B | 0 | 9 % | 0.56 |
+>
+> Tableau complet avec les intervalles : [results/final_test/README.md](../../results/final_test/README.md). Le test a été utilisé deux fois (SVM, puis LLM).
+>
+> **Le choix entre les deux seuils reste à faire par l'équipe.** La section 9 recommandait 98 % avant cette mise à jour.
+
 **Question.** Un LLM en zero-shot améliore-t-il le screening par rapport au SVM actuel, une fois pris en compte le coût d'inférence et la charge de travail économisée ?
 
 **Réponse courte.** Oui, nettement, à condition d'utiliser son **score d'éligibilité avec un seuil calibré**, et non sa décision binaire.

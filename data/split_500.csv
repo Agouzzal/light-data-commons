@@ -217,7 +217,7 @@ pmid,label,batch,role
 30584028,1,new,test
 39319218,1,new,dev
 30412609,1,new,test
-30271802,0,new,dev
+30271802,1,new,dev
 42743535,1,new,dev
 34624060,1,new,test
 37853536,0,new,dev
@@ -236,7 +236,7 @@ pmid,label,batch,role
 39159864,0,new,dev
 38494367,0,new,test
 31207293,1,new,test
-34643959,0,new,test
+34643959,1,new,test
 24884890,1,new,dev
 31382046,1,new,test
 42627218,0,new,test
@@ -394,7 +394,7 @@ pmid,label,batch,role
 32198837,0,new,dev
 39902002,1,new,dev
 40156442,0,new,test
-42506614,0,new,dev
+42506614,1,new,dev
 39239802,0,new,dev
 42004170,1,new,dev
 37382821,0,new,test
@@ -439,7 +439,7 @@ pmid,label,batch,role
 39568741,1,new,test
 37196457,0,new,dev
 39438953,1,new,dev
-40382429,0,new,dev
+40382429,1,new,dev
 27022604,1,new,dev
 39499758,1,new,dev
 25503283,1,new,test
@@ -496,3 +496,6 @@ pmid,label,batch,role
 24158644,1,new,test
 30453423,1,new,dev
 38409844,1,new,dev
+41806444,0,new,extra
+25194897,0,new,extra
+38781369,0,new,extra

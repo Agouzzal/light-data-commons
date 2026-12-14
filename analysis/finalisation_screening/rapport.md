@@ -1,5 +1,24 @@
 # Finalisation du modèle de screening : classificateur ou seuil ?
 
+> ## Mise à jour du 14 décembre 2026 : labels corrigés
+>
+> Trois des 197 nouveaux articles de développement sont passés de non éligible à éligible (30271802, 42506614, 40382429) : il y a maintenant 101 éligibles au lieu de 98. Le script a été relancé avec ces labels. **Les chiffres de cet encadré remplacent ceux des sections suivantes**, qui datent d'avant la correction. Les fichiers et les deux figures de `results/finalisation_screening/` sont à jour.
+>
+> | Objectif | Configuration | Recall atteint | Éliminés | Éligibles manqués / 101 |
+> |---|---|---|---|---|
+> | 95 % | A | 0.911 | 31.5 % | 9 |
+> | | **B** | 0.942 | 26.4 % | 5.9 |
+> | | C | 0.917 | 28.2 % | 8.4 |
+> | | C′ | 0.937 | 23.5 % | 6.4 |
+> | 98 % | A | 0.950 | 25.4 % | 5 |
+> | | **B** | 0.976 | 16.2 % | 2.4 |
+> | | C | 0.955 | 19.3 % | 4.5 |
+> | | C′ | 0.979 | 13.7 % | 2.1 |
+>
+> - **Ce qui tient** : recalculer les seuils (B) rapproche le recall de l'objectif, dans 10 seeds sur 10. À recall égal, réentraîner (C) n'élimine pas plus d'articles : −1.3 point à 95 % dans le diagnostic oracle par fold. La configuration B reste le bon choix pour le SVM.
+> - **Ce qui change** : le gain de PR-AUC du réentraînement n'est plus significatif. Il passe de +0.058 à +0.037, avec un intervalle à 95 % de [−0.007 ; +0.081] (p = 0.10). Ne pas reprendre la phrase « améliore nettement la PR-AUC ».
+> - **Depuis ce rapport** : le test final a été utilisé deux fois (SVM, puis LLM), et le LLM élimine plus d'articles que le SVM B. Voir [results/final_test/README.md](../../results/final_test/README.md).
+
 **Question.** Sur les 197 nouveaux articles, le SVM original n'atteint pas ses objectifs de recall. Cette baisse vient-elle du classificateur ou du seuil de décision ? Quelle configuration retenir pour le pipeline final ?
 
 **Réponse courte.** La baisse vient du **seuil**, pas du classificateur.

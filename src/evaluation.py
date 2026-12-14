@@ -1,7 +1,8 @@
 """
 Shared evaluation code, used by every model in src/models/.
 
-- Loads data/labeled.csv
+- Loads the 397 development papers (data/labeled_500.csv, role "dev" in
+  data/split_500.csv); the 100 final-test papers are never loaded
 - Builds the input text (with or without affiliations + MeSH)
 - Same 5-fold stratified CV for every model -> fair comparison
 - Prints and saves the results table to results/<model_name>.csv
@@ -16,7 +17,8 @@ from sklearn.model_selection import (GridSearchCV, StratifiedKFold,
                                      cross_val_predict, cross_validate,
                                      learning_curve)
 
-DATA = "data/labeled.csv"
+DATA = "data/labeled_500.csv"
+SPLIT = "data/split_500.csv"
 SEED = 0
 CV = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
 # Metrics computed on each test fold (then mean ± std over the 5 folds)
@@ -30,8 +32,16 @@ METRICS = {
 }
 
 
-def load_data():
+def read_dev():
+    """Development papers only, with a 0..n-1 index."""
+    split = pd.read_csv(SPLIT)
+    dev = set(split.loc[split["role"] == "dev", "pmid"])
     df = pd.read_csv(DATA)
+    return df[df["pmid"].isin(dev)].reset_index(drop=True)
+
+
+def load_data():
+    df = read_dev()
     y = df["label"].values
     print(f"{len(df)} papers: {y.sum()} eligible / {len(y) - y.sum()} not eligible\n")
     return df, y
@@ -79,7 +89,7 @@ def evaluate(make_model, model_name):
     table.to_csv(path, index=False)
     print(f"\nSaved to {path}")
 
-    # For tuned models: show the hyperparameters chosen on all 200 papers
+    # For tuned models: show the hyperparameters chosen on all dev papers
     model = make_model()
     if isinstance(model, GridSearchCV):
         model.fit(build_text(df, with_extra=True), y)
@@ -91,9 +101,9 @@ def evaluate(make_model, model_name):
 def tuned(make_model, param_grid, metric="pr_auc"):
     """Wraps a model in a hyperparameter search (nested cross-validation).
 
-    Inside each of the 5 training parts (160 papers), GridSearchCV tries every
+    Inside each of the 5 training parts (~318 papers), GridSearchCV tries every
     combination of param_grid with 3 inner folds and keeps the best one
-    (by PR-AUC by default). The 40 test papers are never used to choose.
+    (by PR-AUC by default). The ~79 test papers are never used to choose.
     Returns a new make_model function, usable with evaluate().
     """
     inner_cv = StratifiedKFold(n_splits=3, shuffle=True, random_state=SEED)
@@ -109,8 +119,8 @@ def evaluate_learning_curve(make_model, model_name, with_extra=True,
     """Does the model improve with more training data?
 
     Same 5 folds as above. In each fold, the model is trained on only the
-    first 50, 100 or 150 papers of the training part (max 160), and always
-    tested on the same 40 test papers.
+    first 50, 100 or 150 papers of the training part (max ~317), and always
+    tested on the same ~79 test papers.
     If the score still goes up at 150 -> annotating more papers would help.
     If it is flat -> more annotation is not worth it.
     """

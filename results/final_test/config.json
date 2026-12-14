@@ -6,5 +6,5 @@
     "seed": 0,
     "method": "percentile, resampling test papers"
   },
-  "evaluated_once": true
+  "test_set_uses": "used twice: SVM (A/B), then LLM; recomputed once after a label correction, same models and thresholds"
 }

@@ -134,7 +134,8 @@ def evaluate(bundle):
         json.dump({"bundle": FINAL, "test": "data/split_500.csv role == test",
                    "bootstrap": {"n": len(boots), "seed": BOOT_SEED,
                                  "method": "percentile, resampling test papers"},
-                   "evaluated_once": True}, f, indent=2)
+                   "test_set_uses": "used twice: SVM (A/B), then LLM; recomputed once after a "
+                                    "label correction, same models and thresholds"}, f, indent=2)
 
     pd.set_option("display.width", 250)
     print(res.round(3).T.to_string())

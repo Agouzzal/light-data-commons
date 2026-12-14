@@ -1,0 +1,4 @@
+criterion,clf__C,clf__class_weight,features__tfidf__max_features,features__tfidf__min_df,features__tfidf__ngram_range
+health,1,balanced,,5,"(1, 2)"
+lmic,10,,,5,"(1, 2)"
+newdata,1,balanced,,1,"(1, 1)"

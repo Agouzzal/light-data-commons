@@ -44,7 +44,7 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.pipeline import Pipeline
 
-from src.evaluation import DATA, SEED, run
+from src.evaluation import SEED, read_dev, run
 
 MODEL_NAME = "allenai/specter2_base"
 ADAPTER_NAME = "allenai/specter2"   # proximity adapter
@@ -119,8 +119,8 @@ def embed_papers(titles, abstracts, batch_size=BATCH_SIZE):
 # Cache of the labeled set
 # ---------------------------------------------------------------------------
 def build_cache():
-    """Computes the embeddings of data/labeled.csv once and saves them."""
-    df = pd.read_csv(DATA)
+    """Computes the embeddings of the dev papers once and saves them."""
+    df = read_dev()
     print(f"Computing SPECTER2 embeddings for {len(df)} papers...")
     emb = embed_papers(df["title"], df["abstract"])
     os.makedirs("results", exist_ok=True)
@@ -148,11 +148,11 @@ def load_cache():
     index = pd.read_csv(INDEX_PATH)
     # Compare as strings: robust to an int64 / object dtype mismatch
     cached = index["pmid"].astype(str).to_numpy()
-    pmids = pd.read_csv(DATA, usecols=["pmid"])["pmid"].astype(str).to_numpy()
+    pmids = read_dev()["pmid"].astype(str).to_numpy()
     if not (len(emb) == len(index) == len(pmids)
             and np.array_equal(cached, pmids)):
         raise ValueError(
-            "SPECTER2 cache does not match data/labeled.csv (different pmids "
+            "SPECTER2 cache does not match the dev papers (different pmids "
             "or order). Delete the two cache files to rebuild them.")
     emb.setflags(write=False)
     return emb, dict(zip(index["pmid"], index["row"]))

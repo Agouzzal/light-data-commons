@@ -17,15 +17,13 @@ The declared eligibility_score is NOT assumed calibrated: a reliability table
 (observed eligible rate per score bin) and the Brier score are reported.
 
 Per criterion: eligible papers meet all three criteria; for not-eligible papers
-the annotator comment names the failed criterion ("Santé humaine : Non",
-"Pays LMIC : Non", "Nouveau dataset : Non").
+data/labels_reasons.csv says which criteria fail (0 = not met or uncertain).
 
 Usage: python -m src.llm_screening_eval
 """
 import glob
 import json
 import os
-import re
 
 import numpy as np
 import pandas as pd
@@ -39,8 +37,8 @@ from src.models.svm_tfidf_hand import make_model as make_svm, model_input
 from src.recall_targets import INNER_CV, TARGETS, threshold_for_recall
 
 SEEDS = range(10)
-CRITERIA = {"Santé humaine": "human_health", "Pays LMIC": "lmic",
-            "Nouveau dataset": "new_dataset"}
+# column of data/labels_reasons.csv -> criterion of the LLM answer
+CRITERIA = {"health": "human_health", "lmic": "lmic", "newdata": "new_dataset"}
 
 
 def k(t):
@@ -87,13 +85,9 @@ def load_llm(dev, raw=RAW):
 
 
 def failed_criteria(dev):
-    raw = pd.read_csv("data/annotations_500_raw.csv")
-    pat = re.compile(r"(Santé humaine|Pays LMIC|Nouveau dataset)\s*:\s*Non", re.I)
-    out = {}
-    for _, r in raw.iterrows():
-        found = {CRITERIA[m.group(1).capitalize() if m.group(1).lower() != "pays lmic"
-                          else "Pays LMIC"] for m in pat.finditer(str(r["comment"]))}
-        out[r["pmid"]] = found
+    reasons = pd.read_csv("data/labels_reasons.csv")
+    out = {r["pmid"]: {crit for col, crit in CRITERIA.items() if r[col] == 0}
+           for _, r in reasons.iterrows()}
     return dev["pmid"].map(lambda p: out.get(p, set()))
 
 

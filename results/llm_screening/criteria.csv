@@ -1,4 +1,4 @@
 criterion,eligible_papers,llm_says_not_yes_on_eligible,rate_not_yes_on_eligible,papers_failing_this_criterion,llm_says_no_or_uncertain_on_failing,detection_rate_on_failing
-human_health,200,7,0.035,48,39,0.8125
-lmic,200,51,0.255,57,51,0.8947368421052632
-new_dataset,200,12,0.06,118,107,0.9067796610169492
+human_health,203,8,0.03940886699507389,44,38,0.8636363636363636
+lmic,203,51,0.2512315270935961,61,55,0.9016393442622951
+new_dataset,203,12,0.059113300492610835,123,111,0.9024390243902439

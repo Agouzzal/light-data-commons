@@ -142,7 +142,8 @@ def evaluate():
     with open(f"{RESULTS}/config.json", "w") as f:
         json.dump({"frozen_thresholds": FROZEN, "svm": "results/models/svm_final_B.json",
                    "bootstrap": {"n": len(boots), "seed": BOOT_SEED},
-                   "test_cost_usd": cost, "evaluated_once": True}, f, indent=2)
+                   "test_cost_usd": cost, "test_set_uses": "used twice: SVM (A/B), then LLM; recomputed once after a "
+                                    "label correction, same models and thresholds"}, f, indent=2)
     pd.set_option("display.width", 250)
     print(res.round(3).T.to_string())
     print(diffs.round(3).to_string(index=False))

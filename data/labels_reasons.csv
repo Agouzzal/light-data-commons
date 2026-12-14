@@ -1,0 +1,501 @@
+pmid,label,health,lmic,newdata,uncertain,needs_review,reason
+30399106,1,1,1,1,0,0,
+23905091,1,1,1,1,0,0,
+36288686,0,,,0,0,0,"Nouveau dataset : Non (ISBI 2016 et ISIC 2018, datasets publics de dermoscopie)."
+35430799,1,1,1,1,0,0,
+34779943,1,1,1,1,0,0,
+31731092,0,,,0,0,0,"Nouveau dataset : Non (ORIGA et REFUGE, jeux de données réutilisés)."
+29927972,0,0,,,0,0,"Santé humaine : Non (structure, biomasse et renouvellement des arbres dans les forêts tropicales vénézuéliennes)."
+42224734,0,,0,0,0,0,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (registre SEER).
+28969114,1,1,1,1,0,0,
+43031896,0,,0,,0,0,"Pays LMIC : Non (Arabie saoudite, Umm Al-Qura University Hospital)."
+39973872,0,0,,,0,0,"Santé humaine : Non (surveillance du fonctionnement des appareils ECG, sans données cliniques de patients)."
+24622807,0,,0,,0,0,"Pays LMIC : Non (Baltimore, États-Unis ; foyer à faibles revenus, pas pays LMIC)."
+24423768,1,1,1,1,0,0,
+29391057,0,,,0,0,0,Nouveau dataset : Non (réanalyse SRA045646 et autres jeux de séquençage métagénomique préexistants).
+34632592,0,,,0,0,0,Nouveau dataset : Non (sous-étude du projet HEAD sans collecte supplémentaire décrite).
+35066315,0,,,0,0,0,"Nouveau dataset : Non (dataset public d'IRM cardiaque de York, 33 sujets)"
+41549879,1,1,1,1,0,0,
+24061508,0,,,0,0,0,"Nouveau dataset : Non (synthèse/réanalyse de la Seven Countries Study, cohortes historiques, dont plusieurs pays à revenu élevé)."
+42471422,0,0,,,0,0,Santé humaine : Non (état de santé des batteries lithium-ion).
+34003367,0,,0,0,0,0,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (SEER).
+42218261,0,,,0,0,0,Nouveau dataset : Non (10 700 images de frottis sanguins provenant de Kaggle).
+39925819,1,1,1,1,0,0,
+34692857,0,0,,,0,0,"Santé humaine : Non (responsabilité sociale des établissements de formation infirmière, entretiens et questionnaires auprès du personnel et des étudiants)."
+40528603,1,1,1,1,0,0,
+42989254,1,1,1,1,0,0,
+36381667,1,1,1,1,0,0,
+21366796,1,1,1,1,0,0,
+32582027,1,1,1,1,0,0,
+39988436,0,,,0,0,0,"Nouveau dataset : Non (profils d’expression et données cliniques TCGA, gènes de GeneCards)."
+38088655,1,1,1,1,0,0,
+36369856,0,,0,0,0,0,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (analyse secondaire de données transversales).
+32410980,0,,0,,0,0,"Pays LMIC : Non (Chili, Santiago)."
+34528879,1,1,1,1,0,0,
+37997036,1,1,1,1,0,0,
+29911958,1,1,1,1,0,0,
+29334713,1,1,1,1,0,0,
+39050614,1,1,1,1,0,0,
+29568943,1,1,1,1,0,0,
+38552291,1,1,1,1,0,0,
+38187353,1,1,1,1,0,0,
+35999828,0,0,,,0,0,"Santé humaine : Non (risques logistiques et chaînes d’approvisionnement pendant la pandémie, sans données de santé individuelles)."
+25686046,1,1,1,1,0,0,
+40715561,1,1,1,1,0,0,
+42075384,0,0,,,0,0,Santé humaine : Non (reconnaissance de maladies des légumes en agriculture).
+31088560,0,,0,,0,0,"Pays LMIC : Non (étude SPACE dans dix pays européens et en Israël, sans cohorte LMIC distincte confirmée)."
+39019825,1,1,1,1,0,0,
+28441094,0,,,0,0,0,Nouveau dataset : Non (réanalyse d’un essai vaccinal rotavirus précédemment publié en 2006).
+42332325,1,1,1,1,0,0,
+36802440,0,,0,0,0,0,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (UK Biobank).
+38619673,1,1,1,1,0,0,
+42745854,0,0,,,0,0,Santé humaine : Non (reconnaissance de maladies du riz).
+33768317,0,,0,0,0,0,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (UK Biobank).
+27746458,1,1,1,1,0,0,
+25890384,0,0,,,0,0,"Santé humaine : Non (collecte de moustiques Aedes dans les habitations, sans données cliniques humaines)."
+34919965,1,1,1,1,0,0,
+36690123,0,,0,,0,0,"Pays LMIC : Non (17 centres européens, aucun site LMIC distinct établi)."
+28498188,1,1,1,1,0,0,
+35069786,1,1,1,1,0,0,
+29852181,0,,0,,0,0,"Pays LMIC : Non (Cleveland Clinic, États-Unis)."
+39055447,1,1,1,1,0,0,
+36373549,0,,,0,0,0,Nouveau dataset : Non (registre INTERMACS préexistant).
+40606673,0,,,0,0,0,Nouveau dataset : Non (analyse de profils d’expression de GEO GSE70866).
+38699103,1,1,1,1,0,0,
+32698775,0,,,0,0,0,Nouveau dataset : Non (analyse post hoc de l’étude LAS VEGAS).
+38822144,1,1,1,1,0,0,
+38463845,1,1,1,1,0,0,
+34344426,0,,0,,0,0,Pays LMIC : Non (cliniques françaises de cancer familial).
+36072731,0,,,0,0,0,"Nouveau dataset : Non (BreaKHis, dataset histopathologique préexistant)."
+27880781,1,1,1,1,0,0,
+33011647,0,,0,0,0,0,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (CHB-MIT EEG).
+42041949,0,,0,,0,0,"Pays LMIC : Non (Roumanie, Bucarest)."
+35428659,0,,0,,0,0,Pays LMIC : Non (échantillons humains de biobanques espagnoles et d’un hôpital allemand).
+32726788,1,1,1,1,0,0,
+40770754,1,1,1,1,0,0,
+39039901,1,1,1,1,0,0,
+36157423,0,,0,,0,0,"Pays LMIC : Non (Naples, Italie)."
+42409987,0,,,0,0,0,"Nouveau dataset : Non (données secondaires publiques SINAN, GBIF et autres sources gouvernementales brésiliennes)."
+34666194,0,,0,0,0,0,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (Human Connectome Project).
+37667315,1,1,1,1,0,0,
+26687709,0,,,0,0,0,"Nouveau dataset : Non (extraction informatique de 47 séquences Nanog de diverses espèces, sans nouvelle collecte humaine)."
+34956994,1,1,1,1,0,0,
+24647291,1,1,1,1,0,0,
+37426641,0,,,0,0,0,"Nouveau dataset : Non (GEO GSE93272 et GSE17755, données transcriptomiques préexistantes)."
+39528978,1,1,1,1,0,0,
+36093364,0,0,,,0,0,"Santé humaine : Non (prélèvements de moustiques et analyse du virus de l’encéphalite japonaise, sans données de patients)."
+27478612,1,1,1,1,0,0,
+34392847,0,,,0,0,0,Nouveau dataset : Non (analyse secondaire de la Golestan Cohort Study).
+42571012,1,1,1,1,0,0,
+37403198,1,1,1,1,0,0,
+34444615,1,1,1,1,0,0,
+41437081,0,,0,0,0,0,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (MIMIC-IV et eICU-CRD).
+39402900,1,1,1,1,0,0,
+40704448,1,1,1,1,0,0,
+31872116,1,1,1,1,0,0,
+36011252,0,,0,,0,0,Pays LMIC : Non (Taïwan).
+31735932,1,1,1,1,0,0,
+35485356,0,,,0,0,0,Nouveau dataset : Non (réanalyse du dataset GEO GSE78523 et de TCGA).
+42472830,0,,,0,0,0,"Nouveau dataset : Non (étude imbriquée dans une étude hospitalière existante, sans collecte propre)"
+42122062,1,1,1,1,0,0,
+35954379,0,,,0,0,0,Nouveau dataset : Non pour les patients (PACA-AU et TCGA-PAAD ; expériences sur cellules cancéreuses).
+42871942,1,1,1,1,0,0,
+40108181,0,,,0,0,0,Nouveau dataset : Non (évaluation algorithmique sur sept datasets médicaux de référence ; aucune collecte clinique propre identifiée).
+42854100,1,1,1,1,0,0,
+39489362,0,0,,,0,0,"Santé humaine : Non (inventaire et contrôle de qualité de plantes médicinales, enquête auprès des herboristes)."
+38628767,0,,,0,0,0,Nouveau dataset : Non (analyse de huit datasets GEO sur le sepsis).
+34657889,0,,,0,0,0,"Nouveau dataset : Non (analyse de données de la cohorte SILCODE, sans collecte supplémentaire décrite)."
+31681108,1,1,1,1,0,0,
+41623369,1,1,1,1,0,0,
+41333795,0,,0,0,0,0,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (UK Biobank).
+29227900,1,1,1,1,0,0,
+25993709,1,1,1,1,0,0,
+30310331,1,1,1,1,0,0,
+32302222,1,1,1,1,0,0,
+32593236,0,,0,,0,0,"Pays LMIC : Non (Russie, actuellement classée à revenu élevé) ; analyse du registre régional des cancers."
+39979637,0,,0,0,0,0,"Pays LMIC : Non (Royaume-Uni, UK Biobank) + Nouveau dataset : Non (cohortes UK Biobank et PPMI préexistantes)."
+27257349,1,1,1,1,0,0,
+39160147,1,1,1,1,0,0,
+39088457,0,,0,0,0,0,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (Wisconsin WDBC et WPBC du dépôt UCI).
+40880692,0,,0,,0,0,"Pays LMIC : Non (Roumanie, Bucarest)."
+41955907,0,,,0,0,0,Nouveau dataset : Non (datasets EEG publics de dépression majeure et TDAH).
+35636652,0,,,0,1,0,Nouveau dataset : Incertain (trois jeux métagénomiques utilisés pour tester une méthode ; collecte clinique originale non établie après recherche).
+42350895,1,1,1,1,0,0,
+22177300,1,1,1,1,0,0,
+30578225,1,1,1,1,0,0,
+42088968,1,1,1,1,0,0,
+36068938,1,1,1,1,0,0,
+38086525,1,1,1,1,0,0,
+30410317,1,1,1,1,0,0,
+36812553,0,,,0,0,0,Nouveau dataset : Non (réanalyse d’images échographiques issues d’une étude clinique VSI déjà publiée).
+40235704,0,0,,,0,0,Santé humaine : Non (propriétés physiques et chimiques du sol et spectres infrarouges).
+32522293,0,,,0,0,0,Nouveau dataset : Non (réanalyse de GEO et TCGA pour prédire la récidive du cancer du côlon).
+40611247,0,0,,,0,0,Santé humaine : Non (enquête auprès de 527 infirmiers sur leurs valeurs professionnelles et leur rôle de défense des patients).
+20684702,1,1,1,1,0,0,
+35968345,0,,0,,0,0,"Pays LMIC : Non (Taïwan, cohorte T-COACH)."
+41461774,0,0,,,0,0,"Santé humaine : Non (analyse des avis d’utilisateurs d’une application de bien-être, sans données de santé clinique)."
+33286809,0,,0,,1,0,Pays LMIC : Incertain (pays de collecte des frottis non confirmé)
+41591226,0,0,,,0,0,"Santé humaine : Non (tiques collectées sur des chèvres et moutons, sans données de patients)."
+30136883,0,0,,,0,0,Santé humaine : Non pour les patients (évaluation des performances et de la fatigue musculaire des participants lors de tâches laparoscopiques simulées).
+36959069,1,1,1,1,0,0,
+41590430,0,0,,,0,0,Santé humaine : Non (champignon responsable de maladies des haricots).
+34006960,1,1,1,1,0,0,
+32301992,0,,,0,0,0,"Nouveau dataset : Non (analyse des publications d’essais cliniques, sans collecte de données de patients)."
+38908685,0,,,0,0,0,"Nouveau dataset : Non (réanalyse du Stroke Thrombectomy and Aneurysm Registry, STAR)."
+32653778,0,,,0,0,0,Nouveau dataset : Non (modélisation in silico de deux jeux de référence et de STRING).
+42129818,0,,,0,0,0,Nouveau dataset : Non (source principale TCGA ; 10 échantillons locaux utilisés seulement pour la validation)
+41976027,0,0,,,0,0,Santé humaine : Non (détection de mammites chez 500 vaches laitières).
+20004490,1,1,1,1,0,0,
+37664372,0,,0,,0,0,"Pays LMIC : Non (Yokosuka, Japon)."
+41252800,0,,,0,0,0,"Nouveau dataset : Non (extraction de données existantes Reactome, cBioPortal, OMIM et littérature)."
+23267375,1,1,1,1,0,0,
+30426295,1,1,1,1,0,0,
+38652124,1,1,1,1,0,0,
+37203184,1,1,1,1,0,0,
+35271588,1,1,1,1,0,0,
+26848574,0,,,0,0,0,"Nouveau dataset : Non (analyse de registres d’essais cliniques, dont ClinicalTrials.gov, sans données individuelles nouvelles)."
+35308338,0,0,,,0,0,Santé humaine : Non (pathologie végétale et transcriptomique de feuilles).
+42574195,1,1,1,1,0,0,
+28438133,0,,,0,0,0,Nouveau dataset : Non pour les patients (analyse des données de surveillance de la méningite et entretiens auprès de soignants).
+28882065,1,1,1,1,0,0,
+41209502,1,1,1,1,0,0,
+27716305,1,1,1,1,0,0,
+42017224,1,1,1,1,0,0,
+31128094,1,1,1,1,0,0,
+31242922,0,,,0,0,0,Nouveau dataset : Non (25 datasets GEO d’expression génique et validation TCGA).
+41023947,0,,0,0,0,0,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (UK Biobank).
+42296276,0,,0,0,0,0,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (bases institutionnelles préexistantes sur les fermetures d’hôpitaux).
+32790704,0,0,,,0,0,"Santé humaine : Non (enquête sur l’acceptation de participer à la recherche clinique et opinions des représentants, sans mesure de santé)."
+36017310,0,,,0,0,0,Nouveau dataset : Non (analyse des données initiales de la cohorte DISCOVER Moyen-Orient et Afrique).
+41931350,0,,,0,0,0,"Nouveau dataset : Non (GEO GSE70362/GSE56081, OpenGWAS, UK Biobank et données transcriptomiques préexistantes)."
+39997742,1,1,1,1,0,0,
+34415901,1,1,1,1,0,0,
+42129011,1,1,1,1,0,0,
+34083955,0,0,,,0,0,Santé humaine : Non (résistance antimicrobienne de bactéries isolées de fèces de volailles).
+37323170,1,1,1,1,0,0,
+39478756,0,,,0,0,0,Nouveau dataset : Non (cinq enquêtes DHS publiques du Bangladesh et revue de politiques).
+38896142,0,,,0,0,0,Nouveau dataset : Non (source principale TCGA ; 20 échantillons locaux utilisés seulement pour la validation)
+40301809,1,1,1,1,0,0,
+41761370,0,,0,0,0,0,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (UK Biobank et données GWAS).
+40576670,1,1,1,1,0,0,
+30904222,1,1,1,1,0,0,
+35527490,1,1,1,1,0,0,
+34820372,0,,,0,0,0,Nouveau dataset : Non (GEO GSE14520 et GSE76427).
+27303446,1,1,1,1,0,0,
+38032956,1,1,1,1,0,0,
+23448153,0,,,0,0,0,Nouveau dataset : Non (réanalyse de la surveillance sentinelle péruvienne MSM de 2008).
+42960652,1,1,1,1,0,0,
+42361409,0,,,0,0,0,"Nouveau dataset : Non (TCGA-PRAD, GSE206962 et autres ressources multiomiques publiques)."
+34989149,0,,,0,0,0,Nouveau dataset : Non (interactions médicamenteuses de DrugBank et descripteurs chimiques SMILES).
+42964775,1,1,1,1,0,0,
+34686670,1,1,1,1,0,0,
+21490743,1,1,1,1,0,0,
+27851715,1,1,1,1,0,0,
+26909154,1,1,1,1,0,0,
+34955727,0,,0,0,0,0,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (Human Connectome Project).
+27570161,0,,0,,0,0,"Pays LMIC : Non (cohorte de l’Aortic Institute de Yale-New Haven, États-Unis ; affiliation chinoise distincte)."
+24586310,1,1,1,1,0,0,
+37835778,1,1,1,1,0,0,
+27839985,0,,,0,0,0,Nouveau dataset : Non (analyse des grossesses enregistrées dans le Gaucher Outcome Survey).
+41700711,0,0,,,0,0,"Santé humaine : Non (enquête sur la gratitude spirituelle et la perception du rôle infirmier, sans mesure clinique de santé)."
+35223880,0,0,,,0,0,"Santé humaine : Non (enquête connaissances/pratiques déclarées, sans mesure clinique ou biologique de santé)"
+29407239,1,1,1,1,0,0,
+39333222,1,1,1,1,0,0,
+32939030,0,,0,0,1,0,"Pays LMIC : Incertain (collaboration États-Unis, Japon et Brésil, lieu de collecte des échantillons non précisé)+Nouveau dataset : Non"
+39589968,0,0,,,0,0,"Santé humaine : Non (évaluation de supports de communication et de la satisfaction des usagers, sans données de santé cliniques ou biologiques)"
+40357344,1,1,1,1,0,0,
+31346962,0,,0,0,0,0,"Pays LMIC : Non (données du Human Connectome Project, collectées aux États-Unis ; les auteurs chinois ne sont pas le lieu de collecte)+Nouveau dataset : Non"
+26760913,1,1,1,1,0,0,
+39060920,1,1,1,1,0,0,
+40796344,1,1,1,1,0,0,
+29277063,1,1,1,1,0,0,
+21526654,1,1,1,1,0,0,
+39512283,0,0,,,0,0,"Santé humaine : Non (échantillons de sang et de lait de bovins laitiers, aucune donnée de santé humaine)"
+29056600,0,,0,,0,0,"Pays LMIC : Non (données collectées surtout en Allemagne, au Royaume-Uni et en France ; seul le site d'Ankara, en Turquie, est LMIC)"
+36261238,1,1,1,1,0,0,
+34886427,1,1,1,1,0,0,
+30584028,1,1,1,1,0,0,
+39319218,1,1,1,1,0,0,
+30412609,1,1,1,1,0,0,
+30271802,1,1,1,1,0,0,
+42743535,1,1,1,1,0,0,
+34624060,1,1,1,1,0,0,
+37853536,0,,0,,0,0,Pays LMIC : Non (Hong Kong et Taïwan sont des économies à revenu élevé)
+31871703,0,,0,,1,0,Pays LMIC : Incertain (lieu de collecte non précisé ; affiliations en Finlande et en Chine).
+42625531,0,0,0,0,1,0,"Santé humaine : Incertain (recherche fondamentale sur l’autophagie et le cancer, sans données de patients)+Pays LMIC : Incertain (auteurs en Chine, mais données multiomiques publiques sans lieu de collecte précisé)+Nouveau dataset : Non"
+35457639,1,1,1,1,0,0,
+32328087,1,1,1,1,0,0,
+36940826,0,0,,,0,0,Santé humaine : Non
+42952972,0,,0,0,1,0,"Pays LMIC : Incertain (aucune collecte de patients ; affiliation à Nanjing, Chine, mais les données viennent de bases internationales)+Nouveau dataset : Non"
+41347075,1,1,1,1,0,0,
+23913204,0,,,0,0,0,Nouveau dataset : Non
+32407969,0,,,0,0,0,Nouveau dataset : Non
+41914109,1,1,1,1,0,0,
+39735428,1,1,1,1,0,0,
+21568146,1,1,1,1,0,0,
+39159864,0,,0,0,0,0,"Pays LMIC : Non (aucune collecte de patients ; données du TCGA, issues des États-Unis, avec des auteurs affiliés en Chine)+Nouveau dataset : Non"
+38494367,0,,,0,0,0,Nouveau dataset : Non
+31207293,1,1,1,1,0,0,
+34643959,1,1,1,1,0,0,
+24884890,1,1,1,1,0,0,
+31382046,1,1,1,1,0,0,
+42627218,0,,0,0,1,0,"Pays LMIC : Incertain (aucune collecte de patients ; affiliations à Wuhan, Chine, mais les profils d'expression viennent de GEO, sans pays de collecte précisé)+Nouveau dataset : Non"
+40247961,0,,0,0,0,0,"Pays LMIC : Non (données du consortium SCOURGE incluant l’Espagne, pays à revenu élevé, et une cohorte latino-américaine ; présence de données non LMIC)+Nouveau dataset : Non (utilisation de résultats GWAS existants et de données individuelles déjà collectées dans SCOURGE)"
+29061027,0,,,0,0,0,Nouveau dataset : Non
+27114082,1,1,1,1,0,0,
+36861109,1,1,1,1,0,0,
+39438417,0,,0,0,0,0,"Pays LMIC : Non (analyse mondiale couvrant tous les pays, y compris à revenu élevé ; aucune collecte dans un pays LMIC précis)+Nouveau dataset : Non"
+41806444,0,,,0,0,0,Nouveau dataset : Non (réanalyse de données de surveillance AFP existantes)
+37624868,1,1,1,1,0,0,
+37396803,0,,0,0,0,0,"Pays LMIC : Non (données du UK Biobank, Royaume-Uni, pays à revenu élevé ; l'affiliation chinoise des auteurs n'est pas pertinente)+Nouveau dataset : Non"
+38997771,1,1,1,1,0,0,
+38285338,0,,,0,0,0,Nouveau dataset : Non
+31007219,0,0,,,0,0,"Santé humaine : Non (enquête par questionnaires dont une large part porte sur la perception de la qualité de l'éducation à la sortie, et non uniquement sur des données de santé)"
+34951382,1,1,1,1,0,0,
+27832136,0,,,0,0,0,Nouveau dataset : Non
+40695676,0,,0,0,0,0,"Pays LMIC : Non (données du UK Biobank, Royaume-Uni, pays à revenu élevé ; l'affiliation chinoise des auteurs n'est pas pertinente)+Nouveau dataset : Non"
+39010041,0,,0,0,0,0,"Pays LMIC : Non (données GWAS issues de FinnGen, UK Biobank, SpiroMeta et ENIGMA, d'origine surtout européenne ; l'affiliation chinoise des auteurs n'est pas pertinente)+Nouveau dataset : Non"
+37496432,1,1,1,1,0,0,
+40284203,0,,0,,0,0,"Pays LMIC : Non (Roumanie, pays à revenu élevé)"
+33566221,1,1,1,1,0,0,
+31156536,0,,0,0,0,0,"Pays LMIC : Non (Espagne, pays à revenu élevé)+Nouveau dataset : Non"
+23836570,1,1,1,1,0,0,
+34536736,1,1,1,1,0,0,
+38584562,0,0,,,0,0,"Santé humaine : Non (étude in silico de composés végétaux sans données de santé humaine, bien que la cible soit le diabète de type 2)"
+42708302,0,,,0,0,0,Nouveau dataset : Non
+39101116,0,,0,0,0,0,"Pays LMIC : Non (Royaume-Uni, UK Biobank)+Nouveau dataset : Non"
+38126470,1,1,1,1,0,0,
+36589930,0,0,,,0,0,"Santé humaine : Non (enquête par questionnaire auprès du personnel soignant sur la violence au travail et la perception des mesures de prévention, sans données de santé de patients)"
+40431663,1,1,1,1,0,0,
+41680439,0,,0,,0,0,"Pays LMIC : Non (lieu de collecte non établi ; affiliations en Suisse, Turquie, États-Unis, Royaume-Uni et Allemagne)"
+42417738,1,1,1,1,0,0,
+40344168,0,,0,,0,0,"Pays LMIC : Non (auteurs en Chine, Suisse, Pays-Bas, Danemark, Hongrie ; données cliniques probablement issues de Genève, pays à revenu élevé)"
+41717046,1,1,1,1,0,0,
+25980753,0,,0,,0,0,Pays LMIC : Non (essai multicentrique incluant 2 centres aux États-Unis et 2 en Chine ; présence de données issues d’un pays à revenu élevé)
+38136994,0,,,0,0,0,Nouveau dataset : Non
+39910596,1,1,1,1,0,0,
+34078102,0,,0,0,0,0,"Pays LMIC : Non (analyse multicentrique utilisant des 2 données africaines et européennes, notamment celles de la UK Biobank et du Million Veteran Program américains)+Nouveau dataset : Non"
+25106096,0,,,0,0,0,Nouveau dataset : Non
+37227582,1,1,1,1,0,0,
+34422855,1,1,1,1,0,0,
+39908965,0,,,0,0,0,Nouveau dataset : Non
+22619315,1,1,1,1,0,0,
+40983575,0,,,0,0,0,Nouveau dataset : Non
+35186011,0,,,0,0,0,Nouveau dataset : Non
+34117783,0,,,0,0,0,Nouveau dataset : Non
+35223763,1,1,1,1,0,0,
+38536559,1,1,1,1,0,0,
+35995752,0,0,,,0,0,"Santé humaine : Non (enquête psychosociale/organisationnelle sur perceptions, espoir et résilience, sans données cliniques ou biologiques de santé)"
+41904376,1,1,1,1,0,0,
+31282286,0,,0,0,0,0,"Pays LMIC : Non (données TCGA, sans collecte dans un pays précis ; la Chine n'est que le lieu d'affiliation de certains auteurs, d'un département de statistique)+Nouveau dataset : Non"
+37531033,0,,0,,0,0,Pays LMIC : Non (États-Unis ; étude menée dans la cohorte américaine REGARDS)
+41674994,0,,,0,0,0,Nouveau dataset : Non
+37187862,1,1,1,1,0,0,
+33455925,1,1,1,1,0,0,
+42267139,0,,0,0,0,0,"Pays LMIC : Non (données GEO publiques, GSE113957 et GSE48350, sans collecte par les auteurs ; l'Allemagne et la Turquie ne sont que des lieux d'affiliation)+Nouveau dataset : Non"
+38334792,0,,,0,0,0,Nouveau dataset : Non
+31043895,1,1,1,1,0,0,
+38298716,0,,,0,0,0,Nouveau dataset : Non
+37733296,1,1,1,1,0,0,
+22248333,1,1,1,1,0,0,
+28599171,0,,0,,0,0,"Pays LMIC : Non (Russie, classée à revenu élevé par la Banque mondiale, exercice 2027 ; pays à revenu intermédiaire lors de la collecte)."
+39618898,1,1,1,1,0,0,
+40165277,0,,0,0,0,0,"Pays LMIC : Non (Royaume-Uni et Finlande, données issues de UK Biobank et FinnGen) + Nouveau dataset : Non (analyse secondaire de données GWAS existantes)"
+39476956,1,1,1,1,0,0,
+33116717,1,1,1,1,0,0,
+37159685,0,0,,,0,0,"Santé humaine : Non (étude vétérinaire sur la fièvre aphteuse chez les bovins et enquête auprès des éleveurs sur leurs pratiques de prévention, sans données de santé humaine)."
+41199390,0,,,0,0,0,"Nouveau dataset : Non (rapport du premier cas de Mpox en Zambie et suivi de ses contacts, sans constitution d’un jeu de données de recherche distinct)."
+33006799,0,,0,0,1,0,"Nouveau dataset : Non (réutilisation des bases TWOSIDES et LINCS L1000 pour prédire les effets indésirables des interactions médicamenteuses, sans nouvelle collecte auprès de patients) + Pays LMIC : Incertain (origine géographique des données individuelles non précisée)."
+35526225,0,,0,0,1,0,"Pays LMIC : Incertain (origine des 20 examens cliniques SPECT/CT non confirmée) + Nouveau dataset : Incertain (simulations et retraitement d’images cliniques, collecte originale non confirmée après vérification des sources accessibles)."
+38935203,0,,,0,0,0,Nouveau dataset : Non pour la santé humaine (nouveaux prélèvements réalisés sur 122 animaux au Yémen ; les 34 séquences d’origine humaine proviennent de la base GenBank).
+39584437,0,0,,,0,0,"Santé humaine : Non (étude de la conformité réglementaire des emballages de 100 marques de cigarettes au Pakistan, sans collecte de données sur la santé ou la consommation de tabac des individus)."
+28464968,0,,,0,0,0,"Nouveau dataset : Non (analyse secondaire de données de traumatologie recueillies en Afghanistan, issues des registres militaires américains DoDTR et PHTR, sans collecte supplémentaire propre à cette étude)."
+28520719,0,,,0,0,0,"Nouveau dataset : Non (analyse secondaire du registre préexistant Gulf SAFE, regroupant 2 043 patients de six pays, dont le Yémen, sans collecte supplémentaire propre à cette étude)."
+36312577,1,1,1,1,0,0,
+29983485,0,,0,0,0,0,"Pays LMIC : Non (États-Unis, données issues d’une étude du NIH) + Nouveau dataset : Non (réanalyse du jeu de données GSE5220 de la base GEO sur le VIH, sans nouvelle collecte)"
+37389013,1,1,1,1,0,0,
+27419636,1,1,1,1,0,0,
+40168507,1,1,1,1,0,0,
+37046491,1,1,1,1,0,0,
+40437720,1,1,1,1,0,0,
+40437520,1,1,1,1,0,0,
+37892876,0,,,0,0,0,"Nouveau dataset : Non (dataset public DigestPath2019, 455 images augmentées artificiellement jusqu’à 35 000)."
+21163020,1,1,1,1,0,0,
+42425243,1,1,1,1,0,0,
+25194897,0,,,0,0,0,Nouveau dataset : Non (étude méthodologique sur données simulées et microarrays d'origine inconnue)
+40902134,0,,,0,0,0,"Nouveau dataset : Non (analyse secondaire des données alimentaires et cognitives de 12 772 participants de la cohorte brésilienne ELSA-Brasil, recueillies entre 2008 et 2019, sans collecte supplémentaire)."
+27522061,0,,,0,0,0,"Nouveau dataset : Non (méta-analyse des données individuelles de cinq cohortes préexistantes, dont MHAS au Mexique et SABE au Brésil, sans nouvelle collecte auprès des participants)."
+40770875,0,0,,,0,0,"Santé humaine : Non (étude de bioinformatique principalement consacrée au génotypage des plantes et à l’amélioration génétique des cultures, utilisant des génomes humains à des fins de comparaison méthodologique, sans étude de santé humaine)."
+26448141,0,0,,,0,0,"Santé humaine : Non (étude visant à améliorer le génotypage des plantes, avec utilisation de génomes humains uniquement pour évaluer les performances de l’algorithme)."
+33335811,0,,,0,0,0,"Nouveau dataset : Non pour les données de patients (réutilisation de GEO GSE26459 et Kaplan–Meier Plotter, avec validation expérimentale sur des lignées cellulaires MCF-7 préexistantes, sans nouvelle collecte clinique)."
+38198699,0,,0,0,0,0,"Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (réanalyse des données biologiques, génétiques et cliniques de 34 237 participants de la UK Biobank, sans nouvelle collecte)."
+34621809,0,0,,,0,0,"Santé humaine : Non (enquête menée au Kenya sur les connaissances et pratiques des éleveurs et professionnels vétérinaires concernant l’utilisation d’antimicrobiens chez les animaux, sans données de santé humaine)."
+42563373,0,0,,,0,0,"Santé humaine : Non (enquête auprès de 715 adultes au Kenya sur la religiosité, la communication interpersonnelle et les comportements de prévention des maladies transmissibles, sans données sur leur état de santé)."
+33660964,0,1,0,0,0,0,"Pays LMIC : Non (Croatie, pays à revenu élevé) + Nouveau dataset : Non (analyse secondaire d’un sous-groupe d’une cohorte prospective existante, utilisant les mesures de cortisol salivaire prévues dans le protocole initial). Santé humaine : Oui — Détection du cancer de l’œsophage à partir d’images endoscopiques. Pays LMIC : Oui (Chine) — Le dataset EEC-2022 provient du West China Hospital."
+40124037,0,,,0,0,0,"Nouveau dataset : Non — Après vérification du texte intégral, les auteurs réutilisent trois datasets existants : EEC-2022, CVC-ClinicDB et KVASIR. Aucune nouvelle collecte clinique n’est décrite. Le dataset EEC-2022 est également disponible sur GitHub."
+32256622,1,1,1,1,0,0,
+40964422,1,1,1,1,0,0,
+31041233,0,0,,,0,0,"Santé humaine : Non (enquête sur la connaissance et l’utilisation des prestations sociales par les personnes âgées, sans mesure de santé)."
+41514388,1,1,1,1,0,0,
+41102776,1,1,1,1,0,0,
+40405081,1,1,1,1,0,0,
+39421833,0,0,,,0,0,Santé humaine : Non (surveillance de la résistance antimicrobienne dans les eaux usées et l’environnement des abattoirs).
+41958513,0,,0,,0,0,"Pays LMIC : Non (Roumanie, patients opérés dans le centre des auteurs)."
+42292201,1,1,1,1,0,0,
+36521885,0,,0,0,0,0,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (réutilisation de MIMIC-IV).
+42785184,1,1,1,1,0,0,
+28371532,1,1,1,1,0,0,
+34461827,0,,,0,0,0,"Nouveau dataset : Non (simulations et réanalyse de séquences existantes SRA, SRP074289 et SRA053195)."
+38687883,1,1,1,1,0,0,
+31783344,1,1,1,1,0,0,
+22938440,1,1,1,1,0,0,
+36989321,1,1,1,1,0,0,
+24347946,0,0,,,0,0,Santé humaine : Non (attitudes de 308 étudiants infirmiers envers les personnes ayant tenté de se suicider).
+36713893,0,0,,,0,0,"Santé humaine : Non (satisfaction professionnelle et engagement au travail des infirmiers, sans données cliniques)."
+29041985,1,1,1,1,0,0,
+32337326,0,,,0,0,0,Nouveau dataset : Non (compilation et validation de données génétiques issues de ressources existantes sur Alzheimer).
+39758019,1,1,1,1,0,0,
+42820835,0,,,0,0,0,Nouveau dataset : Non (PhysioNet/CinC 2017 et échantillons latents synthétiques).
+39624090,1,1,1,1,0,0,
+41936003,1,1,1,1,0,0,
+23403259,1,1,1,1,0,0,
+42087054,0,0,,,0,0,"Santé humaine : Non (enquête sur les pratiques diagnostiques de 172 allergologues, sans données individuelles de patients)."
+37697014,0,,0,,0,0,"Pays LMIC : Non (échantillons des protocoles CCP-UK et AVIS, Royaume-Uni)."
+41204133,1,1,1,1,0,0,
+41561546,1,1,1,1,0,0,
+42249707,0,,0,0,0,0,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (UK Biobank).
+35718768,0,,,0,0,0,"Nouveau dataset : Non. Analyse de GISAID, NCBI, données cliniques publiques et 1000 Genomes ; les séquences de validation vietnamiennes sont fournies par Hanoi Medical University, sans nouvelle collecte décrite dans les méthodes."
+32281515,1,1,1,1,0,0,
+42853357,0,,,0,0,0,"Nouveau dataset : Non (analyse des données de la cohorte préexistante Born in Guangzhou, sans collecte supplémentaire décrite)."
+32416358,0,,,0,0,0,Nouveau dataset : Non (réanalyse de l’étude Seven Northeastern Cities menée en 2012-2013).
+34353199,1,1,1,1,0,0,
+28317213,1,1,1,1,0,0,
+33323117,1,1,1,1,0,0,
+40068710,1,1,1,1,0,0,
+30255818,0,,,0,0,0,Nouveau dataset : Non (comparaison de méthodes à partir des données réelles et simulées fournies par GAW20).
+40382467,1,1,1,1,0,0,
+40034878,0,,0,,0,0,"Pays LMIC : Non (Japon, données de cardiotocographie de six établissements)."
+28085009,1,1,1,1,0,0,
+26142464,1,1,1,1,0,0,
+34025336,1,1,1,1,0,0,
+40660678,0,,,0,0,0,Nouveau dataset : Non (synthèse de mesures historiques d’exposition au formaldéhyde issues de publications et de bases de surveillance).
+31857670,0,,0,0,0,0,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (UK Biobank).
+41671296,0,,,0,0,0,"Nouveau dataset : Non (analyses de GEO et TCGA-LUAD, simulations moléculaires)."
+41582508,1,1,1,1,0,0,
+34495985,1,1,1,1,0,0,
+21912050,1,1,1,1,0,0,
+41622437,0,,0,,0,0,Pays LMIC : Non (Taïwan).
+41272861,0,0,,,0,0,Santé humaine : Non (sondage sur les opinions des oncologues à propos d’une controverse médiatique).
+28710271,0,0,0,,0,0,Santé humaine : Non (virus chez les chauves-souris) + Pays LMIC : Non (Luxembourg).
+34451017,0,0,,,0,0,Santé humaine : Non (reconnaissance de scènes en télédétection).
+38781369,0,,0,,1,0,"Pays LMIC : Incertain (sites de collecte non confirmés, consortium surtout américain)"
+25535244,0,,,0,0,0,Nouveau dataset : Non (simulations et données génomiques existantes du Wellcome Trust Case Control Consortium).
+40017972,1,1,1,1,0,0,
+22983074,1,1,1,1,0,0,
+41274086,0,,,0,0,0,"Nouveau dataset : Non (CVC-ClinicDB, Kvasir-SEG, CVC-ColonDB et ETIS-LaribPolypDB)."
+35751110,1,1,1,1,0,0,
+32198837,0,,,0,0,0,Nouveau dataset : Non (analyse de sous-groupes des registres préexistants MASCOT et REMEDEE).
+39902002,1,1,1,1,0,0,
+40156442,0,0,,,0,0,Santé humaine : Non (évaluation psychométrique du test de cognition sociale dans des échantillons non cliniques).
+42506614,1,1,1,1,0,0,
+39239802,0,0,,,0,0,"Santé humaine : Non (pratiques de communication des infirmiers en oncologie, sans données de patients)."
+42004170,1,1,1,1,0,0,
+37382821,0,,,0,0,0,Nouveau dataset : Non (analyse secondaire de 21 010 participants de la Henan Rural Cohort).
+34740924,1,1,1,1,0,0,
+29321050,1,1,1,1,0,0,
+24741652,0,0,,,0,0,Santé humaine : Non (évaluation du personnel enseignant des universités médicales).
+35433962,0,0,,,0,0,"Santé humaine : Non (enquête sur le choix de l’établissement et l’expérience de soins, sans mesure clinique comme critère principal)."
+30945522,0,,,0,0,0,Nouveau dataset : Non (analyse de sous-groupes du registre APOLLON).
+42602305,0,0,,,0,0,"Santé humaine : Non (consensus Delphi de 20 experts pour définir les variables d’un futur dataset, sans données de patients)."
+38427654,1,1,1,1,0,0,
+23043919,1,1,1,1,0,0,
+33605046,0,,0,0,0,0,Pays LMIC : Non (Hong Kong) + Nouveau dataset : Non (Hong Kong Diabetes Register).
+29754478,0,0,,,0,0,"Santé humaine : Non (prélèvements sur garrots et robinets hospitaliers, sans données de patients)."
+36059966,0,,,0,0,0,"Nouveau dataset : Non (GEO GSE30528, GSE30529, GSE47183 et GSE47184)."
+38016373,1,1,1,1,0,0,
+26915428,1,1,1,1,0,0,
+34938313,0,,,0,0,0,"Nouveau dataset : Non (GEO GSE32894, GSE13507 et TCGA ; validation uniquement sur lignées cellulaires)."
+40259413,0,0,,,0,0,"Santé humaine : Non (insécurité alimentaire et stratégies économiques des ménages, sans mesures individuelles de santé)."
+31007607,0,,,0,0,0,Nouveau dataset : Non (réanalyse de données de méthylation et expression de GEO et TCGA).
+37013576,1,1,1,1,0,0,
+30934650,1,1,1,1,0,0,
+42723412,0,,,0,0,0,Nouveau dataset : Non (données GEO GSE132903 et GSE122063).
+38782354,1,1,1,1,0,0,
+31099866,0,0,,,0,0,"Santé humaine : Non (collecte supplémentaire sur les coûts et conséquences financières de l’infarctus, mais pas de données cliniques nouvelles)."
+32239479,0,,,0,0,0,"Nouveau dataset : Non (modélisation à partir des études MERGE, XTEND et REACH)."
+34667277,0,,,0,0,0,"Nouveau dataset : Non (lignées cellulaires gastriques modifiées et datasets publics, sans nouvelle collecte auprès de patients)."
+35997124,0,0,,,0,0,Santé humaine : Non (sondage des endoscopistes sur leurs pratiques et leur formation).
+39137593,0,,0,,0,0,"Pays LMIC : Non (étude multicentrique internationale incluant des centres de pays à revenu élevé, notamment Italie, Royaume-Uni et Suisse)."
+42210527,1,1,1,1,0,0,
+42609308,1,1,1,1,0,0,
+33209230,0,,,0,0,0,Nouveau dataset : Non (enquête démographique et de santé ZDHS 2013-2014).
+41782885,0,0,,0,0,0,Santé humaine : Non pour la nouvelle collecte (modèle murin) + Nouveau dataset : Non pour les données humaines (GEO).
+40262578,0,,,0,0,0,Nouveau dataset : Non pour les patients (réanalyse RNA-seq de l’Université de l’Alberta et validation in vitro sur macrophages de donneurs sains).
+42181291,0,,,0,0,0,"Nouveau dataset : Non (BraTS2020 et IXI, synthèse d’images)."
+37226220,1,1,1,1,0,0,
+42216319,0,,,0,0,0,"Nouveau dataset : Non pour les patients (bases de données transcriptomiques, modélisation et validation expérimentale sans collecte clinique)."
+26478679,1,1,1,1,0,0,
+36814220,1,1,1,1,0,0,
+40121402,0,,0,,0,0,"Pays LMIC : Non (Autriche, 32 patients)."
+41068678,1,1,1,1,0,0,
+25847306,0,,0,0,0,0,Pays LMIC : Non (Taïwan) + Nouveau dataset : Non (Taiwan Stroke Registry).
+39568741,1,1,1,1,0,0,
+37196457,0,,,0,0,0,Nouveau dataset : Non (16 jeux de données de référence provenant de bases et publications existantes).
+39438953,1,1,1,1,0,0,
+40382429,1,1,1,1,0,0,
+27022604,1,1,1,1,0,0,
+39499758,1,1,1,1,0,0,
+25503283,1,1,1,1,0,0,
+32928846,1,1,1,1,0,0,
+42423269,0,,,0,0,0,Nouveau dataset : Non (Autism Diagnosis dataset de Kaggle).
+34091114,0,,,0,0,0,"Nouveau dataset : Non. Le texte éditeur confirme que toutes les données viennent de CGGA et GEO (GSE62153 et GSE72951). Les 43 tumeurs de validation correspondent à GSE62153, collectées en Corée du Sud."
+31012598,1,1,1,1,0,0,
+39195604,0,,0,,0,0,Pays LMIC : Non (Croatie).
+27229861,0,0,,,0,0,"Santé humaine : Non (prédiction informatique de protéines hydrolases bactériennes, sans données de patients)."
+41234386,0,,,0,0,0,Nouveau dataset : Non (revue systématique d’études précliniques).
+38280720,1,1,1,1,0,0,
+36442813,0,,0,,0,0,"Pays LMIC : Non (échantillons humains de la biobanque de Victoria, Australie ; expériences principales chez la souris)."
+31477938,1,1,1,1,0,0,
+29861844,0,,,0,0,0,"Nouveau dataset : Non (TCGA/TANRIC, ArrayExpress ERP000550, GEO GSE29079 et GSE21034)."
+36414867,0,,0,0,0,0,Pays LMIC : Non (Portugal) + Nouveau dataset : Non (enquête nationale nutrition et activité physique 2015/2016).
+28217603,1,1,1,1,0,0,
+26449375,1,1,1,1,0,0,
+21071735,1,1,1,1,0,0,
+42305866,1,1,1,1,0,0,
+39359537,1,1,1,1,0,0,
+39787178,1,1,1,1,0,0,
+42402610,1,1,1,1,0,0,
+34869011,1,1,1,1,0,0,
+33542045,1,1,1,1,0,0,
+28187733,0,,0,0,0,0,"Pays LMIC : Non (Croatie) + Nouveau dataset : Non (protocole de recherche, sans résultats de collecte dans cet article)."
+42474563,1,1,1,1,0,0,
+27497145,0,,0,,0,0,"Pays LMIC : Non (Sydney, Australie ; participants immigrés chinois)."
+30293308,1,1,1,1,0,0,
+41546820,1,1,1,1,0,0,
+23212896,1,1,1,1,0,0,
+39967753,1,1,1,1,0,0,
+29047230,0,,,0,0,0,Nouveau dataset : Non (réanalyse de TCGA et de quatre datasets GEO).
+30646128,0,,,0,0,0,"Nouveau dataset : Non (analyse écologique des signalements de gastro-entérite au système national chinois de surveillance, 2007-2016)."
+31770397,1,1,1,1,0,0,
+32939848,0,0,0,,0,0,Pays LMIC : Non (Hong Kong) + Santé humaine : Non (évaluation de la motivation et des comportements préventifs des élèves).
+42125633,0,,0,0,0,0,"Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (MIMIC-IV, eICU-CRD, Northwestern ICU)."
+38223633,1,1,1,1,0,0,
+29334959,1,1,1,1,0,0,
+40118861,0,,,0,0,0,"Nouveau dataset : Non pour les patients (lignées cellulaires CNE2, C666-1 et NP69 ; données HRA003340, GEO et TCGA)."
+37179911,1,1,1,1,0,0,
+33107449,1,1,1,1,0,0,
+36052054,1,1,1,1,0,0,
+41532884,0,,,0,0,0,"Nouveau dataset : Non (réanalyse du West China Pregnancy Registry of Epilepsy, sans données supplémentaires propres à cette étude confirmées)."
+31685355,1,1,1,1,0,0,
+42740063,0,,,0,0,0,"Nouveau dataset : Non (simulation fondée sur la littérature, exclusivement données synthétiques)."
+23745098,0,0,,,0,0,Santé humaine : Non (enquête sur l’enseignement de la radiologie auprès des radiologues et résidents).
+29613879,0,,0,0,0,0,Pays LMIC : Non (Taïwan) + Nouveau dataset : Non (réutilisation des bases de surveillance hospitalière).
+41808692,0,,,0,0,0,"Nouveau dataset : Non (le texte intégral précise une analyse rétrospective d’un système de surveillance sentinelle préexistant, sans collecte supplémentaire propre à l’étude)."
+39692906,0,0,,,0,0,"Santé humaine : Non (résidus de pesticides dans les eaux et pratiques agricoles, sans données de santé individuelle)."
+22464508,1,1,1,1,0,0,
+41005346,0,,0,,0,0,"Pays LMIC : Non (États-Unis, essai clinique sur des adultes)."
+39267045,1,1,1,1,0,0,
+42625984,1,1,1,1,0,0,
+24158644,1,1,1,1,0,0,
+30453423,1,1,1,1,0,0,
+38409844,1,1,1,1,0,0,
