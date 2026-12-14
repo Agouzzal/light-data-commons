@@ -2,3 +2,5 @@ requests
 pandas
 scikit-learn
 matplotlib
+anthropic
+openpyxl
