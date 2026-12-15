@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://light-data-commons/schemas/datacard.schema.json",
+  "title": "DataCard (proposition v0.1)",
+  "description": "One card = one candidate dataset. It can be linked to several publications, and one publication can produce several cards. Each information is an Assertion: its value, its status (declared, inferred, verified or unknown), its method and its textual evidence. A missing information is a null value with status unknown, never a guess.",
+  "type": "object",
+  "required": ["schema_version", "card_id", "dataset", "publications", "access", "contacts", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "card_id": {"type": "string", "pattern": "^GDC-S-[0-9]+-[0-9]+$", "description": "GDC-S-<PMID of the main publication>-<dataset number in that article>. Kept stable after merges (the other ids go to merged_ids)."},
+    "merged_ids": {"type": "array", "items": {"type": "string"}, "description": "Ids of cards merged into this one (same dataset seen in several articles)."},
+
+    "dataset": {
+      "type": "object",
+      "required": ["title", "description", "data_types", "countries"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {"$ref": "#/$defs/text", "description": "Short descriptive title of the dataset (not of the article). LLM, with evidence."},
+        "description": {"$ref": "#/$defs/text"},
+        "study_design": {"$ref": "#/$defs/enumAssertion", "description": "cross_sectional | cohort | rct | case_control | qualitative | surveillance | registry | mixed_methods | other"},
+        "data_types": {"$ref": "#/$defs/listAssertion", "description": "HTML values: Tabular, Text, Time series, Geospatial, Image, Omics, Speech/audio, Video, Ultrasound."},
+        "countries": {"$ref": "#/$defs/listAssertion", "description": "Countries where data were collected (LMIC_countries of the screening, then checked in the text)."},
+        "subnational_location": {"$ref": "#/$defs/text"},
+        "population": {"$ref": "#/$defs/text"},
+        "sample_size": {"$ref": "#/$defs/sampleSize"},
+        "collection_period": {"$ref": "#/$defs/period"},
+        "variables": {"$ref": "#/$defs/text"},
+        "data_language": {"$ref": "#/$defs/listAssertion"},
+        "file_format": {"$ref": "#/$defs/text", "description": "Unknown until a repository or custodian confirms it."},
+        "file_size_bytes": {"$ref": "#/$defs/intAssertion"},
+        "sensitivity_flags": {"$ref": "#/$defs/listAssertion", "description": "identifiable | minors | hiv_status | mental_health | genetic | geolocated | sexual_health | other_sensitive. Inferred, helps anticipate the conditions."},
+        "dataset_version": {"$ref": "#/$defs/text"},
+        "cohort_family": {"$ref": "#/$defs/text", "description": "Named cohort or study (e.g. AMANHI, ZAPPS). Used for deduplication."},
+        "identifiers": {
+          "type": "array",
+          "description": "Identifiers that link publications to the same dataset.",
+          "items": {"type": "object", "required": ["scheme", "value", "where"],
+            "additionalProperties": false,
+            "properties": {
+              "scheme": {"enum": ["trial_registry", "accession", "data_doi", "repository_url", "cohort_name", "ethics_reference", "grant_id"]},
+              "value": {"type": "string"},
+              "where": {"enum": ["das", "fulltext", "abstract", "registry", "human"]},
+              "evidence": {"$ref": "#/$defs/evidence"}}}
+        }
+      }
+    },
+
+    "publications": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["pmid", "role", "title", "year", "statement"],
+        "additionalProperties": false,
+        "properties": {
+          "pmid": {"type": "string"},
+          "pmcid": {"type": ["string", "null"]},
+          "doi": {"type": ["string", "null"]},
+          "role": {"enum": ["primary", "secondary_analysis", "protocol", "related"], "description": "primary = article that describes the data collection."},
+          "title": {"type": "string"},
+          "journal": {"type": ["string", "null"]},
+          "year": {"type": ["string", "null"]},
+          "published_date": {"type": ["string", "null"], "description": "Full date from JATS pub-date (epub, otherwise ppub)."},
+          "article_licence": {"type": ["string", "null"], "description": "Licence of the ARTICLE, never presented as the licence of the dataset."},
+          "statement": {
+            "type": "object",
+            "required": ["text", "category", "location"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {"type": ["string", "null"], "description": "Verbatim, never paraphrased."},
+              "category": {"enum": ["open", "in_paper", "on_request", "restricted", "not_available", "not_applicable", "other", "not_mentioned", "no_fulltext"]},
+              "category_method": {"const": "rules_v1"},
+              "location": {"enum": ["section", "inline-header", "sentence", "fulltext", "none"]},
+              "source_url": {"type": ["string", "null"]}
+            }
+          },
+          "screening": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "decision": {"enum": ["keep", "not_screened"]},
+              "score": {"type": ["number", "null"]},
+              "lmic_countries": {"type": ["string", "null"]},
+              "new_dataset_why": {"type": ["string", "null"]},
+              "human_verified": {"type": "boolean"}
+            }
+          },
+          "funding": {"$ref": "#/$defs/listAssertion"},
+          "ethics_approval": {"$ref": "#/$defs/text", "description": "Committee and reference number, often asked for in a request."},
+          "trial_registration": {"$ref": "#/$defs/listAssertion"}
+        }
+      }
+    },
+
+    "access": {
+      "type": "object",
+      "required": ["html_access", "declared_route", "verified_open", "requirements"],
+      "additionalProperties": false,
+      "properties": {
+        "html_access": {"enum": ["open", "conditional", "paid", "inaccessible", "unclear"], "description": "Value shown in the catalogue. on_request/restricted → conditional; open only if verified_open; not_available → inaccessible; otherwise unclear."},
+        "declared_route": {"$ref": "#/$defs/enumAssertion", "description": "author_request | named_person | institutional_custodian | data_access_committee | government_body | repository_controlled | public_repository | in_article | none_stated"},
+        "custodian": {"$ref": "#/$defs/custodian"},
+        "scope_offered": {"$ref": "#/$defs/text", "description": "What is offered: 'de-identified data', 'transcripts', 'a subset', 'data underlying the figures'…"},
+        "requirements": {
+          "type": "object",
+          "description": "Each requirement is true/false/null (null = not stated, which differs from false).",
+          "additionalProperties": false,
+          "properties": {
+            "reasonable_request": {"$ref": "#/$defs/boolAssertion"},
+            "research_proposal": {"$ref": "#/$defs/boolAssertion"},
+            "ethics_approval_of_requester": {"$ref": "#/$defs/boolAssertion"},
+            "data_use_agreement": {"$ref": "#/$defs/boolAssertion"},
+            "custodian_permission": {"$ref": "#/$defs/boolAssertion"},
+            "non_commercial_only": {"$ref": "#/$defs/boolAssertion"},
+            "deidentified_only": {"$ref": "#/$defs/boolAssertion"},
+            "collaboration_or_coauthorship": {"$ref": "#/$defs/boolAssertion"},
+            "fee": {"$ref": "#/$defs/text"}
+          }
+        },
+        "restriction_reasons": {"$ref": "#/$defs/listAssertion", "description": "privacy | ethics_committee | consent_scope | third_party_ownership | legal_or_government | commercial | ongoing_analysis | not_stated"},
+        "availability_plan": {"$ref": "#/$defs/availabilityPlan"},
+        "repository": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "url": {"type": ["string", "null"]},
+            "where_found": {"enum": ["das", "fulltext", "human", null]},
+            "verified": {"type": "boolean", "description": "true only after the repository page/metadata was checked."},
+            "verified_on": {"type": ["string", "null"]},
+            "files": {"type": "array", "items": {"$ref": "#/$defs/file"}}
+          }
+        },
+        "verified_open": {"type": "boolean", "description": "Never true without a repository check. Default false."}
+      }
+    },
+
+    "contacts": {
+      "type": "array",
+      "description": "Ordered by priority for a request. Emails are the ones published in the article; deliverability is unknown until tested.",
+      "items": {"$ref": "#/$defs/contact"}
+    },
+
+    "contact_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "date"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {"enum": ["contacted", "reply", "bounced", "follow_up", "outcome", "dua_established"]},
+          "date": {"type": "string", "format": "date"},
+          "label": {"type": ["string", "null"]},
+          "contact_email": {"type": ["string", "null"]},
+          "note": {"type": ["string", "null"]}
+        }
+      }
+    },
+
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eligibility_status": {"enum": ["llm_screened_not_human_verified", "human_verified_eligible", "human_verified_ineligible"]},
+        "dedup_status": {"enum": ["unreviewed", "candidate_duplicate", "merged", "distinct"]},
+        "dedup_candidates": {"type": "array", "items": {"type": "string"}},
+        "priority_score": {"type": ["number", "null"], "description": "Request-priority score computed by rules (documented formula), not a fact."},
+        "gaps": {"type": "array", "items": {"type": "string"}, "description": "Fields that are still unknown, generated automatically."},
+        "reviewer_notes": {"type": ["string", "null"]}
+      }
+    },
+
+    "provenance": {
+      "type": "object",
+      "required": ["generated_at", "pipeline_version", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "generated_at": {"type": "string", "format": "date-time"},
+        "pipeline_version": {"type": "string"},
+        "sources": {"type": "array", "items": {"type": "string"}, "description": "Files and versions used (e.g. availability_final_filter_b.csv@sha256)."},
+        "llm": {"type": ["object", "null"], "properties": {"model": {"type": "string"}, "prompt_hash": {"type": "string"}, "raw_response_path": {"type": "string"}}}
+      }
+    }
+  },
+
+  "$defs": {
+    "status": {"enum": ["author_stated", "extracted", "inferred", "verified", "unknown"],
+      "description": "author_stated: written by the authors, quoted. extracted: structural metadata (PubMed/JATS), not interpreted. inferred: deduced by rules or LLM. verified: checked against an external source (repository, registry, reply from the custodian). unknown: not found."},
+    "method": {"enum": ["pubmed", "jats", "rule", "llm", "human", "repository_check", "registry_check", "custodian_reply", "none"]},
+    "evidence": {
+      "type": ["object", "null"],
+      "required": ["quote", "section"],
+      "additionalProperties": false,
+      "properties": {
+        "quote": {"type": "string", "description": "Verbatim text, checked automatically by an exact search in the source."},
+        "section": {"type": "string", "description": "abstract | methods | das | author-notes | funding | ethics | registry | …"},
+        "source_url": {"type": ["string", "null"]},
+        "char_offset": {"type": ["integer", "null"]}
+      }
+    },
+    "assertionBase": {
+      "type": "object",
+      "required": ["status", "method"],
+      "properties": {
+        "status": {"$ref": "#/$defs/status"},
+        "method": {"$ref": "#/$defs/method"},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "confidence": {"enum": ["high", "medium", "low", null]},
+        "checked_on": {"type": ["string", "null"], "format": "date"}
+      }
+    },
+    "text": {"allOf": [{"$ref": "#/$defs/assertionBase"}, {"properties": {"value": {"type": ["string", "null"]}}, "required": ["value"]}]},
+    "intAssertion": {"allOf": [{"$ref": "#/$defs/assertionBase"}, {"properties": {"value": {"type": ["integer", "null"]}}, "required": ["value"]}]},
+    "boolAssertion": {"allOf": [{"$ref": "#/$defs/assertionBase"}, {"properties": {"value": {"type": ["boolean", "null"]}}, "required": ["value"]}]},
+    "enumAssertion": {"allOf": [{"$ref": "#/$defs/assertionBase"}, {"properties": {"value": {"type": ["string", "null"]}}, "required": ["value"]}]},
+    "listAssertion": {"allOf": [{"$ref": "#/$defs/assertionBase"}, {"properties": {"value": {"type": "array", "items": {"type": "string"}}}, "required": ["value"]}]},
+    "sampleSize": {"allOf": [{"$ref": "#/$defs/assertionBase"}, {"properties": {
+      "value": {"type": ["integer", "null"]},
+      "unit": {"type": ["string", "null"], "description": "participants, households, samples, clips, records… never added across units."},
+      "label": {"type": ["string", "null"], "description": "Text as shown on the card, e.g. '1,187 adults'."},
+      "explanation": {"type": ["string", "null"]}}, "required": ["value"]}]},
+    "period": {"allOf": [{"$ref": "#/$defs/assertionBase"}, {"properties": {
+      "start": {"type": ["string", "null"], "description": "YYYY, YYYY-MM or YYYY-MM-DD"},
+      "end": {"type": ["string", "null"]},
+      "label": {"type": ["string", "null"]}}}]},
+    "custodian": {"allOf": [{"$ref": "#/$defs/assertionBase"}, {"properties": {
+      "name": {"type": ["string", "null"]},
+      "type": {"enum": ["corresponding_author", "named_author", "pi", "institution", "ethics_committee", "data_access_committee", "government", "funder", "repository", "third_party", null]},
+      "email": {"type": ["string", "null"]},
+      "url": {"type": ["string", "null"]}}}]},
+    "contact": {
+      "type": "object",
+      "required": ["name", "role", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": ["string", "null"]},
+        "role": {"enum": ["named_in_statement", "custodian", "corresponding_author", "first_author", "last_author", "pi"]},
+        "email": {"type": ["string", "null"]},
+        "email_domain_type": {"enum": ["institutional", "personal", "unknown"]},
+        "orcid": {"type": ["string", "null"]},
+        "affiliation": {"type": ["string", "null"]},
+        "source": {"enum": ["statement", "jats_corresp", "jats_contrib", "pubmed", "human"]},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "published_year": {"type": ["string", "null"], "description": "An email published in 2014 has a high risk of no longer working."},
+        "deliverability": {"enum": ["untested", "delivered", "bounced"]}
+      }
+    },
+    "availabilityPlan": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "timingType": {"enum": ["unspecified", "milestone", "after", "embargo", "on_publication"]},
+        "date": {"type": "string"},
+        "dateLabel": {"type": "string"},
+        "conditions": {"type": "string"},
+        "quote": {"type": "string"},
+        "sourceType": {"type": "string"},
+        "sourceUrl": {"type": "string"},
+        "recordedOn": {"type": "string"},
+        "verifiedReleased": {"type": "boolean"}
+      }
+    },
+    "file": {
+      "type": "object",
+      "required": ["name", "url"],
+      "properties": {"name": {"type": "string"}, "bytes": {"type": ["integer", "null"]}, "url": {"type": "string"}, "sha256": {"type": ["string", "null"]}}
+    }
+  }
+}

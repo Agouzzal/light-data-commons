@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Global Data Commons — internal DataCards catalogue</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="dc-access-gallery">
+  <header>
+    <p class="internal-banner" role="note">Internal to the research team — contains author e-mail addresses. Do not publish or share outside the team.</p>
+    <h1>Global Data Commons — DataCards catalogue</h1>
+    <p id="subtitle">Candidate datasets from LMIC human-health studies whose data are declared available on request or restricted. Loading…</p>
+  </header>
+
+  <section class="stats" aria-label="Catalogue statistics">
+    <div class="stat-row" id="stats-global"></div>
+    <p class="stat-note" id="stats-selection" aria-live="polite"></p>
+  </section>
+
+  <div class="selectors">
+    <label class="search-field">Keywords
+      <input id="q" type="search" placeholder='e.g. malaria children, "sickle cell", Ethiop*' autocomplete="off">
+    </label>
+    <label>Organisation
+      <input id="org" list="org-list" placeholder="e.g. University of Gondar" autocomplete="off">
+      <datalist id="org-list"></datalist>
+    </label>
+    <label>Year
+      <span class="year-range"><input id="year_min" type="number" inputmode="numeric" aria-label="From year"> –
+      <input id="year_max" type="number" inputmode="numeric" aria-label="To year"></span>
+    </label>
+    <label>Sort
+      <select id="sort">
+        <option value="relevance">Relevance (with keywords)</option>
+        <option value="year_desc">Newest first</option>
+        <option value="year_asc">Oldest first</option>
+        <option value="size_desc">Largest sample first</option>
+        <option value="title">Title A–Z</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="filters" role="group" aria-label="Contact and access filters">
+    <button type="button" data-flag="has_email" aria-pressed="false">Has contact e-mail</button>
+    <button type="button" data-flag="has_holder" aria-pressed="false">Holder identified</button>
+    <button type="button" data-flag="has_procedure" aria-pressed="false">Access procedure documented</button>
+    <button type="button" data-flag="has_route" aria-pressed="false">Access route stated</button>
+    <button type="button" data-flag="has_orcid" aria-pressed="false">Has ORCID</button>
+    <button type="button" data-flag="country_certain" aria-pressed="false">Country stated (not inferred)</button>
+    <button type="button" data-flag="multiple_datasets" aria-pressed="false">May hold several datasets</button>
+    <button type="button" id="reset" class="reset">Reset all</button>
+  </div>
+
+  <div class="layout">
+    <aside id="facets" aria-label="Filters"></aside>
+    <main>
+      <div class="toolbar">
+        <p class="result-count" id="count" aria-live="polite"></p>
+        <span class="active-filters" id="active"></span>
+        <a class="action export" id="export" href="#" download>Export filtered results (CSV)</a>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div id="sentinel" class="sentinel"><button type="button" id="more" hidden>Load more</button></div>
+    </main>
+  </div>
+
+  <footer>
+    <p><strong>Definitions.</strong> <em>Holder identified</em>: the data-availability statement names a custodian (person or body) — not confirmed as the actual data holder.
+      <em>Access procedure documented</em>: a data-access committee, institutional or government custodian, or an explicit requirement beyond “reasonable request” (data-use agreement, proposal, ethics approval, permission, fee…).
+      <em>Has contact e-mail</em>: at least one author e-mail; deliverability untested.</p>
+    <p><strong>Derived for the catalogue only</strong> (not part of the DataCards): countries normalised from the screening output, medical domains (keyword rules), organisations (from affiliations). Treat them as navigation aids, not verified metadata.</p>
+    <p id="meta-line"></p>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-backdrop" data-close></div>
+  <section class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <button type="button" class="close" data-close aria-label="Close">×</button>
+    <div id="drawer-body"></div>
+  </section>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
