@@ -1,0 +1,498 @@
+pmid,role,label,llm_score,kept_098,kept_095,hh,lmic,nd,llm_reason,our_reason,pmcid,fulltext_status,fulltext_api,source,category,statement,manual_availability
+30399106,dev,1,0.93,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+23905091,dev,1,0.9,True,True,yes,yes,yes,,,PMC3708186,no_body,europepmc,no-fulltext,no_fulltext,,
+36288686,dev,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (ISBI 2016 et ISIC 2018, datasets publics de dermoscopie).",,,,,,,
+35430799,dev,1,0.8,True,True,yes,yes,yes,,,PMC9013456,fulltext,cache,section,not_applicable,Not applicable.,not_applicable
+34779943,dev,1,0.2,True,True,yes,yes,no,,,,no_pmcid,,no-fulltext,no_fulltext,,
+31731092,dev,0,0.1,True,False,yes,uncertain,uncertain,,"Nouveau dataset : Non (ORIGA et REFUGE, jeux de données réutilisés).",,no_pmcid,,no-fulltext,no_fulltext,,
+29927972,dev,0,0.02,False,False,no,yes,uncertain,Santé humaine : Non,"Santé humaine : Non (structure, biomasse et renouvellement des arbres dans les forêts tropicales vénézuéliennes).",,,,,,,
+42224734,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (registre SEER).,,,,,,,
+28969114,dev,1,0.9,True,True,yes,yes,yes,,,PMC5620754,no_body,europepmc,no-fulltext,no_fulltext,,
+43031896,dev,0,0.03,False,False,yes,uncertain,yes,Pays LMIC : Incertain,"Pays LMIC : Non (Arabie saoudite, Umm Al-Qura University Hospital).",,,,,,,
+39973872,dev,0,0.05,True,False,no,yes,yes,,"Santé humaine : Non (surveillance du fonctionnement des appareils ECG, sans données cliniques de patients).",,no_pmcid,,no-fulltext,no_fulltext,,
+24622807,dev,0,0.02,False,False,yes,no,yes,Pays LMIC : Non,"Pays LMIC : Non (Baltimore, États-Unis ; foyer à faibles revenus, pas pays LMIC).",,,,,,,
+24423768,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+29391057,dev,0,0.8,True,True,yes,yes,yes,,Nouveau dataset : Non (réanalyse SRA045646 et autres jeux de séquençage métagénomique préexistants).,PMC5796561,fulltext,cache,section,open,"All WCMS reads used in this study were obtained from the NCBI short read archive (SRA) database (SRA045646) generated from a previously published Chinese T2D microbiome study [3]. Additionally, the corresponding assembled scaffolds generated from the exploration stage were downloaded from GigaDB (gigadb.org/dataset/100036) [3]. The VLP-based metagenomic sequencing datasets generated in three previous studies were downloaded from the EMBL-EBI (PRJEB7772) and NCBI SRA (SRP021107, SRX020505, and SRX020504) [10, 12, 14]. All datasets used in this study are listed in Additional file 1: Table S1.",
+34632592,dev,0,0.03,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (sous-étude du projet HEAD sans collecte supplémentaire décrite).,,,,,,,
+35066315,dev,0,0.05,True,False,no,uncertain,uncertain,,"Nouveau dataset : Non (dataset public d'IRM cardiaque de York, 33 sujets)",,no_pmcid,,no-fulltext,no_fulltext,,
+41549879,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+24061508,dev,0,0.05,True,False,yes,uncertain,yes,,"Nouveau dataset : Non (synthèse/réanalyse de la Seven Countries Study, cohortes historiques, dont plusieurs pays à revenu élevé).",,no_pmcid,,no-fulltext,no_fulltext,,
+42471422,dev,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Santé humaine : Non (état de santé des batteries lithium-ion).,,,,,,,
+34003367,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (SEER).,,,,,,,
+42218261,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (10 700 images de frottis sanguins provenant de Kaggle).,,,,,,,
+39925819,dev,1,0.9,True,True,yes,yes,yes,,,PMC11804057,fulltext,cache,none,not_mentioned,,
+34692857,dev,0,0.05,True,False,no,yes,yes,,"Santé humaine : Non (responsabilité sociale des établissements de formation infirmière, entretiens et questionnaires auprès du personnel et des étudiants).",PMC8521213,fulltext,cache,none,not_mentioned,,
+40528603,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+42989254,dev,1,0.3,True,True,uncertain,yes,yes,,,PMC13737702,fulltext,cache,section,restricted,The data set used in this manuscript is available upon reasonable request to the corresponding author and execution of a data use and sharing agreement.,restricted
+36381667,dev,1,0.85,True,True,yes,yes,yes,,,PMC9641628,fulltext,cache,none,not_mentioned,,
+21366796,dev,1,0.85,True,True,yes,yes,yes,,,PMC3074619,fulltext,cache,none,not_mentioned,,
+32582027,dev,1,0.2,True,True,yes,uncertain,yes,,,PMC7291947,fulltext,cache,section,on_request,The datasets generated for this study are available on request to the corresponding author.,on_request
+39988436,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (profils d’expression et données cliniques TCGA, gènes de GeneCards).",,,,,,,
+38088655,dev,1,0.85,True,True,yes,yes,yes,,,PMC10704672,fulltext,cache,none,not_mentioned,,
+36369856,dev,0,0.02,False,False,yes,no,yes,Pays LMIC : Non,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (analyse secondaire de données transversales).,,,,,,,
+32410980,dev,0,0.7,True,True,yes,yes,yes,,"Pays LMIC : Non (Chili, Santiago).",PMC7198897,fulltext,cache,section,on_request,"The raw data supporting the conclusions of this manuscript will be made available by the authors, without undue reservation, to any qualified researcher.",
+34528879,dev,1,0.5,True,True,yes,uncertain,yes,,,PMC8975474,no_body,europepmc,no-fulltext,no_fulltext,,
+37997036,dev,1,0.75,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+29911958,dev,1,0.45,True,True,yes,yes,uncertain,,,,no_pmcid,,no-fulltext,no_fulltext,,
+29334713,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+39050614,dev,1,0.2,True,True,yes,yes,yes,,,PMC11266031,fulltext,cache,section,on_request,"The raw data supporting the conclusions of this article will be made available by the authors, without undue reservation.",on_request
+29568943,dev,1,0.6,True,True,yes,uncertain,yes,,,PMC5881766,fulltext,cache,sentence,on_request,datasets used and/or analyzed during the current study are available from the corresponding author on reasonable request.,on_request
+38552291,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+38187353,dev,1,0.6,True,True,yes,uncertain,yes,,,PMC10771925,fulltext,cache,section,on_request,The datasets generated and/or analyzed during the current study are not publicly available but are available from the corresponding author on reasonable request.,on_request
+35999828,dev,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Santé humaine : Non (risques logistiques et chaînes d’approvisionnement pendant la pandémie, sans données de santé individuelles).",,,,,,,
+25686046,dev,1,0.3,True,True,uncertain,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+40715561,dev,1,0.85,True,True,yes,yes,yes,,,PMC12297528,fulltext,cache,section,on_request,Data can be obtained from the corresponding author by reasonable grounds.,on_request
+42075384,dev,0,0.02,False,False,no,uncertain,yes,Santé humaine : Non,Santé humaine : Non (reconnaissance de maladies des légumes en agriculture).,,,,,,,
+31088560,dev,0,0.1,True,False,yes,no,yes,,"Pays LMIC : Non (étude SPACE dans dix pays européens et en Israël, sans cohorte LMIC distincte confirmée).",PMC6518503,fulltext,cache,section,on_request,By request from study sponsor.,
+39019825,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+28441094,dev,0,0.08,True,False,yes,yes,no,,Nouveau dataset : Non (réanalyse d’un essai vaccinal rotavirus précédemment publié en 2006).,PMC5557225,no_body,europepmc,no-fulltext,no_fulltext,,
+42332325,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+36802440,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (UK Biobank).,,,,,,,
+38619673,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+42745854,dev,0,0.01,False,False,no,uncertain,uncertain,Santé humaine : Non,Santé humaine : Non (reconnaissance de maladies du riz).,,,,,,,
+33768317,dev,0,0.01,False,False,uncertain,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (UK Biobank).,,,,,,,
+27746458,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+25890384,dev,0,0.05,True,False,no,yes,yes,,"Santé humaine : Non (collecte de moustiques Aedes dans les habitations, sans données cliniques humaines).",PMC4336725,fulltext,cache,none,not_mentioned,,
+34919965,dev,1,0.85,True,True,yes,yes,yes,,,PMC8891004,fulltext,cache,none,not_mentioned,,
+36690123,dev,0,0.05,True,False,yes,no,yes,,"Pays LMIC : Non (17 centres européens, aucun site LMIC distinct établi).",,no_pmcid,,no-fulltext,no_fulltext,,
+28498188,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+35069786,dev,1,0.15,True,False,uncertain,uncertain,yes,,,PMC8767378,fulltext,cache,section,not_available,These data are supporting of Pham Ngoc Thach University of Medicine. All data captured face of patients which is permitted to analysis but not including publish due to personal priority.,not_available
+29852181,dev,0,0.02,False,False,yes,no,yes,Pays LMIC : Non,"Pays LMIC : Non (Cleveland Clinic, États-Unis).",,,,,,,
+39055447,dev,1,0.9,True,True,yes,yes,yes,,,PMC11269969,fulltext,cache,none,not_mentioned,,
+36373549,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (registre INTERMACS préexistant).,,,,,,,
+40606673,dev,0,0.03,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (analyse de profils d’expression de GEO GSE70866).,,,,,,,
+38699103,dev,1,0.85,True,True,yes,yes,yes,,,PMC11063652,fulltext,cache,none,not_mentioned,,
+32698775,dev,0,0.03,False,False,yes,uncertain,no,Nouveau dataset : Non,Nouveau dataset : Non (analyse post hoc de l’étude LAS VEGAS).,,,,,,,
+38822144,dev,1,0.9,True,True,yes,yes,yes,,,PMC11219428,fulltext,cache,none,not_mentioned,,
+38463845,dev,1,0.6,True,True,yes,uncertain,yes,,,PMC10923705,fulltext,cache,section,in_paper,Data included in article/supp. material/referenced in article. The datasets used and/or analysed during the current study available from the corresponding author on reasonable request.,in_paper
+34344426,dev,0,0.02,False,False,yes,no,yes,Pays LMIC : Non,Pays LMIC : Non (cliniques françaises de cancer familial).,,,,,,,
+36072731,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (BreaKHis, dataset histopathologique préexistant).",,,,,,,
+27880781,dev,1,0.9,True,True,yes,yes,yes,,,PMC5120816,fulltext,cache,section,in_paper,All relevant data are within the paper and its Supporting Information files.,in_paper
+33011647,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (CHB-MIT EEG).,,,,,,,
+42041949,dev,0,0.1,True,False,no,no,yes,,"Pays LMIC : Non (Roumanie, Bucarest).",PMC13114268,fulltext,cache,section,on_request,The raw data supporting the conclusions of this article will be made available by the authors on reasonable request.,
+35428659,dev,0,0.02,False,False,no,no,uncertain,Santé humaine : Non + Pays LMIC : Non,Pays LMIC : Non (échantillons humains de biobanques espagnoles et d’un hôpital allemand).,,,,,,,
+32726788,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+40770754,dev,1,0.8,True,True,yes,yes,yes,,,PMC12330168,fulltext,cache,section,in_paper,The data that support the findings of this study are submitted alongside this manuscript.,in_paper
+39039901,dev,1,0.85,True,True,yes,yes,yes,,,PMC11263756,fulltext,cache,section,on_request,The authors agree to make data and materials supporting the results or analyses presented in their paper available upon reasonable request.,on_request
+36157423,dev,0,0.02,False,False,yes,no,yes,Pays LMIC : Non,"Pays LMIC : Non (Naples, Italie).",,,,,,,
+42409987,dev,0,0.03,False,False,yes,yes,no,Nouveau dataset : Non,"Nouveau dataset : Non (données secondaires publiques SINAN, GBIF et autres sources gouvernementales brésiliennes).",,,,,,,
+34666194,dev,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (Human Connectome Project).,,,,,,,
+37667315,dev,1,0.9,True,True,yes,yes,yes,,,PMC10478463,fulltext,cache,section,on_request,"The data that support the findings of this study are available from the corresponding author, upon reasonable request.",on_request
+26687709,dev,0,0.0,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (extraction informatique de 47 séquences Nanog de diverses espèces, sans nouvelle collecte humaine).",,,,,,,
+34956994,dev,1,0.9,True,True,yes,yes,yes,,,PMC8695878,fulltext,cache,section,open,Data files can be accessed at https://figshare.com/s/88a0cf974d67f2654816.,open
+24647291,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+37426641,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (GEO GSE93272 et GSE17755, données transcriptomiques préexistantes).",,,,,,,
+39528978,dev,1,0.7,True,True,yes,yes,yes,,,PMC11555915,fulltext,cache,section,open,The Geneplus cohort that support the findings of this study are available in Supplementary Material 1. Retrospective analysis of melanoma cases from multiple centers are available Supplementary Material 2. The TCGA and MSKCC data that support the findings of this study are openly available at http://cbioportal.org.,in_paper
+36093364,dev,0,0.2,True,True,uncertain,yes,yes,,"Santé humaine : Non (prélèvements de moustiques et analyse du virus de l’encéphalite japonaise, sans données de patients).",PMC9453045,fulltext,cache,none,not_mentioned,,
+27478612,dev,1,0.9,True,True,yes,yes,yes,,,PMC4957722,fulltext,cache,none,not_mentioned,,
+34392847,dev,0,0.1,True,False,yes,yes,no,,Nouveau dataset : Non (analyse secondaire de la Golestan Cohort Study).,,no_pmcid,,no-fulltext,no_fulltext,,
+42571012,dev,1,0.9,True,True,yes,yes,yes,,,PMC13453084,fulltext,cache,section,on_request,Data are available upon reasonable request.,on_request
+37403198,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+34444615,dev,1,0.85,True,True,yes,yes,yes,,,PMC8392625,fulltext,cache,section,restricted,"The data that support the findings of this study are available from the corresponding author. Restrictions apply to the availability of these data, which were used under license for this study. Data are available from the authors with the permission of Swiss TPH in Switzerland and CSRS.",restricted
+41437081,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (MIMIC-IV et eICU-CRD).,,,,,,,
+39402900,dev,1,0.6,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+40704448,dev,1,0.5,True,True,yes,uncertain,yes,,,PMC12412347,fulltext,cache,section,on_request,The data that support the findings of this study are available from the corresponding author upon reasonable request.,on_request
+31872116,dev,1,0.9,True,True,yes,yes,yes,,,PMC6909062,fulltext,cache,none,not_mentioned,,
+36011252,dev,0,0.02,False,False,yes,no,yes,Pays LMIC : Non,Pays LMIC : Non (Taïwan).,,,,,,,
+31735932,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+35485356,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (réanalyse du dataset GEO GSE78523 et de TCGA).,,,,,,,
+42472830,dev,0,0.9,True,True,yes,yes,yes,,"Nouveau dataset : Non (étude imbriquée dans une étude hospitalière existante, sans collecte propre)",PMC13383448,fulltext,cache,section,on_request,The data used to support the findings of this study are available from the corresponding author upon request.,
+42122062,dev,1,0.02,False,False,yes,no,yes,Pays LMIC : Non,,,,,,,,not_available
+35954379,dev,0,0.02,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non pour les patients (PACA-AU et TCGA-PAAD ; expériences sur cellules cancéreuses).,,,,,,,
+42871942,dev,1,0.9,True,True,yes,yes,yes,,,PMC13659392,fulltext,cache,section,on_request,"Datasets are available from the corresponding author on reasonable request. Dr. Theoneste Hakizimana (email: theonestehakizimana5@gmail.com). The datasets supporting the findings of this study are available from the corresponding author, Dr. Theoneste Hakizimana, upon reasonable request. (email: theonestehakizimana5@gmail.com).",on_request
+40108181,dev,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (évaluation algorithmique sur sept datasets médicaux de référence ; aucune collecte clinique propre identifiée).,,,,,,,
+42854100,dev,1,0.85,True,True,yes,yes,yes,,,PMC13652515,fulltext,cache,section,on_request,"The processed data required to reproduce the findings of this paper are available from the corresponding author upon reasonable request. The raw data are not publicly available due to their inclusion in a larger, ongoing longitudinal study. The analysis code is available from the corresponding author upon reasonable request.",on_request
+39489362,dev,0,0.1,True,False,no,yes,yes,,"Santé humaine : Non (inventaire et contrôle de qualité de plantes médicinales, enquête auprès des herboristes).",,no_pmcid,,no-fulltext,no_fulltext,,
+38628767,dev,0,0.05,True,False,yes,uncertain,no,,Nouveau dataset : Non (analyse de huit datasets GEO sur le sepsis).,PMC11019180,fulltext,cache,section,in_paper,The authors confirm that the data supporting the findings of this study are available within the article and its supplementary materials.,
+34657889,dev,0,0.15,True,False,yes,yes,no,,"Nouveau dataset : Non (analyse de données de la cohorte SILCODE, sans collecte supplémentaire décrite).",,no_pmcid,,no-fulltext,no_fulltext,,
+31681108,dev,1,0.85,True,True,yes,yes,yes,,,PMC6798956,fulltext,cache,section,on_request,The datasets generated for this study are available on request to the corresponding author.,on_request
+41623369,dev,1,0.9,True,True,yes,yes,yes,,,PMC12851900,fulltext,cache,section,on_request,The data that support the findings of this study are available from the corresponding author upon reasonable request.,on_request
+41333795,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (UK Biobank).,,,,,,,
+29227900,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+25993709,dev,1,0.9,True,True,yes,yes,yes,,,PMC5779167,fulltext,cache,none,not_mentioned,,
+30310331,dev,1,0.9,True,True,yes,yes,yes,,,PMC6166756,fulltext,cache,none,not_mentioned,,
+32302222,dev,1,0.9,True,True,yes,yes,yes,,,PMC7336062,no_body,europepmc,no-fulltext,no_fulltext,,
+32593236,dev,0,0.05,True,False,yes,no,uncertain,,"Pays LMIC : Non (Russie, actuellement classée à revenu élevé) ; analyse du registre régional des cancers.",,no_pmcid,,no-fulltext,no_fulltext,,
+39979637,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (Royaume-Uni, UK Biobank) + Nouveau dataset : Non (cohortes UK Biobank et PPMI préexistantes).",,,,,,,
+27257349,dev,1,0.8,True,True,yes,yes,yes,,,PMC4865601,fulltext,cache,none,not_mentioned,,
+39160147,dev,1,0.45,True,True,yes,uncertain,yes,,,PMC11333737,fulltext,cache,section,open,The data are available at https://github.com/rodddy/RehabilitationData.,open
+39088457,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (Wisconsin WDBC et WPBC du dépôt UCI).,,,,,,,
+40880692,dev,0,0.85,True,True,yes,yes,yes,,"Pays LMIC : Non (Roumanie, Bucarest).",PMC12347011,no_body,europepmc,no-fulltext,no_fulltext,,
+41955907,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (datasets EEG publics de dépression majeure et TDAH).,,,,,,,
+35636652,dev,0,0.03,False,False,uncertain,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Incertain (trois jeux métagénomiques utilisés pour tester une méthode ; collecte clinique originale non établie après recherche).,,,,,,,
+42350895,dev,1,0.8,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+22177300,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+30578225,dev,1,0.93,True,True,yes,yes,yes,,,PMC6320406,fulltext,cache,none,not_mentioned,,
+42088968,dev,1,0.85,True,True,yes,yes,yes,,,PMC13137132,fulltext,cache,none,not_mentioned,,
+36068938,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+38086525,dev,1,0.2,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+30410317,dev,1,0.85,True,True,yes,yes,yes,,,PMC6197244,fulltext,cache,section,open,Written informed consent was obtained from all individual participants included in the study. The datasets used and/or analyzed during the current study and informed consent form are available from ClinicalTrials.gov Protocol Registration and Results System with ID number: NCT03524560 to any researcher.,open
+36812553,dev,0,0.1,True,False,yes,uncertain,no,,Nouveau dataset : Non (réanalyse d’images échographiques issues d’une étude clinique VSI déjà publiée).,PMC9931251,fulltext,cache,section,open,Data are available from the authors upon reasonable request. As individual data could identify patients this is not uploaded to a public repository as an additional safeguard on patient privacy.,
+40235704,dev,0,0.02,False,False,no,yes,yes,Santé humaine : Non,Santé humaine : Non (propriétés physiques et chimiques du sol et spectres infrarouges).,,,,,,,
+32522293,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (réanalyse de GEO et TCGA pour prédire la récidive du cancer du côlon).,,,,,,,
+40611247,dev,0,0.05,True,False,no,yes,yes,,Santé humaine : Non (enquête auprès de 527 infirmiers sur leurs valeurs professionnelles et leur rôle de défense des patients).,PMC12231340,fulltext,cache,section,in_paper,All data generated or analyzed during this study are included in this published article.,
+20684702,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+35968345,dev,0,0.02,False,False,yes,no,uncertain,Pays LMIC : Non,"Pays LMIC : Non (Taïwan, cohorte T-COACH).",,,,,,,
+41461774,dev,0,0.02,False,False,no,uncertain,yes,Santé humaine : Non,"Santé humaine : Non (analyse des avis d’utilisateurs d’une application de bien-être, sans données de santé clinique).",,,,,,,
+33286809,dev,0,0.1,True,False,yes,uncertain,uncertain,,Pays LMIC : Incertain (pays de collecte des frottis non confirmé),PMC7597101,fulltext,cache,none,not_mentioned,,
+41591226,dev,0,0.05,True,False,no,yes,yes,,"Santé humaine : Non (tiques collectées sur des chèvres et moutons, sans données de patients).",PMC12846645,fulltext,cache,section,open,The original data presented in the study are openly available in the GenBank Database (accession numbers shown in Table S1).,
+30136883,dev,0,0.1,True,False,no,uncertain,yes,,Santé humaine : Non pour les patients (évaluation des performances et de la fatigue musculaire des participants lors de tâches laparoscopiques simulées).,,no_pmcid,,no-fulltext,no_fulltext,,
+36959069,dev,1,0.75,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+41590430,dev,0,0.02,False,False,no,yes,yes,Santé humaine : Non,Santé humaine : Non (champignon responsable de maladies des haricots).,,,,,,,
+34006960,dev,1,0.93,True,True,yes,yes,yes,,,PMC8131641,fulltext,cache,none,not_mentioned,,
+32301992,dev,0,0.01,False,False,no,no,yes,Santé humaine : Non + Pays LMIC : Non,"Nouveau dataset : Non (analyse des publications d’essais cliniques, sans collecte de données de patients).",,,,,,,
+38908685,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (réanalyse du Stroke Thrombectomy and Aneurysm Registry, STAR).",,,,,,,
+32653778,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (modélisation in silico de deux jeux de référence et de STRING).,,,,,,,
+42129818,dev,0,0.05,True,False,yes,uncertain,no,,Nouveau dataset : Non (source principale TCGA ; 10 échantillons locaux utilisés seulement pour la validation),PMC13312756,fulltext,cache,section,open,All data used and analyzed in the present study are available from (https://portal.gdc.cancer.gov/) database.,
+41976027,dev,0,0.02,False,False,no,uncertain,yes,Santé humaine : Non,Santé humaine : Non (détection de mammites chez 500 vaches laitières).,,,,,,,
+20004490,dev,1,0.3,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+37664372,dev,0,0.02,False,False,yes,no,yes,Pays LMIC : Non,"Pays LMIC : Non (Yokosuka, Japon).",,,,,,,
+41252800,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (extraction de données existantes Reactome, cBioPortal, OMIM et littérature).",,,,,,,
+23267375,dev,1,0.3,True,True,yes,uncertain,yes,,,PMC3527041,fulltext,cache,none,not_mentioned,,
+30426295,dev,1,0.3,True,True,yes,uncertain,yes,,,PMC6476828,fulltext,cache,none,not_mentioned,,
+38652124,dev,1,0.35,True,True,yes,uncertain,uncertain,,,,no_pmcid,,no-fulltext,no_fulltext,,
+37203184,dev,1,0.85,True,True,yes,yes,yes,,,PMC10311682,fulltext,cache,section,on_request,The data that support the findings of this study are available from the corresponding author upon reasonable request.,on_request
+35271588,dev,1,0.85,True,True,yes,yes,yes,,,PMC8912180,fulltext,cache,section,in_paper,All relevant data are in the paper and its Supporting Information files.,in_paper
+26848574,dev,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (analyse de registres d’essais cliniques, dont ClinicalTrials.gov, sans données individuelles nouvelles).",,,,,,,
+35308338,dev,0,0.01,False,False,no,uncertain,yes,Santé humaine : Non,Santé humaine : Non (pathologie végétale et transcriptomique de feuilles).,,,,,,,
+42574195,dev,1,0.55,True,True,yes,uncertain,yes,,,PMC13544878,fulltext,cache,section,on_request,"The data supporting the findings of this study are available from the corresponding author upon reasonable request and will be provided exclusively for academic and research purposes, in accordance with institutional and ethical guidelines.",on_request
+28438133,dev,0,0.3,True,True,yes,yes,uncertain,,Nouveau dataset : Non pour les patients (analyse des données de surveillance de la méningite et entretiens auprès de soignants).,PMC5404286,fulltext,cache,section,in_paper,The data is available and has been uploaded as an excel spreadsheet (Additional file 1).,
+28882065,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+41209502,dev,1,0.85,True,True,yes,yes,yes,,,PMC12593731,fulltext,cache,section,on_request,The data sets produced and examined during this study can be obtained from the corresponding author upon reasonable request.,on_request
+27716305,dev,1,0.9,True,True,yes,yes,yes,,,PMC5052888,fulltext,cache,section,in_paper,"The dataset supporting the conclusions of this article is included in Tables 1, 2, 3, 4, 5, 6 and 7 and Figs. 3 & 4. Additional data are also provided in Additional file 1.",in_paper
+42017224,dev,1,0.8,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+31128094,dev,1,0.85,True,True,yes,yes,yes,,,PMC7612416,fulltext,cache,none,not_mentioned,,
+31242922,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (25 datasets GEO d’expression génique et validation TCGA).,,,,,,,
+41023947,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (UK Biobank).,,,,,,,
+42296276,dev,0,0.0,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (bases institutionnelles préexistantes sur les fermetures d’hôpitaux).,,,,,,,
+32790704,dev,0,0.1,True,False,no,yes,yes,,"Santé humaine : Non (enquête sur l’acceptation de participer à la recherche clinique et opinions des représentants, sans mesure de santé).",PMC7425869,fulltext,cache,section,open,The study data bank has been deposited at Dryard (https://doi.org/10.5061/dryad.66t1g1k06).,
+36017310,dev,0,0.05,True,False,yes,uncertain,no,,Nouveau dataset : Non (analyse des données initiales de la cohorte DISCOVER Moyen-Orient et Afrique).,PMC9396276,fulltext,cache,section,on_request,"The raw data supporting the conclusions of this article will be made available by the authors, without undue reservation.",
+41931350,dev,0,0.03,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (GEO GSE70362/GSE56081, OpenGWAS, UK Biobank et données transcriptomiques préexistantes).",,,,,,,
+39997742,dev,1,0.85,True,True,yes,yes,yes,,,PMC11857319,fulltext,cache,section,in_paper,"The original contributions presented in the study are included in the article, further inquiries can be directed to the corresponding authors.",in_paper
+34415901,dev,1,0.9,True,True,yes,yes,yes,,,PMC8378732,fulltext,cache,section,in_paper,All relevant data are within the paper and its Supporting Information files.,in_paper
+42129011,dev,1,0.6,True,True,yes,uncertain,yes,,,PMC13172102,fulltext,cache,section,on_request,The data supporting the results reported in this article can be obtained from the corresponding author upon reasonable request.,on_request
+34083955,dev,0,0.03,False,False,no,yes,yes,Santé humaine : Non,Santé humaine : Non (résistance antimicrobienne de bactéries isolées de fèces de volailles).,,,,,,,
+37323170,dev,1,0.75,True,True,yes,uncertain,yes,,,PMC10261867,fulltext,cache,inline-header,open,Available at https://tlcr.amegroups.com/article/view/10.21037/tlcr-22-793/dss,not_mentioned
+39478756,dev,0,0.03,False,False,yes,yes,no,Nouveau dataset : Non,Nouveau dataset : Non (cinq enquêtes DHS publiques du Bangladesh et revue de politiques).,,,,,,,
+38896142,dev,0,0.05,True,False,yes,no,no,,Nouveau dataset : Non (source principale TCGA ; 20 échantillons locaux utilisés seulement pour la validation),PMC11186947,fulltext,cache,section,open,This study utilized publicly available datasets for analysis. The website addresses are as follows: https://www.immport.org; https://www.innatedb.com; https://portal.gdc.cancer.gov/repository. Data from Huashan Hospital can be provided upon reasonable request.,
+40301809,dev,1,0.93,True,True,yes,yes,yes,,,PMC12039210,fulltext,cache,section,on_request,The datasets used and/or analysed during the current study are available from the corresponding author on reasonable request.,on_request
+41761370,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (UK Biobank et données GWAS).,,,,,,,
+40576670,dev,1,0.35,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+30904222,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+35527490,dev,1,0.85,True,True,yes,yes,yes,,,PMC9085593,no_body,europepmc,no-fulltext,no_fulltext,,
+34820372,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (GEO GSE14520 et GSE76427).,,,,,,,
+27303446,dev,1,0.9,True,True,yes,yes,yes,,,PMC4906916,fulltext,cache,section,in_paper,The database supporting the conclusions of this article is included within the article’s Additional files.,in_paper
+38032956,dev,1,0.9,True,True,yes,yes,yes,,,PMC10688746,fulltext,cache,section,restricted,Data cannot be shared publicly because of data protection policy. Data are available from the Ethical committee of Thai Binh University of Medicine and Pharmacy (contact via dhydtb@tbump.edu.vn) for researchers who meet the criteria for access to confidential data.,restricted
+23448153,dev,0,0.15,True,False,yes,yes,no,,Nouveau dataset : Non (réanalyse de la surveillance sentinelle péruvienne MSM de 2008).,PMC3599550,fulltext,cache,none,not_mentioned,,
+42960652,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+42361409,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (TCGA-PRAD, GSE206962 et autres ressources multiomiques publiques).",,,,,,,
+34989149,dev,0,0.02,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (interactions médicamenteuses de DrugBank et descripteurs chimiques SMILES).,,,,,,,
+42964775,dev,1,0.9,True,True,yes,yes,yes,,,PMC13720671,fulltext,cache,section,restricted,"The datasets presented in this article are not publicly available because of patient privacy and ethical confidentiality requirements. De-identified data may be made available by the corresponding author, Yun Zhou (zhouyun-0528@163.com), upon reasonable request and subject to approval by the relevant ethics committee and institutional policies.",restricted
+34686670,dev,1,0.6,True,True,yes,uncertain,yes,,,PMC8536754,fulltext,cache,section,restricted,"The informed consent given by effect of long and short interdialytic interval of chronic hemodialysis on heart rate variability in patients with ESRD study participants does not cover data posting in public databases. However, data are available upon request should be sent to bwanwarang@yahoo.com and are subject to approval by the Faculty of Medicine, Chiang Mai University Ethics Committee.",restricted
+21490743,dev,1,0.85,True,True,yes,yes,yes,,,PMC3065811,fulltext,cache,none,not_mentioned,,
+27851715,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+26909154,dev,1,0.85,True,True,yes,yes,yes,,,PMC4733216,fulltext,cache,none,not_mentioned,,
+34955727,dev,0,0.02,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (Human Connectome Project).,,,,,,,
+27570161,dev,0,0.02,False,False,yes,no,uncertain,Pays LMIC : Non,"Pays LMIC : Non (cohorte de l’Aortic Institute de Yale-New Haven, États-Unis ; affiliation chinoise distincte).",,,,,,,
+24586310,dev,1,0.93,True,True,yes,yes,yes,,,PMC3930529,fulltext,cache,none,not_mentioned,,
+37835778,dev,1,0.2,True,True,yes,uncertain,uncertain,,,PMC10572414,fulltext,cache,section,on_request,"All relevant data, materials, and codes in this research are available upon request from the corresponding authors.",on_request
+27839985,dev,0,0.03,False,False,yes,uncertain,uncertain,Pays LMIC : Incertain + Nouveau dataset : Incertain,Nouveau dataset : Non (analyse des grossesses enregistrées dans le Gaucher Outcome Survey).,,,,,,,
+41700711,dev,0,0.3,True,True,uncertain,yes,yes,,"Santé humaine : Non (enquête sur la gratitude spirituelle et la perception du rôle infirmier, sans mesure clinique de santé).",,no_pmcid,,no-fulltext,no_fulltext,,
+35223880,dev,0,0.9,True,True,yes,yes,yes,,"Santé humaine : Non (enquête connaissances/pratiques déclarées, sans mesure clinique ou biologique de santé)",PMC8864556,fulltext,cache,section,on_request,"The raw data supporting the conclusions of this article will be made available by the authors, without undue reservation.",
+29407239,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+39333222,dev,1,0.35,True,True,yes,uncertain,yes,,,PMC11436826,fulltext,cache,section,on_request,The data are available from the corresponding author upon request.,on_request
+32939030,dev,0,0.03,False,False,yes,uncertain,no,Nouveau dataset : Non,"Pays LMIC : Incertain (collaboration États-Unis, Japon et Brésil, lieu de collecte des échantillons non précisé)+Nouveau dataset : Non",,,,,,,
+39589968,dev,0,0.3,True,True,uncertain,yes,yes,,"Santé humaine : Non (évaluation de supports de communication et de la satisfaction des usagers, sans données de santé cliniques ou biologiques)",PMC11592707,fulltext,cache,section,on_request,The data presented in this study are available on request from the corresponding author.,
+40357344,dev,1,0.8,True,True,yes,yes,yes,,,PMC12068388,fulltext,cache,none,not_mentioned,,
+26760913,dev,1,0.6,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+39512283,dev,0,0.05,True,False,no,yes,yes,,"Santé humaine : Non (échantillons de sang et de lait de bovins laitiers, aucune donnée de santé humaine)",PMC11540883,fulltext,cache,section,on_request,The data that support the findings of this study are available from the corresponding author upon reasonable request.,
+29056600,dev,0,0.05,True,False,yes,no,yes,,"Pays LMIC : Non (données collectées surtout en Allemagne, au Royaume-Uni et en France ; seul le site d'Ankara, en Turquie, est LMIC)",,no_pmcid,,no-fulltext,no_fulltext,,
+34886427,dev,1,0.93,True,True,yes,yes,yes,,,PMC8656929,fulltext,cache,section,on_request,The datasets used and/or analysed during the current study are available from the corresponding author on reasonable request.,on_request
+39319218,dev,1,0.9,True,True,yes,yes,yes,,,PMC11421434,fulltext,cache,none,not_mentioned,,
+30271802,dev,1,0.35,True,True,uncertain,yes,yes,,,PMC6149118,fulltext,cache,none,not_mentioned,,
+42743535,dev,1,0.9,True,True,yes,yes,yes,,,PMC13577614,fulltext,cache,inline-header,restricted,The stakeholders are involved in the preparation of manuscripts for international peer-reviewed journals under the leadership of the principal investigators. Papers will be submitted after the approval of all stakeholders and submission of a final report to the ministries of health in Botswana and Namibia. The data have been presented at international conferences. The datasets generated or analyzed during this study are available from the corresponding author on reasonable request.,on_request
+37853536,dev,0,0.35,True,True,yes,yes,yes,,Pays LMIC : Non (Hong Kong et Taïwan sont des économies à revenu élevé),PMC10949021,fulltext,cache,section,on_request,The data that support the findings of this study are available from the corresponding author upon reasonable request.,
+31871703,dev,0,0.3,True,True,yes,uncertain,yes,,Pays LMIC : Incertain (lieu de collecte non précisé ; affiliations en Finlande et en Chine).,PMC6917939,fulltext,cache,none,not_mentioned,,
+35457639,dev,1,0.93,True,True,yes,yes,yes,,,PMC9032220,fulltext,cache,section,on_request,The data that support the findings of this study are available from the corresponding author upon reasonable request.,on_request
+32328087,dev,1,0.8,True,True,yes,yes,yes,,,PMC7160370,fulltext,cache,section,open,Summary statistics of the discovery-stage is available from the Supplementary Material (Supplementary Data Sheet S1). Other datasets analyzed during this study were derived from the following public domain resources: Summary statistics of the replication stage is available from CARDIoGRAMplusC4D Consortium (http://www.cardiogramplusc4d.org/data-downloads/) and gene expression datasets is available from GEO Profiles (https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66360).,in_paper
+36940826,dev,0,0.2,True,True,uncertain,yes,yes,,Santé humaine : Non,,no_pmcid,,no-fulltext,no_fulltext,,
+42952972,dev,0,0.02,False,False,uncertain,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Incertain (aucune collecte de patients ; affiliation à Nanjing, Chine, mais les données viennent de bases internationales)+Nouveau dataset : Non",,,,,,,
+41347075,dev,1,0.05,True,False,yes,uncertain,no,,,PMC12672243,fulltext,cache,section,open,The datasets presented in this study can be found in online repositories. The names of the repository/repositories and accession number(s) can be found in the article/Supplementary Material.,open
+21568146,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+39159864,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (aucune collecte de patients ; données du TCGA, issues des États-Unis, avec des auteurs affiliés en Chine)+Nouveau dataset : Non",,,,,,,
+24884890,dev,1,0.9,True,True,yes,yes,yes,,,PMC4040412,fulltext,cache,none,not_mentioned,,
+40247961,dev,0,0.03,False,False,yes,uncertain,no,Nouveau dataset : Non,"Pays LMIC : Non (données du consortium SCOURGE incluant l’Espagne, pays à revenu élevé, et une cohorte latino-américaine ; présence de données non LMIC)+Nouveau dataset : Non (utilisation de résultats GWAS existants et de données individuelles déjà collectées dans SCOURGE)",,,,,,,
+27114082,dev,1,0.92,True,True,yes,yes,yes,,,PMC4912921,fulltext,cache,none,not_mentioned,,
+36861109,dev,1,0.6,True,True,yes,uncertain,yes,,,PMC9969132,fulltext,cache,section,in_paper,The original contributions presented in the study are included in the article/supplementary material. Further inquiries can be directed to the corresponding authors.,in_paper
+39438417,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (analyse mondiale couvrant tous les pays, y compris à revenu élevé ; aucune collecte dans un pays LMIC précis)+Nouveau dataset : Non",,,,,,,
+37624868,dev,1,0.85,True,True,yes,yes,yes,,,PMC10456141,fulltext,cache,section,in_paper,All relevant data have been uploaded as supporting information files.,in_paper
+38997771,dev,1,0.9,True,True,yes,yes,yes,,,PMC11245871,fulltext,cache,section,on_request,"The data that support the findings of this study are available from the corresponding author, [Kassahun Habtamu], upon reasonable request.",on_request
+31007219,dev,0,0.8,True,True,yes,yes,yes,,"Santé humaine : Non (enquête par questionnaires dont une large part porte sur la perception de la qualité de l'éducation à la sortie, et non uniquement sur des données de santé)",PMC6498919,fulltext,cache,none,not_mentioned,,
+27832136,dev,0,0.3,True,True,yes,yes,no,,Nouveau dataset : Non,PMC5104315,fulltext,cache,section,in_paper,All relevant data are within the manuscript.,
+40695676,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (données du UK Biobank, Royaume-Uni, pays à revenu élevé ; l'affiliation chinoise des auteurs n'est pas pertinente)+Nouveau dataset : Non",,,,,,,
+39010041,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (données GWAS issues de FinnGen, UK Biobank, SpiroMeta et ENIGMA, d'origine surtout européenne ; l'affiliation chinoise des auteurs n'est pas pertinente)+Nouveau dataset : Non",,,,,,,
+37496432,dev,1,0.9,True,True,yes,yes,yes,,,PMC10492456,fulltext,cache,section,on_request,Data can be shared based on the reader's reasonable request and priority base and some restrictions will apply.,restricted
+33566221,dev,1,0.3,True,True,yes,uncertain,uncertain,,,PMC8490246,fulltext,cache,section,in_paper,The authors declare that the data supporting the findings of this study are available within the paper and its Supplementary Information files. All other data are available from the corresponding author upon reasonable request.,in_paper
+31156536,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (Espagne, pays à revenu élevé)+Nouveau dataset : Non",,,,,,,
+38584562,dev,0,0.02,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Santé humaine : Non (étude in silico de composés végétaux sans données de santé humaine, bien que la cible soit le diabète de type 2)",,,,,,,
+42708302,dev,0,0.03,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non,,,,,,,
+42417738,dev,1,0.85,True,True,yes,yes,yes,,,PMC13399427,fulltext,cache,section,in_paper,The underlying data are contained within the manuscript.,in_paper
+41717046,dev,1,0.93,True,True,yes,yes,yes,,,PMC12913251,fulltext,cache,section,on_request,Data that support the findings of this study are available from the corresponding author upon reasonable request.,on_request
+25980753,dev,0,0.4,True,True,yes,yes,yes,,Pays LMIC : Non (essai multicentrique incluant 2 centres aux États-Unis et 2 en Chine ; présence de données issues d’un pays à revenu élevé),PMC4547689,fulltext,cache,none,not_mentioned,,
+38136994,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non,,,,,,,
+39910596,dev,1,0.85,True,True,yes,yes,yes,,,PMC11796065,fulltext,cache,section,on_request,"Researchers, practitioners, and other potential users interested in the HBSC-SCL scale (Mandarin Chinese and English) used in this study can refer directly to Appendices 5 and 6 of this article. With regard to data, due to ethical restrictions, participant-level data cannot be made publicly available. However, we have tried our best to upload the second-hand data we can provide (please see Appendix). If the raw dataset is still needed, the datasets performed during this study are available upon reasonable request from the first and corresponding author—Dr. Yuhang Zhu (zhuyuhang369@163.com).",on_request
+34078102,dev,0,0.03,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (analyse multicentrique utilisant des 2 données africaines et européennes, notamment celles de la UK Biobank et du Million Veteran Program américains)+Nouveau dataset : Non",,,,,,,
+37227582,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+34422855,dev,1,0.6,True,True,yes,uncertain,uncertain,,,PMC8371628,fulltext,cache,section,on_request,"The raw data supporting the conclusions of this article will be made available by the authors, without undue reservation.",on_request
+39908965,dev,0,0.05,True,False,yes,no,no,,Nouveau dataset : Non,PMC11847145,fulltext,cache,section,other,The datasets used and analyzed in this research are publicly available through the TCGA repository (ht tp:/cancergenome.nih.gov/) and the GEO database (ht tps://w ww.ncbi.nlm.nih.gov/geo/).,
+22619315,dev,1,0.3,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+40983575,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non,,,,,,,
+35186011,dev,0,0.02,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non,,,,,,,
+34117783,dev,0,0.1,True,False,yes,uncertain,uncertain,,Nouveau dataset : Non,PMC8420535,no_body,europepmc,no-fulltext,no_fulltext,,
+35223763,dev,1,0.85,True,True,yes,yes,yes,,,PMC8867720,fulltext,cache,section,in_paper,"The original contributions presented in the study are included in the article/supplementary material, further inquiries can be directed to the corresponding author/s.",in_paper
+38536559,dev,1,0.45,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+41904376,dev,1,0.9,True,True,yes,yes,yes,,,PMC13154469,fulltext,cache,section,in_paper,"All data generated or analyzed during this study are included in this published article and its supplementary information files, and are also available from the corresponding author on reasonable request.",in_paper
+31282286,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (données TCGA, sans collecte dans un pays précis ; la Chine n'est que le lieu d'affiliation de certains auteurs, d'un département de statistique)+Nouveau dataset : Non",,,,,,,
+41674994,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non,,,,,,,
+42267139,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (données GEO publiques, GSE113957 et GSE48350, sans collecte par les auteurs ; l'Allemagne et la Turquie ne sont que des lieux d'affiliation)+Nouveau dataset : Non",,,,,,,
+38334792,dev,0,0.05,True,False,yes,uncertain,no,,Nouveau dataset : Non,PMC10858126,fulltext,cache,section,open,Datasets from this study are deposited in online repositories. The names and accession number(s) for these datasets are listed in the article and Supplementary Material.,
+31043895,dev,1,0.8,True,True,yes,yes,yes,,,PMC6479417,fulltext,cache,none,not_mentioned,,
+38298716,dev,0,0.03,False,False,yes,uncertain,no,Nouveau dataset : Non,Nouveau dataset : Non,,,,,,,
+37733296,dev,1,0.3,True,True,uncertain,yes,yes,,,PMC10715137,fulltext,cache,section,open,The 52 genomic sequences generated in this study have been submitted to the National Center for Biotechnology Information’s GenBank (accession numbers OP342691–OP342742). The raw NGS reads in this study have been deposited in the NCBI Sequence Read Archive (SRA) database under BioProject accession number PRJNA999684 (SRA accession numbers: SRR25448798 -SRR25448849).,open
+22248333,dev,1,0.9,True,True,yes,yes,yes,,,PMC3326445,no_body,europepmc,no-fulltext,no_fulltext,,
+28599171,dev,0,0.9,True,True,yes,yes,yes,,"Pays LMIC : Non (Russie, classée à revenu élevé par la Banque mondiale, exercice 2027 ; pays à revenu intermédiaire lors de la collecte).",PMC5561550,fulltext,cache,none,not_mentioned,,
+33116717,dev,1,0.85,True,True,yes,yes,yes,,,PMC7568591,fulltext,cache,section,in_paper,Study data were made available as Supplementary File.,in_paper
+37159685,dev,0,0.05,True,False,no,yes,yes,,"Santé humaine : Non (étude vétérinaire sur la fièvre aphteuse chez les bovins et enquête auprès des éleveurs sur leurs pratiques de prévention, sans données de santé humaine).",PMC10163643,fulltext,cache,section,on_request,Data will be made available on request.,
+41199390,dev,0,0.8,True,True,yes,yes,yes,,"Nouveau dataset : Non (rapport du premier cas de Mpox en Zambie et suivi de ses contacts, sans constitution d’un jeu de données de recherche distinct).",PMC12590703,fulltext,cache,section,not_applicable,Not applicable.,
+28520719,dev,0,0.2,True,True,yes,yes,yes,,"Nouveau dataset : Non (analyse secondaire du registre préexistant Gulf SAFE, regroupant 2 043 patients de six pays, dont le Yémen, sans collecte supplémentaire propre à cette étude).",PMC5435140,fulltext,cache,section,open,All relevant data are within the paper and in Figshare: https://figshare.com/s/240e6968ef8951b419f7 (DOI: 10.6084/m9.figshare.4506071).,
+36312577,dev,1,0.85,True,True,yes,yes,yes,,,PMC9615928,fulltext,cache,section,on_request,The data set used in the current study is available on request from Dr. Titalee Jirathanyanatt (E-mail: Titalee.jir@mahidol.ac.th).,on_request
+29983485,dev,0,0.03,False,False,uncertain,uncertain,no,Nouveau dataset : Non,"Pays LMIC : Non (États-Unis, données issues d’une étude du NIH) + Nouveau dataset : Non (réanalyse du jeu de données GSE5220 de la base GEO sur le VIH, sans nouvelle collecte)",,,,,,,
+37389013,dev,1,0.9,True,True,yes,yes,yes,,,PMC10302112,fulltext,cache,section,on_request,The datasets used and/or analyzed during the current study will be available from the corresponding author on reasonable request.,on_request
+27419636,dev,1,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,,,,,,,,
+40168507,dev,1,0.1,True,False,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+37046491,dev,1,0.2,True,True,yes,uncertain,uncertain,,,PMC10093757,fulltext,cache,section,open,"https://www.kaggle.com/datasets/pardonndlovu/chestpelviscspinescans, accessed on 5 October 2022.",open
+37892876,dev,0,0.03,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (dataset public DigestPath2019, 455 images augmentées artificiellement jusqu’à 35 000).",,,,,,,
+21163020,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+42425243,dev,1,0.55,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+40902134,dev,0,0.05,True,False,yes,yes,no,,"Nouveau dataset : Non (analyse secondaire des données alimentaires et cognitives de 12 772 participants de la cohorte brésilienne ELSA-Brasil, recueillies entre 2008 et 2019, sans collecte supplémentaire).",,no_pmcid,,no-fulltext,no_fulltext,,
+27522061,dev,0,0.03,False,False,yes,uncertain,no,Nouveau dataset : Non,"Nouveau dataset : Non (méta-analyse des données individuelles de cinq cohortes préexistantes, dont MHAS au Mexique et SABE au Brésil, sans nouvelle collecte auprès des participants).",,,,,,,
+40770875,dev,0,0.02,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Santé humaine : Non (étude de bioinformatique principalement consacrée au génotypage des plantes et à l’amélioration génétique des cultures, utilisant des génomes humains à des fins de comparaison méthodologique, sans étude de santé humaine).",,,,,,,
+33335811,dev,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non pour les données de patients (réutilisation de GEO GSE26459 et Kaplan–Meier Plotter, avec validation expérimentale sur des lignées cellulaires MCF-7 préexistantes, sans nouvelle collecte clinique).",,,,,,,
+42563373,dev,0,0.9,True,True,yes,yes,yes,,"Santé humaine : Non (enquête auprès de 715 adultes au Kenya sur la religiosité, la communication interpersonnelle et les comportements de prévention des maladies transmissibles, sans données sur leur état de santé).",,no_pmcid,,no-fulltext,no_fulltext,,
+33660964,dev,0,0.03,False,False,yes,yes,yes,Motif non identifié,"Pays LMIC : Non (Croatie, pays à revenu élevé) + Nouveau dataset : Non (analyse secondaire d’un sous-groupe d’une cohorte prospective existante, utilisant les mesures de cortisol salivaire prévues dans le protocole initial). Santé humaine : Oui — Détection du cancer de l’œsophage à partir d’images endoscopiques. Pays LMIC : Oui (Chine) — Le dataset EEC-2022 provient du West China Hospital.",,,,,,,
+40124037,dev,0,0.1,True,False,no,uncertain,uncertain,,"Nouveau dataset : Non — Après vérification du texte intégral, les auteurs réutilisent trois datasets existants : EEC-2022, CVC-ClinicDB et KVASIR. Aucune nouvelle collecte clinique n’est décrite. Le dataset EEC-2022 est également disponible sur GitHub.",PMC11923690,fulltext,cache,section,open,CVC-ClinicDB and KVASIR data sets can be accessed from the following links: http://www.polyp2015.com/wp/?page_id=141 and https://dl.acm.org/do/10.1145/3193289/full/.,
+32256622,dev,1,0.9,True,True,yes,yes,yes,,,PMC7085128,fulltext,cache,none,not_mentioned,,
+40964422,dev,1,0.9,True,True,yes,yes,yes,,,PMC12437237,fulltext,cache,inline-header,on_request,The data sets used and/or analyzed during the current study are available from the corresponding author on reasonable request.,on_request
+41514388,dev,1,0.93,True,True,yes,yes,yes,,,PMC12903581,fulltext,cache,section,on_request,The dataset used in this study is available from the corresponding author upon reasonable request.,on_request
+41102776,dev,1,0.45,True,True,yes,uncertain,yes,,,PMC12532884,fulltext,cache,section,on_request,The corresponding author can provide the data used in this study upon request from the reader.,on_request
+40405081,dev,1,0.8,True,True,yes,uncertain,yes,,,PMC12100902,fulltext,cache,section,restricted,"The data supporting the findings of this study are not publicly available due to the data policy of the Second Affiliated Hospital of Wenzhou Medical University. Consequently, the data will not be deposited in a public repository. However, access to the data may be requested from the corresponding author on reasonable grounds and is subject to approval by the Medical Ethics Committee of the Second Affiliated Hospital of Wenzhou Medical University.",restricted
+39421833,dev,0,0.05,True,False,no,yes,yes,,Santé humaine : Non (surveillance de la résistance antimicrobienne dans les eaux usées et l’environnement des abattoirs).,PMC11483616,fulltext,cache,section,open,The datasets presented in this study can be found in online repositories. The names of the repository/repositories and accession number(s) can be found in the article/Supplementary material.,
+41958513,dev,0,0.5,True,True,yes,uncertain,yes,,"Pays LMIC : Non (Roumanie, patients opérés dans le centre des auteurs).",PMC13059481,fulltext,cache,none,not_mentioned,,
+42292201,dev,1,0.75,True,True,yes,uncertain,yes,,,PMC13260378,fulltext,cache,section,in_paper,"The original contributions presented in the study are included in the article/Supplementary material, further inquiries can be directed to the corresponding authors.",in_paper
+36521885,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (réutilisation de MIMIC-IV).,,,,,,,
+42785184,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+28371532,dev,1,0.85,True,True,yes,yes,yes,,,PMC5754527,fulltext,cache,none,not_mentioned,,
+22938440,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+24347946,dev,0,0.2,True,True,uncertain,yes,yes,,Santé humaine : Non (attitudes de 308 étudiants infirmiers envers les personnes ayant tenté de se suicider).,PMC3858758,fulltext,cache,none,not_mentioned,,
+36713893,dev,0,0.35,True,True,uncertain,yes,yes,,"Santé humaine : Non (satisfaction professionnelle et engagement au travail des infirmiers, sans données cliniques).",PMC9878697,fulltext,cache,section,in_paper,"The original contributions presented in this study are included in the article/supplementary material, further inquiries can be directed to the corresponding author.",
+29041985,dev,1,0.3,True,True,no,yes,yes,,,PMC5645891,fulltext,cache,section,on_request,The datasets used and analysed during the current study are available from the corresponding author on reasonable request.,on_request
+32337326,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (compilation et validation de données génétiques issues de ressources existantes sur Alzheimer).,,,,,,,
+39758019,dev,1,0.8,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+42820835,dev,0,0.02,False,False,yes,uncertain,no,Nouveau dataset : Non,Nouveau dataset : Non (PhysioNet/CinC 2017 et échantillons latents synthétiques).,,,,,,,
+41936003,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+23403259,dev,1,0.5,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+42087054,dev,0,0.1,True,False,no,yes,yes,,"Santé humaine : Non (enquête sur les pratiques diagnostiques de 172 allergologues, sans données individuelles de patients).",,no_pmcid,,no-fulltext,no_fulltext,,
+41561546,dev,1,0.9,True,True,yes,yes,yes,,,PMC12812810,fulltext,cache,none,not_mentioned,,
+42249707,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (UK Biobank).,,,,,,,
+35718768,dev,0,0.05,True,False,yes,uncertain,no,,"Nouveau dataset : Non. Analyse de GISAID, NCBI, données cliniques publiques et 1000 Genomes ; les séquences de validation vietnamiennes sont fournies par Hanoi Medical University, sans nouvelle collecte décrite dans les méthodes.",PMC9206857,fulltext,cache,section,open,Our wrapped pipeline for generating Polygenic Risk Score and all processed data are available for public use at https://github.com/VMGiang/SeverityCOVID19.,
+32281515,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+42853357,dev,0,0.7,True,True,yes,yes,yes,,"Nouveau dataset : Non (analyse des données de la cohorte préexistante Born in Guangzhou, sans collecte supplémentaire décrite).",,no_pmcid,,no-fulltext,no_fulltext,,
+32416358,dev,0,0.8,True,True,yes,yes,yes,,Nouveau dataset : Non (réanalyse de l’étude Seven Northeastern Cities menée en 2012-2013).,,no_pmcid,,no-fulltext,no_fulltext,,
+34353199,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+28317213,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+33323117,dev,1,0.4,True,True,yes,uncertain,yes,,,PMC7739478,fulltext,cache,section,open,"The dataset are available from the link: https://pan.baidu.com/s/1A47rQZ2H9IYVGC0jDS-j7Q, with the extract code: caev.",open
+30255818,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (comparaison de méthodes à partir des données réelles et simulées fournies par GAW20).,,,,,,,
+40382467,dev,1,0.9,True,True,yes,yes,yes,,,PMC12085559,fulltext,cache,section,on_request,The datasets used and analyzed during the current study will be available on reasonable request from corresponding author.,on_request
+40034878,dev,0,0.03,False,False,yes,no,uncertain,Pays LMIC : Non,"Pays LMIC : Non (Japon, données de cardiotocographie de six établissements).",,,,,,,
+28085009,dev,1,0.8,True,True,yes,yes,yes,,,PMC13020603,no_body,europepmc,no-fulltext,no_fulltext,,
+26142464,dev,1,0.5,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+34025336,dev,1,0.85,True,True,yes,yes,yes,,,PMC8131544,fulltext,cache,section,in_paper,"The original contributions presented in the study are included in the article/Supplementary Materials, further inquiries can be directed to the corresponding author/s.",in_paper
+40660678,dev,0,0.05,True,False,uncertain,yes,no,,Nouveau dataset : Non (synthèse de mesures historiques d’exposition au formaldéhyde issues de publications et de bases de surveillance).,PMC12550362,fulltext,cache,section,on_request,The data will be shared on reasonable request to the corresponding author.,
+41671296,dev,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (analyses de GEO et TCGA-LUAD, simulations moléculaires).",,,,,,,
+41582508,dev,1,0.3,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+21912050,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+41622437,dev,0,0.02,False,False,yes,no,yes,Pays LMIC : Non,Pays LMIC : Non (Taïwan).,,,,,,,
+41272861,dev,0,0.1,True,False,no,yes,yes,,Santé humaine : Non (sondage sur les opinions des oncologues à propos d’une controverse médiatique).,,no_pmcid,,no-fulltext,no_fulltext,,
+25535244,dev,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (simulations et données génomiques existantes du Wellcome Trust Case Control Consortium).,,,,,,,
+40017972,dev,1,0.9,True,True,yes,yes,yes,,,PMC11812865,fulltext,cache,section,open,"Data are available in a public, open-access repository.",open
+41274086,dev,0,0.02,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (CVC-ClinicDB, Kvasir-SEG, CVC-ColonDB et ETIS-LaribPolypDB).",,,,,,,
+32198837,dev,0,0.02,False,False,yes,uncertain,no,Nouveau dataset : Non,Nouveau dataset : Non (analyse de sous-groupes des registres préexistants MASCOT et REMEDEE).,,,,,,,
+39902002,dev,1,0.9,True,True,yes,yes,yes,,,PMC11788226,fulltext,cache,none,not_mentioned,,
+42506614,dev,1,0.9,True,True,yes,yes,yes,,,PMC13417089,fulltext,cache,section,on_request,The data presented in this study are available on request from the corresponding author.,on_request
+39239802,dev,0,0.2,True,True,uncertain,yes,yes,,"Santé humaine : Non (pratiques de communication des infirmiers en oncologie, sans données de patients).",,no_pmcid,,no-fulltext,no_fulltext,,
+42004170,dev,1,0.8,True,True,yes,yes,yes,,,PMC13087592,fulltext,cache,none,not_mentioned,,
+34740924,dev,1,0.05,True,False,no,uncertain,uncertain,,,,no_pmcid,,no-fulltext,no_fulltext,,
+29321050,dev,1,0.3,True,True,yes,uncertain,yes,,,PMC5763522,fulltext,cache,section,on_request,Please email to the author for the data and materials.,on_request
+35433962,dev,0,0.93,True,True,yes,yes,yes,,"Santé humaine : Non (enquête sur le choix de l’établissement et l’expérience de soins, sans mesure clinique comme critère principal).",PMC9011249,fulltext,cache,inline-header,open,Available at https://atm.amegroups.com/article/view/10.21037/atm-22-1020/dss,
+38427654,dev,1,0.95,True,True,yes,yes,yes,,,PMC10906836,fulltext,cache,section,in_paper,All relevant data are within the paper.,in_paper
+23043919,dev,1,0.93,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+29754478,dev,0,0.05,True,False,no,yes,yes,,"Santé humaine : Non (prélèvements sur garrots et robinets hospitaliers, sans données de patients).",,no_pmcid,,no-fulltext,no_fulltext,,
+36059966,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (GEO GSE30528, GSE30529, GSE47183 et GSE47184).",,,,,,,
+38016373,dev,1,0.35,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+34938313,dev,0,0.03,False,False,yes,uncertain,no,Nouveau dataset : Non,"Nouveau dataset : Non (GEO GSE32894, GSE13507 et TCGA ; validation uniquement sur lignées cellulaires).",,,,,,,
+31007607,dev,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (réanalyse de données de méthylation et expression de GEO et TCGA).,,,,,,,
+42723412,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (données GEO GSE132903 et GSE122063).,,,,,,,
+38782354,dev,1,0.3,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+31099866,dev,0,0.2,True,True,yes,yes,no,,"Santé humaine : Non (collecte supplémentaire sur les coûts et conséquences financières de l’infarctus, mais pas de données cliniques nouvelles).",PMC6537817,fulltext,cache,none,not_mentioned,,
+32239479,dev,0,0.03,False,False,yes,yes,no,Nouveau dataset : Non,"Nouveau dataset : Non (modélisation à partir des études MERGE, XTEND et REACH).",,,,,,,
+35997124,dev,0,0.15,True,False,uncertain,yes,yes,,Santé humaine : Non (sondage des endoscopistes sur leurs pratiques et leur formation).,,no_pmcid,,no-fulltext,no_fulltext,,
+39137593,dev,0,0.03,False,False,no,uncertain,yes,Santé humaine : Non,"Pays LMIC : Non (étude multicentrique internationale incluant des centres de pays à revenu élevé, notamment Italie, Royaume-Uni et Suisse).",,,,,,,
+42210527,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+42609308,dev,1,0.6,True,True,yes,uncertain,yes,,,PMC13477963,fulltext,cache,section,on_request,"The raw data supporting the conclusions of this article will be made available by the authors, without undue reservation.",on_request
+33209230,dev,0,0.03,False,False,yes,yes,no,Nouveau dataset : Non,Nouveau dataset : Non (enquête démographique et de santé ZDHS 2013-2014).,,,,,,,
+41782885,dev,0,0.05,True,False,yes,no,no,,Santé humaine : Non pour la nouvelle collecte (modèle murin) + Nouveau dataset : Non pour les données humaines (GEO).,PMC12953415,fulltext,cache,section,in_paper,The original contributions presented in the study are included in the article/Supplementary Material. Further inquiries can be directed to the corresponding authors.,
+40262578,dev,0,0.03,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non pour les patients (réanalyse RNA-seq de l’Université de l’Alberta et validation in vitro sur macrophages de donneurs sains).,,,,,,,
+42181291,dev,0,0.02,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (BraTS2020 et IXI, synthèse d’images).",,,,,,,
+42216319,dev,0,0.02,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non pour les patients (bases de données transcriptomiques, modélisation et validation expérimentale sans collecte clinique).",,,,,,,
+26478679,dev,1,0.85,True,True,yes,yes,yes,,,PMC4600589,no_body,europepmc,no-fulltext,no_fulltext,,
+25847306,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (Taïwan) + Nouveau dataset : Non (Taiwan Stroke Registry).,,,,,,,
+37196457,dev,0,0.02,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (16 jeux de données de référence provenant de bases et publications existantes).,,,,,,,
+39438953,dev,1,0.55,True,True,yes,uncertain,yes,,,PMC11515727,fulltext,cache,section,on_request,The datasets used and/or analyzed during the current study are available from the corresponding author on reasonable request.,on_request
+40382429,dev,1,0.9,True,True,yes,yes,yes,,,PMC12085633,fulltext,cache,section,restricted,"The data presented in this study can be made available upon reasonable request and with permission of surveyed local institutions and governments. Requests to access the datasets should be directed to the corresponding author (liu_chenxi@hust.edu.cn). The dataset is not publicly available as it forms part of ongoing research and analysis. The data that support the findings of this study are available on request from the corresponding author, upon reasonable request.",restricted
+27022604,dev,1,0.85,True,True,yes,yes,yes,,,PMC4789030,fulltext,cache,none,not_mentioned,,
+39499758,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+32928846,dev,1,0.9,True,True,yes,yes,yes,,,PMC7488800,fulltext,cache,inline-header,restricted,"Data are available upon reasonable request. Our cohort study data will be made publicly available upon publication of the results in scientific articles. Questionnaire, registry and biospecimen data could be made accessible in deidentified form after an application process that includes submission of a research plan. We are currently collaborating with Research Triangle Institute International, a global data management enterprise, to develop an integrated database of biospecimen and non-biospecimen data. Once that is fully developed, data can be made available based on a reasonable request to the Principal Investigators. Such requests will be discussed with the full investigator Committee, the Data Management Committee and the Administrative Oversight Committee.",restricted
+42423269,dev,0,0.03,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (Autism Diagnosis dataset de Kaggle).,,,,,,,
+31012598,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+39195604,dev,0,0.03,False,False,yes,no,yes,Pays LMIC : Non,Pays LMIC : Non (Croatie).,,,,,,,
+27229861,dev,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Santé humaine : Non (prédiction informatique de protéines hydrolases bactériennes, sans données de patients).",,,,,,,
+41234386,dev,0,0.02,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (revue systématique d’études précliniques).,,,,,,,
+38280720,dev,1,0.6,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+36442813,dev,0,0.1,True,False,yes,uncertain,uncertain,,"Pays LMIC : Non (échantillons humains de la biobanque de Victoria, Australie ; expériences principales chez la souris).",PMC10036738,fulltext,cache,none,not_mentioned,,
+31477938,dev,1,0.9,True,True,yes,yes,yes,,,PMC8827585,fulltext,cache,none,not_mentioned,,
+29861844,dev,0,0.03,False,False,yes,uncertain,no,Nouveau dataset : Non,"Nouveau dataset : Non (TCGA/TANRIC, ArrayExpress ERP000550, GEO GSE29079 et GSE21034).",,,,,,,
+21071735,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+39359537,dev,1,0.85,True,True,yes,yes,yes,,,PMC11443992,fulltext,cache,none,not_mentioned,,
+39787178,dev,1,0.35,True,True,yes,uncertain,uncertain,,,PMC11717257,fulltext,cache,section,open,"All human breast cancer-related microRNA Microarray data files are available from the GEO database, www.ncbi.nlm.nih.gov/geo, (accession numbers: GSE45666, GSE154255, GSE38167). All human breast cancer-related mRNA datasets were collected from TCGA-BRCA (https://portal.gdc.cancer.gov/projects/TCGA-BRCA) and from the GEO database, www.ncbi.nlm.nih.gov/geo (accession numbers: GSE100925 and GSE229571).",open
+42402610,dev,1,0.93,True,True,yes,yes,yes,,,PMC13352969,fulltext,cache,section,on_request,The datasets generated and/or analyzed during the current study are available from the corresponding author on reasonable request.,on_request
+34869011,dev,1,0.6,True,True,yes,uncertain,yes,,,PMC8640504,fulltext,cache,section,in_paper,The original contributions presented in the study are included in the article/ Supplementary Material . Further inquiries can be directed to the corresponding authors.,in_paper
+33542045,dev,1,0.85,True,True,yes,yes,yes,,,PMC7868131,fulltext,cache,inline-header,on_request,Data are available upon reasonable request.,on_request
+28187733,dev,0,0.02,False,False,yes,no,yes,Pays LMIC : Non,"Pays LMIC : Non (Croatie) + Nouveau dataset : Non (protocole de recherche, sans résultats de collecte dans cet article).",,,,,,,
+42474563,dev,1,0.9,True,True,yes,yes,yes,,,PMC13384983,fulltext,cache,section,not_applicable,No datasets were generated or analysed during the current study.,not_applicable
+30293308,dev,1,0.1,True,False,yes,no,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+41546820,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+30646128,dev,0,0.1,True,False,yes,yes,no,,"Nouveau dataset : Non (analyse écologique des signalements de gastro-entérite au système national chinois de surveillance, 2007-2016).",PMC6324266,fulltext,cache,none,not_mentioned,,
+31770397,dev,1,0.9,True,True,yes,yes,yes,,,PMC6879169,fulltext,cache,section,restricted,"The data set is the property of Research Institute for Endocrine Sciences (RIES) and is made available upon approval of the research proposal by the research council and the ethics committee. The RIES ethics committee must issue an approval in case of a request for access to the de-identified dataset. Data request may be sent to the head of the RIES Ethics Committee, Dr. Azita Zadeh-Vakili, at email: azitavakili@endocrine.ac.ir.",restricted
+42125633,dev,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (États-Unis) + Nouveau dataset : Non (MIMIC-IV, eICU-CRD, Northwestern ICU).",,,,,,,
+38223633,dev,1,0.85,True,True,yes,yes,yes,,,PMC10782334,fulltext,cache,none,not_mentioned,,
+29334959,dev,1,0.9,True,True,yes,yes,yes,,,PMC5769512,fulltext,cache,section,on_request,The datasets generated and/or analyzed in the current study are available from the corresponding author on reasonable request.,on_request
+40118861,dev,0,0.2,True,True,yes,uncertain,uncertain,,"Nouveau dataset : Non pour les patients (lignées cellulaires CNE2, C666-1 et NP69 ; données HRA003340, GEO et TCGA).",PMC11928619,fulltext,cache,section,open,"The DNA methylation levels of NPC patients and normal tissues were obtained from GSE52068 from the Gene Expression Omnibus (GEO) database. The DNA methylation levels of other cancers were obtained from The Cancer Genome Atlas (TCGA). The survival and gene expression data of NPC patients were obtained from GSE102349 and GSE53819, respectively. The single-nucleus RNA-seq data were obtained from the National Genomics Data Center (https://ngdc.cncb.ac.cn, accession number HRA003340). The DNA methylation and RNA-seq data of the cell lines are available upon request from the corresponding author.",
+33107449,dev,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+36052054,dev,1,0.03,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,,,,,,,,in_paper
+41532884,dev,0,0.85,True,True,yes,yes,yes,,"Nouveau dataset : Non (réanalyse du West China Pregnancy Registry of Epilepsy, sans données supplémentaires propres à cette étude confirmées).",,no_pmcid,,no-fulltext,no_fulltext,,
+31685355,dev,1,0.35,True,True,uncertain,yes,yes,,,PMC7049617,fulltext,cache,none,not_mentioned,,
+23745098,dev,0,0.03,False,False,no,yes,yes,Santé humaine : Non,Santé humaine : Non (enquête sur l’enseignement de la radiologie auprès des radiologues et résidents).,,,,,,,
+41808692,dev,0,0.4,True,True,yes,yes,uncertain,,"Nouveau dataset : Non (le texte intégral précise une analyse rétrospective d’un système de surveillance sentinelle préexistant, sans collecte supplémentaire propre à l’étude).",PMC12969467,fulltext,cache,section,on_request,"Data generated during the study are subject to a data access policy of icddr,b and may be accessed from icddrb's research administration on reasonable request through the corresponding author.",
+39692906,dev,0,0.05,True,False,no,yes,yes,,"Santé humaine : Non (résidus de pesticides dans les eaux et pratiques agricoles, sans données de santé individuelle).",,no_pmcid,,no-fulltext,no_fulltext,,
+30453423,dev,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+38409844,dev,1,0.6,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+31346962,test,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (données du Human Connectome Project, collectées aux États-Unis ; les auteurs chinois ne sont pas le lieu de collecte)+Nouveau dataset : Non",,,,,,,
+39060920,test,1,0.9,True,True,yes,yes,yes,,,PMC11282588,fulltext,cache,section,on_request,All data and material involved in the current study are available from the corresponding author on reasonable request.,on_request
+40796344,test,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+29277063,test,1,0.93,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+21526654,test,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+36261238,test,1,0.1,True,False,yes,yes,no,,,PMC9582381,fulltext,cache,section,restricted,"Data may be obtained from a third party and are not publicly available. Access to primary data is subject to restrictions owing to privacy and ethics policies set by the South African Government. Requests for access to the data can be made to the National Health Laboratory Service (NHLS) directly (http://www.aarms.nhls.ac.za) and require a full protocol submission. Inquiries can be made via the Office of Academic Affairs and Research at the NHLS. To find out more about the cohort, contact academic.research@nhls.ac.za.",restricted
+30584028,test,1,0.85,True,True,yes,yes,yes,,,PMC6737252,fulltext,cache,none,not_mentioned,,
+30412609,test,1,0.93,True,True,yes,yes,yes,,,PMC6226195,fulltext,cache,section,in_paper,All relevant data are within the paper.,in_paper
+34624060,test,1,0.9,True,True,yes,yes,yes,,,PMC8500411,fulltext,cache,section,open,Data related to this paper could be accessed via the following link http://dr.lib.sjp.ac.lk/handle/123456789/9435.,open
+42625531,test,0,0.03,False,False,uncertain,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Santé humaine : Incertain (recherche fondamentale sur l’autophagie et le cancer, sans données de patients)+Pays LMIC : Incertain (auteurs en Chine, mais données multiomiques publiques sans lieu de collecte précisé)+Nouveau dataset : Non",,,,,,,
+23913204,test,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non,,,,,,,
+32407969,test,0,0.15,True,False,yes,yes,no,,Nouveau dataset : Non,,no_pmcid,,no-fulltext,no_fulltext,,
+41914109,test,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+39735428,test,1,0.85,True,True,yes,yes,yes,,,PMC11674845,fulltext,cache,section,in_paper,The original contributions presented in the study are included in the article/supplementary material. Further inquiries can be directed to the corresponding author.,in_paper
+38494367,test,0,0.03,False,False,yes,yes,no,Nouveau dataset : Non,Nouveau dataset : Non,,,,,,,
+31207293,test,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+34643959,test,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+31382046,test,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+42627218,test,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Incertain (aucune collecte de patients ; affiliations à Wuhan, Chine, mais les profils d'expression viennent de GEO, sans pays de collecte précisé)+Nouveau dataset : Non",,,,,,,
+29061027,test,0,0.03,False,False,yes,yes,no,Nouveau dataset : Non,Nouveau dataset : Non,,,,,,,
+37396803,test,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (données du UK Biobank, Royaume-Uni, pays à revenu élevé ; l'affiliation chinoise des auteurs n'est pas pertinente)+Nouveau dataset : Non",,,,,,,
+38285338,test,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non,,,,,,,
+34951382,test,1,0.8,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+40284203,test,0,0.6,True,True,yes,yes,yes,,"Pays LMIC : Non (Roumanie, pays à revenu élevé)",PMC12030341,fulltext,cache,section,on_request,The data used to support the findings of this study are available from the corresponding author upon reasonable request. The data are not publicly available due to [ethical reasons].,
+23836570,test,1,0.2,True,True,yes,yes,no,,,PMC3741239,fulltext,cache,none,not_mentioned,,
+34536736,test,1,0.8,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+39101116,test,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (Royaume-Uni, UK Biobank)+Nouveau dataset : Non",,,,,,,
+38126470,test,1,0.4,True,True,yes,yes,uncertain,,,,no_pmcid,,no-fulltext,no_fulltext,,
+36589930,test,0,0.8,True,True,yes,yes,yes,,"Santé humaine : Non (enquête par questionnaire auprès du personnel soignant sur la violence au travail et la perception des mesures de prévention, sans données de santé de patients)",PMC9794770,fulltext,cache,section,on_request,"The raw data supporting the conclusions of this article will be made available by the authors, without undue reservation.",
+40431663,test,1,0.85,True,True,yes,yes,yes,,,PMC12115737,fulltext,cache,section,open,Data used for this study are available at public repositories including GenBank and GISAID. Sequences reported in this study have been submitted to GenBank with accession numbers PQ834837–PQ834950.,open
+41680439,test,0,0.1,True,False,uncertain,no,yes,,"Pays LMIC : Non (lieu de collecte non établi ; affiliations en Suisse, Turquie, États-Unis, Royaume-Uni et Allemagne)",PMC13658014,fulltext,cache,section,open,"Our CT-RATE dataset, comprising paired chest CT volumes and radiology text reports, is publicly accessible via Hugging Face at https://huggingface.co/datasets/ibrahimhamamci/CT-RATE (ref. 66). The external validation set, RAD-ChestCT, is also openly accessible through Zenodo at https://doi.org/10.5281/zenodo.6406114 (ref. 67). Source data are provided with this paper.",
+40344168,test,0,0.02,False,False,no,no,yes,Santé humaine : Non + Pays LMIC : Non,"Pays LMIC : Non (auteurs en Chine, Suisse, Pays-Bas, Danemark, Hongrie ; données cliniques probablement issues de Genève, pays à revenu élevé)",,,,,,,
+25106096,test,0,0.02,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non,,,,,,,
+35995752,test,0,0.35,True,True,uncertain,yes,yes,,"Santé humaine : Non (enquête psychosociale/organisationnelle sur perceptions, espoir et résilience, sans données cliniques ou biologiques de santé)",,no_pmcid,,no-fulltext,no_fulltext,,
+37531033,test,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (États-Unis ; étude menée dans la cohorte américaine REGARDS),,,,,,,
+37187862,test,1,0.85,True,True,yes,yes,yes,,,PMC10175782,fulltext,cache,section,on_request,"The raw data supporting the conclusions of this article will be made available by the authors, without undue reservation.",on_request
+33455925,test,1,0.3,True,True,yes,yes,no,,,PMC7813366,fulltext,cache,none,not_mentioned,,
+39618898,test,1,0.9,True,True,yes,yes,yes,,,PMC11606567,fulltext,cache,none,not_mentioned,,
+40165277,test,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (Royaume-Uni et Finlande, données issues de UK Biobank et FinnGen) + Nouveau dataset : Non (analyse secondaire de données GWAS existantes)",,,,,,,
+39476956,test,1,0.4,True,True,yes,uncertain,uncertain,,,,no_pmcid,,no-fulltext,no_fulltext,,
+33006799,test,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (réutilisation des bases TWOSIDES et LINCS L1000 pour prédire les effets indésirables des interactions médicamenteuses, sans nouvelle collecte auprès de patients) + Pays LMIC : Incertain (origine géographique des données individuelles non précisée).",,,,,,,
+35526225,test,0,0.02,False,False,no,no,uncertain,Santé humaine : Non + Pays LMIC : Non,"Pays LMIC : Incertain (origine des 20 examens cliniques SPECT/CT non confirmée) + Nouveau dataset : Incertain (simulations et retraitement d’images cliniques, collecte originale non confirmée après vérification des sources accessibles).",,,,,,,
+38935203,test,0,0.2,True,True,no,yes,yes,,Nouveau dataset : Non pour la santé humaine (nouveaux prélèvements réalisés sur 122 animaux au Yémen ; les 34 séquences d’origine humaine proviennent de la base GenBank).,,no_pmcid,,no-fulltext,no_fulltext,,
+39584437,test,0,0.1,True,False,no,yes,yes,,"Santé humaine : Non (étude de la conformité réglementaire des emballages de 100 marques de cigarettes au Pakistan, sans collecte de données sur la santé ou la consommation de tabac des individus).",,no_pmcid,,no-fulltext,no_fulltext,,
+28464968,test,0,0.05,True,False,no,yes,no,,"Nouveau dataset : Non (analyse secondaire de données de traumatologie recueillies en Afghanistan, issues des registres militaires américains DoDTR et PHTR, sans collecte supplémentaire propre à cette étude).",,no_pmcid,,no-fulltext,no_fulltext,,
+40437720,test,1,0.3,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+40437520,test,1,0.15,True,False,uncertain,uncertain,yes,,,PMC12121112,fulltext,cache,section,open,"All data generated or analysed during this study are included in this published article, its supplementary information files and publicly available repositories. The raw sequencing data generated in this study have been deposited in the Genome Sequence Archive of National Genomics Data Center (https://ngdc.cncb.ac.cn/) under accession code CRA017522, CRA023822, HRA007855 and HRA007856. The scm6 A data was downloaded from National Genomics Data Center [61] under accession code PRJCA008779, the SMARTer Stranded Total RNA-Seq data [62] was downloaded under the accession code CRR274750. The GAGE-seq data [63, 64] were downloaded from the Sequence Read Archive database under accession code SRR7300113 and SRR7300114. For the Smart-seq + 5’ data [65, 66], the accession codes are SRR23403774 and SRR23403777. For the Ribo-seq data [67], the accession code is SRR13577576, SRR13577577, SRR13577580, SRR13577581, SRR13577582, SRR13577583, SRR18677119 and SRR18677120. The Proteome data [68] was downloaded from the published supplementary data. The matrix data generated in this study are provided in the Supplementary Information and Source Data files (Additional file 2–7). Source data has also been uploaded to Figshare and can be accessed via the following https://doi.org/10.6084/m9.figshare.26264855. The original image data are available on Mendeley Data under the https://doi.org/10.17632/g9r987v9j4.1.",open
+26448141,test,0,0.9,True,True,yes,yes,yes,,"Santé humaine : Non (étude visant à améliorer le génotypage des plantes, avec utilisation de génomes humains uniquement pour évaluer les performances de l’algorithme).",PMC4700386,fulltext,cache,none,not_mentioned,,
+38198699,test,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (réanalyse des données biologiques, génétiques et cliniques de 34 237 participants de la UK Biobank, sans nouvelle collecte).",,,,,,,
+34621809,test,0,0.2,True,True,uncertain,yes,yes,,"Santé humaine : Non (enquête menée au Kenya sur les connaissances et pratiques des éleveurs et professionnels vétérinaires concernant l’utilisation d’antimicrobiens chez les animaux, sans données de santé humaine).",PMC8490823,fulltext,cache,section,open,The original contributions presented in the study are publicly available. Participant response data (minus potentially identifiable data such as location and region) collected as part of this study has been deposited on GitHub (https://github.com/Steven-Kemp/Kenya_KAP).,
+31041233,test,0,0.3,True,True,uncertain,yes,yes,,"Santé humaine : Non (enquête sur la connaissance et l’utilisation des prestations sociales par les personnes âgées, sans mesure de santé).",PMC6482716,fulltext,cache,none,not_mentioned,,
+34461827,test,0,0.01,False,False,no,uncertain,no,Santé humaine : Non + Nouveau dataset : Non,"Nouveau dataset : Non (simulations et réanalyse de séquences existantes SRA, SRP074289 et SRA053195).",,,,,,,
+38687883,test,1,0.35,True,True,yes,yes,uncertain,,,PMC11646611,fulltext,cache,sentence,in_paper,"data were available for 241 of 262 (94%) isolates (Supplementary Figure 1), representing 41% (241/585) of reported IMD cases.",not_mentioned
+31783344,test,1,0.35,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+36989321,test,1,0.9,True,True,yes,yes,yes,,,PMC10058168,fulltext,cache,section,in_paper,All relevant data are within the manuscript.,in_paper
+39624090,test,1,0.9,True,True,yes,yes,yes,,,PMC11609159,fulltext,cache,section,open,"The data presented in the study are deposited in the NCBI GeneBank repository, accession number PQ3374615-PQ337778. (Link: https://www.ncbi.nlm.nih.gov/popset/?term=2813514662).",open
+37697014,test,0,0.03,False,False,yes,no,yes,Pays LMIC : Non,"Pays LMIC : Non (échantillons des protocoles CCP-UK et AVIS, Royaume-Uni).",,,,,,,
+41204133,test,1,0.9,True,True,yes,yes,yes,,,PMC12595870,fulltext,cache,section,on_request,The datasets used in this study are available from the corresponding author upon reasonable request.,on_request
+40068710,test,1,0.3,True,True,yes,uncertain,uncertain,,,,no_pmcid,,no-fulltext,no_fulltext,,
+31857670,test,0,0.01,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (Royaume-Uni) + Nouveau dataset : Non (UK Biobank).,,,,,,,
+34495985,test,1,0.85,True,True,yes,yes,yes,,,PMC8425556,fulltext,cache,section,in_paper,Data Availability statement are in Supporting Information (Supplementary 1).,not_mentioned
+28710271,test,0,0.01,False,False,no,no,yes,Santé humaine : Non + Pays LMIC : Non,Santé humaine : Non (virus chez les chauves-souris) + Pays LMIC : Non (Luxembourg).,,,,,,,
+34451017,test,0,0.0,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Santé humaine : Non (reconnaissance de scènes en télédétection).,,,,,,,
+22983074,test,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+35751110,test,1,0.9,True,True,yes,yes,yes,,,PMC9229459,fulltext,cache,section,open,The nucleotide sequences generated and analyzed in this study have been registered and deposited in the DNA databank of Japan (DDBJ) repository (http://getentry.ddbj.nig.ac.jp/) under the accession numbers LC713043 - LC713047 for the RSV-A isolates; and LC713048 - LC713054 for the RSV-B isolates.,open
+40156442,test,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,Santé humaine : Non (évaluation psychométrique du test de cognition sociale dans des échantillons non cliniques).,,,,,,,
+37382821,test,0,0.25,True,True,yes,yes,uncertain,,Nouveau dataset : Non (analyse secondaire de 21 010 participants de la Henan Rural Cohort).,,no_pmcid,,no-fulltext,no_fulltext,,
+24741652,test,0,0.02,False,False,no,yes,yes,Santé humaine : Non,Santé humaine : Non (évaluation du personnel enseignant des universités médicales).,,,,,,,
+30945522,test,0,0.05,True,False,yes,yes,no,,Nouveau dataset : Non (analyse de sous-groupes du registre APOLLON).,PMC6636651,fulltext,cache,none,not_mentioned,,
+42602305,test,0,0.05,True,False,yes,no,no,,"Santé humaine : Non (consensus Delphi de 20 experts pour définir les variables d’un futur dataset, sans données de patients).",PMC13473749,fulltext,cache,section,on_request,The data that support the findings of this study are available from the corresponding author upon reasonable request.,
+33605046,test,0,0.05,True,False,yes,no,yes,,Pays LMIC : Non (Hong Kong) + Nouveau dataset : Non (Hong Kong Diabetes Register).,PMC8409844,fulltext,cache,none,not_mentioned,,
+26915428,test,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+40259413,test,0,0.9,True,True,yes,yes,yes,,"Santé humaine : Non (insécurité alimentaire et stratégies économiques des ménages, sans mesures individuelles de santé).",PMC12010541,fulltext,cache,section,other,All data regarding this study are contained and Presented in this study.,
+37013576,test,1,0.8,True,True,yes,yes,yes,,,PMC10069350,fulltext,cache,section,on_request,The datasets used and/or analyzed during the current study are available from the corresponding author on reasonable request.,on_request
+30934650,test,1,0.9,True,True,yes,yes,yes,,,PMC6465988,fulltext,cache,none,not_mentioned,,
+34667277,test,0,0.03,False,False,no,no,uncertain,Santé humaine : Non + Pays LMIC : Non,"Nouveau dataset : Non (lignées cellulaires gastriques modifiées et datasets publics, sans nouvelle collecte auprès de patients).",,,,,,,
+37226220,test,1,0.9,True,True,yes,yes,yes,,,PMC10210434,fulltext,cache,section,in_paper,All data generated or analyzed during this study are included in this published article.,in_paper
+36814220,test,1,0.6,True,True,yes,uncertain,yes,,,PMC9946707,fulltext,cache,section,on_request,Data can be made available upon request.,on_request
+40121402,test,0,0.02,False,False,yes,no,yes,Pays LMIC : Non,"Pays LMIC : Non (Autriche, 32 patients).",,,,,,,
+41068678,test,1,0.9,True,True,yes,yes,yes,,,PMC12512486,fulltext,cache,section,on_request,The datasets used and/or analyzed during the current study are available from the corresponding author on reasonable request.,on_request
+39568741,test,1,0.85,True,True,yes,yes,yes,,,PMC11576203,fulltext,cache,section,on_request,"The raw data supporting the conclusions of this article will be made available by the authors, without undue reservation.",on_request
+25503283,test,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+34091114,test,0,0.03,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non. Le texte éditeur confirme que toutes les données viennent de CGGA et GEO (GSE62153 et GSE72951). Les 43 tumeurs de validation correspondent à GSE62153, collectées en Corée du Sud.",,,,,,,
+36414867,test,0,0.02,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Pays LMIC : Non (Portugal) + Nouveau dataset : Non (enquête nationale nutrition et activité physique 2015/2016).,,,,,,,
+28217603,test,1,0.92,True,True,yes,yes,yes,,,PMC5290780,fulltext,cache,none,not_mentioned,,
+26449375,test,1,0.9,True,True,yes,yes,yes,,,PMC4599660,fulltext,cache,none,not_mentioned,,
+42305866,test,1,0.85,True,True,yes,yes,yes,,,PMC13265350,fulltext,cache,section,on_request,"The data analyzed in this study is subject to the following licenses/restrictions: Due to the fact that the dataset is sourced from retrospective data from Beijing Anzhen Hospital, Capital Medical University, the dataset analyzed during this study is not publicly available, but can be obtained from the corresponding author upon reasonable request. Requests to access these datasets should be directed to nanjingzhu0885@126.com.",on_request
+27497145,test,0,0.02,False,False,yes,no,yes,Pays LMIC : Non,"Pays LMIC : Non (Sydney, Australie ; participants immigrés chinois).",,,,,,,
+23212896,test,1,0.85,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+39967753,test,1,0.85,True,True,yes,yes,yes,,,PMC11830841,fulltext,cache,section,in_paper,"The authors confirm that the data supporting the findings of this study are available within the article. The data sets used and analysed during this study are available from the corresponding author, M.P.L., on reasonable request.",in_paper
+29047230,test,0,0.03,False,False,yes,no,no,Pays LMIC : Non + Nouveau dataset : Non,Nouveau dataset : Non (réanalyse de TCGA et de quatre datasets GEO).,,,,,,,
+32939848,test,0,0.05,True,False,yes,yes,yes,,Pays LMIC : Non (Hong Kong) + Santé humaine : Non (évaluation de la motivation et des comportements préventifs des élèves).,PMC7756760,fulltext,cache,sentence,open,"Data files, analysis scripts, and outputs for the present study are available online: https://osf.",
+37179911,test,1,0.8,True,True,yes,yes,yes,,,PMC10167466,fulltext,cache,none,not_mentioned,,
+42740063,test,0,0.01,False,False,no,no,no,Santé humaine : Non + Pays LMIC : Non + Nouveau dataset : Non,"Nouveau dataset : Non (simulation fondée sur la littérature, exclusivement données synthétiques).",,,,,,,
+29613879,test,0,0.02,False,False,no,uncertain,uncertain,Santé humaine : Non,Pays LMIC : Non (Taïwan) + Nouveau dataset : Non (réutilisation des bases de surveillance hospitalière).,,,,,,,
+22464508,test,1,0.9,True,True,yes,yes,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,
+41005346,test,0,0.02,False,False,yes,no,yes,Pays LMIC : Non,"Pays LMIC : Non (États-Unis, essai clinique sur des adultes).",,,,,,,
+39267045,test,1,0.85,True,True,yes,yes,yes,,,PMC11395591,fulltext,cache,section,not_applicable,No datasets were generated or analysed during the current study.,not_applicable
+42625984,test,1,0.93,True,True,yes,yes,yes,,,PMC13490309,fulltext,cache,section,on_request,The dataset presented in the study is available upon request from the corresponding author during submission or after publication.,on_request
+24158644,test,1,0.6,True,True,yes,uncertain,yes,,,,no_pmcid,,no-fulltext,no_fulltext,,

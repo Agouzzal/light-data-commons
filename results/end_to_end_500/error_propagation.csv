@@ -1,0 +1,10 @@
+item,value
+truly eligible papers,254.0
+eligible lost at stage 1,3.0
+  of which with a manual availability label,2.0
+non-eligible papers kept at stage 1,91.0
+  of which with a full text,58.0
+  of which with a statement found,40.0
+  of which with an informative category,38.0
+truly eligible with an informative category (end to end),108.0
+share of stage-2 informative labels on non-eligible papers,0.26

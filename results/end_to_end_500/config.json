@@ -1,0 +1,16 @@
+{
+  "thresholds": {
+    "0.98": 0.05,
+    "0.95": 0.2
+  },
+  "llm_model": "claude-haiku-5-5",
+  "llm_answers": "cached (results/llm_screening/raw, raw_test); no new call",
+  "papers": 497,
+  "left_out_no_llm_answer": [
+    41806444,
+    25194897,
+    38781369
+  ],
+  "fulltext": "src.fetch_availability_bulk (NCBI efetch batches of 20, then Europe PMC)",
+  "run_at": "2026-12-16T14:01:09"
+}

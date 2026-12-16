@@ -1,0 +1,4 @@
+manual_group,manual_labels,lost_at_stage1,compared,agree,agreement
+all,110,2,108,101,0.9351851851851852
+build,40,1,39,37,0.9487179487179487
+test,70,1,69,64,0.927536231884058

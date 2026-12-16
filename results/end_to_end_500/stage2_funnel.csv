@@ -1,0 +1,7 @@
+group,predicted_eligible,with_pmcid,full_text,download_error,statement_found,statement_in_section,informative_category,threshold
+all predicted eligible,342,223,212,0,148,139,146,0.05
+truly eligible,251,162,154,0,108,101,108,0.05
+not eligible (stage-1 error),91,61,58,0,40,38,38,0.05
+all predicted eligible,283,187,178,0,122,114,121,0.2
+truly eligible,244,158,150,0,104,97,104,0.2
+not eligible (stage-1 error),39,29,28,0,18,17,17,0.2
