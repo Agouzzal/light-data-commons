@@ -1,3 +1,11 @@
+"""Error analysis, step 1 (pilot papers): out-of-fold scores and flags of the SVM
+(with and without affiliations + MeSH) and of tuned SetFit; error overlaps.
+
+Inputs : data (src.evaluation.load_data), results/results_setfit_minilm/results-2/
+         setfit_minilm_oof.csv and setfit_minilm_cv/fold*.json
+Output : oof_all.csv in this folder. Run: see README.md in this folder.
+Historical: runs on the 200 pilot papers only (commit cab90ec).
+"""
 import json, numpy as np, pandas as pd
 from scipy.stats import spearmanr
 from sklearn.metrics import average_precision_score
@@ -24,7 +32,7 @@ def setfit_preds():
     for t in TARGETS:
         f=np.zeros(n,bool)
         for k,(tr,te) in enumerate(folds):
-            thr=json.load(open(f"{R}/setfit_minilm_cv/fold{k}.json"))["models"]["tuned"]["thresholds"][str(t)]
+            thr=json.load(open(f"{R}/setfit_minilm_cv/fold{k}.json", encoding="utf-8"))["models"]["tuned"]["thresholds"][str(t)]
             f[te]=s[te]>=thr
         flags[t]=f
     return s,flags

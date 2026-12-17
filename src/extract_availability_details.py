@@ -1,7 +1,7 @@
 """
 Second pass on the full texts downloaded by src/fetch_availability_bulk.py
-(data/raw/fulltext_bulk/*.xml.gz): no network access, the binome's
-extract_statement() is reused unchanged.
+(data/raw/fulltext_bulk/*.xml.gz): no network access, the
+extract_statement() of src/fetch_availability.py is reused unchanged.
 
 For every paper, each element is searched FIRST in the data availability
 statement (DAS) and, only if nothing is found there (or there is no DAS),

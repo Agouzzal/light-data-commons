@@ -222,22 +222,38 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-#fichier de checkpoint salut ilyass
+# ---- Project-specific ----------------------------------------------------
+# Local model checkpoints
 /checkpoints
 
+# Large or private data, never committed (see README.md, "Data")
 data/raw/
-# macOS
-.DS_Store
-
-# Fichiers temporaires (écriture atomique du cache des réponses LLM)
-*.tmp
-results/results_setfit_minilm/results-2/setfit_minilm_model/
-
-# Screening à grande échelle Filter B (métadonnées, requêtes, réponses brutes)
 data/filter_b/
 data/filter_b_*/
 
-# Catalogue DataCards : index SQLite local (reconstruit par src/catalogue/build_index.py) et exports
+# Temporary files (atomic writes of the LLM answer cache)
+*.tmp
+
+# SetFit model weights (large, retrained by src/models/setfit_minilm.py)
+results/results_setfit_minilm/results-2/setfit_minilm_model/
+
+# Generated DataCards catalogues: SQLite index (src/catalogue/build_index.py),
+# CSV exports and HTML previews. They contain author e-mails: internal use only.
 *.sqlite
 *.sqlite.building
 datacards_export*.csv
+DataCards*.html
+catalogue*.html
+
+# LaTeX build files and the Overleaf archive (rebuilt from report/)
+*.aux
+*.out
+*.bbl
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+report/overleaf.zip
+
+# macOS
+.DS_Store

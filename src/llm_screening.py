@@ -183,7 +183,7 @@ def call_one(client, row, raw=RAW):
               "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"),
               "request_id": resp._request_id, "response": resp.to_dict()}
     tmp = path + ".tmp"
-    with open(tmp, "w") as f:
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(record, f)
     os.replace(tmp, path)
     return pmid, resp.stop_reason
@@ -243,7 +243,7 @@ def run(limit, yes, target="dev"):
            "n_requested": len(todo),
            "wall_clock_s": wall, "workers": WORKERS, "status": status}
     tag = "" if target == "dev" else f"{target}_"
-    with open(f"{OUT}/run_log_{tag}{time.strftime('%Y%m%d_%H%M%S')}.json", "w") as f:
+    with open(f"{OUT}/run_log_{tag}{time.strftime('%Y%m%d_%H%M%S')}.json", "w", encoding="utf-8") as f:
         json.dump(log, f, indent=1)
     bad = {p: s for p, s in status.items() if s not in ("end_turn", "cached")}
     print(f"wall clock {wall:.1f}s; non-standard outcomes: {bad or 'none'}")

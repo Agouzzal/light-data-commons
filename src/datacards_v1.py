@@ -614,7 +614,7 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
-    with open(f"{AV}/availability_final_filter_b.csv", newline="") as f:
+    with open(f"{AV}/availability_final_filter_b.csv", newline="", encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["availability_category"] in CATEGORIES]
     rows.sort(key=lambda r: int(r["pmid"]))
     if a.limit:
@@ -624,19 +624,19 @@ def main():
     n_groups = dedup(cards)
     os.makedirs(f"{a.out}/html", exist_ok=True)
     tmp = f"{a.out}/cards.jsonl.tmp"
-    with open(tmp, "w") as f:
+    with open(tmp, "w", encoding="utf-8") as f:
         for c in cards:
             f.write(json.dumps(c, ensure_ascii=False) + "\n")
     os.replace(tmp, f"{a.out}/cards.jsonl")
     for old in os.listdir(f"{a.out}/html"):
         os.remove(f"{a.out}/html/{old}")
     for i in range(0, len(cards), SHARD):
-        with open(f"{a.out}/html/records_{i // SHARD:03d}.json", "w") as f:
+        with open(f"{a.out}/html/records_{i // SHARD:03d}.json", "w", encoding="utf-8") as f:
             json.dump([to_html(c) for c in cards[i:i + SHARD]], f, ensure_ascii=False)
     summary = {"version": VERSION, "cards": len(cards),
                "by_category": dict(Counter(r["availability_category"] for r in rows)),
                "dedup_groups_strong_keys": n_groups, "coverage": coverage(cards)}
-    with open(f"{a.out}/summary.json", "w") as f:
+    with open(f"{a.out}/summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=1)
     print(json.dumps(summary, indent=1))
 

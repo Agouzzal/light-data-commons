@@ -226,7 +226,7 @@ def run_outer_fold(k, train_idx, test_idx, X, y):
     path = f"{CKPT_DIR}/fold{k}.json"
     if os.path.exists(path):
         print(f"Outer fold {k}: loaded from {path}")
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             return json.load(f)
     print(f"Outer fold {k}: inner search on {len(train_idx)} training papers",
           flush=True)
@@ -256,7 +256,7 @@ def run_outer_fold(k, train_idx, test_idx, X, y):
                    for n, p in picked.items()},
     }
     os.makedirs(CKPT_DIR, exist_ok=True)
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(fold, f)
     return fold
 
@@ -364,7 +364,7 @@ def train_final(folds, df, X, y):
     os.makedirs(MODEL_DIR, exist_ok=True)
     body.save(f"{MODEL_DIR}/body")
     joblib.dump(head, f"{MODEL_DIR}/head.joblib")
-    with open(f"{MODEL_DIR}/config.json", "w") as f:
+    with open(f"{MODEL_DIR}/config.json", "w", encoding="utf-8") as f:
         json.dump({"base_model": MODEL_NAME, "max_seq_length": MAX_SEQ_LENGTH,
                    "input": "title + ' ' + abstract", **cfg,
                    "score": "head.decision_function(body.encode(texts))",

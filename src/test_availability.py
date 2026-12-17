@@ -10,9 +10,16 @@ The "Scores" sheet formulas then compute the three scores in Excel.
 
 Run from the repository root:
     python -m src.test_availability --xlsx data/annotation_partie2_verifiee.xlsx
+
+Input : the verified workbook (--xlsx).
+Output: a copy of it with the "Script" sheet filled (--out, default
+        results/part2_test/annotation_partie2_resultats.xlsx; the tracked
+        data/annotation_partie2_resultats.xlsx is never overwritten). Open and save it in Excel or
+        LibreOffice to recompute the "Scores" formulas.
 """
 
 import argparse
+import os
 import re
 import xml.etree.ElementTree as ET
 
@@ -52,7 +59,7 @@ def run_script(pmcid):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--xlsx", default="data/annotation_partie2_verifiee.xlsx")
-    p.add_argument("--out", default="data/annotation_partie2_resultats.xlsx")
+    p.add_argument("--out", default="results/part2_test/annotation_partie2_resultats.xlsx")
     args = p.parse_args()
 
     wb = openpyxl.load_workbook(args.xlsx)
@@ -87,6 +94,7 @@ def main():
         ok3 += final == truth
         print(f"{n} {pmid} {source:13} manual={truth:14} script={final}")
 
+    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     wb.save(args.out)
     print(f"\nStep 1, same passage found : {ok1}/{n}")
     print(f"Step 2, rules on our passage: {ok2}/{n}")

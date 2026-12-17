@@ -171,7 +171,7 @@ def request(pmid, user):
 # ------------------------------------------------------------------ state
 def ledger(event):
     event = {"ts": now(), **event}
-    with open(f"{L}/ledger.jsonl", "a") as f:
+    with open(f"{L}/ledger.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(event) + "\n")
         f.flush()
         os.fsync(f.fileno())
@@ -180,7 +180,7 @@ def ledger(event):
 def ledger_read():
     if not os.path.exists(f"{L}/ledger.jsonl"):
         return []
-    return [json.loads(x) for x in open(f"{L}/ledger.jsonl")]
+    return [json.loads(x) for x in open(f"{L}/ledger.jsonl", encoding="utf-8")]
 
 
 def chunk_state():
@@ -196,7 +196,7 @@ def answered_pmids():
     done = set()
     d = f"{L}/results"
     for fn in os.listdir(d) if os.path.isdir(d) else []:
-        for line in open(f"{d}/{fn}"):
+        for line in open(f"{d}/{fn}", encoding="utf-8"):
             r = json.loads(line)
             if parse(r)[0] == "ok":
                 done.add(r["custom_id"][3:])
@@ -204,7 +204,7 @@ def answered_pmids():
 
 
 def load_cards():
-    return {json.loads(x)["publications"][0]["pmid"]: json.loads(x) for x in open(V1)}
+    return {json.loads(x)["publications"][0]["pmid"]: json.loads(x) for x in open(V1, encoding="utf-8")}
 
 
 # --------------------------------------------------------------- commands
@@ -229,7 +229,7 @@ def cmd_pilot_sample(a):
         for pm in rng.sample(sorted(strata[k]), take[k]):
             sample.append((pm, k, len(strata[k]), take[k]))
     os.makedirs(L, exist_ok=True)
-    with open(f"{L}/pilot_sample.csv", "w", newline="") as f:
+    with open(f"{L}/pilot_sample.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["pmid", "category", "period", "stratum_size", "stratum_sample", "weight"])
         for pm, (cat, per), size, t in sample:
@@ -240,7 +240,7 @@ def cmd_pilot_sample(a):
             "subnational_location", "variables", "data_language", "sensitivity_flags", "cohort_name",
             "scope_offered", "custodian_named", "multiple_datasets", "is_new_lmic_health_dataset",
             "annotator", "notes"]
-    with open(f"{L}/pilot_annotation_blind.csv", "w", newline="") as f:
+    with open(f"{L}/pilot_annotation_blind.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(cols)
         for pm, *_ in sample:
@@ -262,7 +262,7 @@ def _input_row(pm_card):
 def cmd_prepare(a):
     cards = load_cards()
     if a.set == "pilot":
-        pmids = [r["pmid"] for r in csv.DictReader(open(f"{L}/pilot_sample.csv"))]
+        pmids = [r["pmid"] for r in csv.DictReader(open(f"{L}/pilot_sample.csv", encoding="utf-8"))]
     else:
         pmids = sorted(cards, key=int)
     done = answered_pmids()
@@ -273,7 +273,7 @@ def cmd_prepare(a):
     queued = set()
     for c in existing:
         if st.get(c, {}).get("state") in ("submitting", "submitted", "create_raised"):
-            queued |= set(json.load(open(f"{L}/chunks/{c}.json"))["pmids"])
+            queued |= set(json.load(open(f"{L}/chunks/{c}.json", encoding="utf-8"))["pmids"])
     todo = [p for p in todo if p not in queued]
     with Pool(max(1, (os.cpu_count() or 2) - 1)) as pool:
         rows = pool.map(_input_row, [(p, cards[p]) for p in todo], chunksize=100)
@@ -284,18 +284,18 @@ def cmd_prepare(a):
     for i in range(0, len(rows), CHUNK):
         name = f"{prefix}{k:04d}"
         part = rows[i:i + CHUNK]
-        with open(f"{L}/chunks/{name}.jsonl", "w") as f:
+        with open(f"{L}/chunks/{name}.jsonl", "w", encoding="utf-8") as f:
             for p, u in part:
                 f.write(json.dumps(request(p, u)) + "\n")
         chars = sum(len(u) for _, u in part)
         json.dump({"pmids": [p for p, _ in part], "n": len(part), "user_chars": chars,
                    "sha256": hashlib.sha256(open(f"{L}/chunks/{name}.jsonl", "rb").read()).hexdigest()},
-                  open(f"{L}/chunks/{name}.json", "w"))
+                  open(f"{L}/chunks/{name}.json", "w", encoding="utf-8"))
         print(f"{name}: {len(part)} requests, {chars / len(part):.0f} chars/paper")
         k += 1
     print(f"{len(rows)} requests prepared, {len(errors)} input errors, {len(done)} already answered")
     if errors:
-        json.dump(errors, open(f"{L}/prepare_errors.json", "w"))
+        json.dump(errors, open(f"{L}/prepare_errors.json", "w", encoding="utf-8"))
 
 
 def token_model():
@@ -303,7 +303,7 @@ def token_model():
     tin = tout = n = 0
     d = f"{L}/results"
     for fn in os.listdir(d) if os.path.isdir(d) else []:
-        for line in open(f"{d}/{fn}"):
+        for line in open(f"{d}/{fn}", encoding="utf-8"):
             r = json.loads(line)
             if r["result"]["type"] == "succeeded":
                 u = r["result"]["message"]["usage"]
@@ -328,7 +328,7 @@ def spent():
     tin = tout = 0
     d = f"{L}/results"
     for fn in os.listdir(d) if os.path.isdir(d) else []:
-        for line in open(f"{d}/{fn}"):
+        for line in open(f"{d}/{fn}", encoding="utf-8"):
             r = json.loads(line)
             if r["result"]["type"] == "succeeded":
                 u = r["result"]["message"]["usage"]
@@ -338,7 +338,7 @@ def spent():
 
 
 def manifests():
-    return {c[:-5]: json.load(open(f"{L}/chunks/{c}")) for c in sorted(os.listdir(f"{L}/chunks"))
+    return {c[:-5]: json.load(open(f"{L}/chunks/{c}", encoding="utf-8")) for c in sorted(os.listdir(f"{L}/chunks"))
             if c.endswith(".json")}
 
 
@@ -387,7 +387,7 @@ def cmd_submit(a):
         if committed + cost > a.budget_usd:
             print(f"Stop before {c}: estimated total ${committed + cost:.2f} > budget ${a.budget_usd:.2f}")
             break
-        reqs = [json.loads(x) for x in open(f"{L}/chunks/{c}.jsonl")]
+        reqs = [json.loads(x) for x in open(f"{L}/chunks/{c}.jsonl", encoding="utf-8")]
         att = uuid.uuid4().hex
         ledger({"event": "submitting", "chunk": c, "attempt": att, "n": m["n"], "est_usd": round(cost, 3)})
         try:
@@ -415,7 +415,7 @@ def cmd_fetch(a):
             continue
         tmp = path + ".tmp"
         ids = []
-        with open(tmp, "w") as f:
+        with open(tmp, "w", encoding="utf-8") as f:
             for r in cl.messages.batches.results(bid):
                 d = as_dict(r)
                 ids.append(d["custom_id"])
@@ -568,13 +568,13 @@ def cmd_merge(a):
     answers, status = {}, Counter()
     d = f"{L}/results"
     for fn in sorted(os.listdir(d)):
-        for line in open(f"{d}/{fn}"):
+        for line in open(f"{d}/{fn}", encoding="utf-8"):
             r = json.loads(line)
             s, out = parse(r)
             status[s] += 1
             if s == "ok":
                 answers[r["custom_id"][3:]] = out
-    lines = open(V1).read().splitlines()
+    lines = open(V1, encoding="utf-8").read().splitlines()
     jobs = [(x, answers.get(json.loads(x)["publications"][0]["pmid"])) for x in lines]
     with Pool(max(1, (os.cpu_count() or 2) - 1)) as pool:
         res = pool.map(_merge_one, jobs, chunksize=200)
@@ -582,7 +582,7 @@ def cmd_merge(a):
     os.makedirs(f"{out_dir}/html", exist_ok=True)
     stats = Counter()
     cards = []
-    with open(f"{out_dir}/cards.jsonl", "w") as f:
+    with open(f"{out_dir}/cards.jsonl", "w", encoding="utf-8") as f:
         for card, st in res:
             stats.update(st)
             cards.append(card)
@@ -591,12 +591,12 @@ def cmd_merge(a):
         os.remove(f"{out_dir}/html/{old}")
     for i in range(0, len(cards), SHARD):
         json.dump([to_html(c) for c in cards[i:i + SHARD]],
-                  open(f"{out_dir}/html/records_{i // SHARD:03d}.json", "w"), ensure_ascii=False)
+                  open(f"{out_dir}/html/records_{i // SHARD:03d}.json", "w", encoding="utf-8"), ensure_ascii=False)
     n_llm = len(answers)
     summary = {"cards": len(cards), "llm_answered": n_llm, "result_status": dict(status),
                "quote_checks": {k: v for k, v in sorted(stats.items())},
                "spent_usd": round(spent()[0], 4), "coverage_v1_fields": coverage(cards)}
-    json.dump(summary, open(f"{out_dir}/summary.json", "w"), indent=1)
+    json.dump(summary, open(f"{out_dir}/summary.json", "w", encoding="utf-8"), indent=1)
     print(json.dumps({k: summary[k] for k in ("cards", "llm_answered", "result_status", "quote_checks",
                                               "spent_usd")}, indent=1))
 

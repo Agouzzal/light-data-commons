@@ -11,6 +11,7 @@ Output: data/labeled.csv (pmid, label, title, abstract, affiliations,
 """
 import argparse
 import csv
+import os
 import time
 import xml.etree.ElementTree as ET
 
@@ -103,7 +104,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--labels", default="data/labels.csv")
     p.add_argument("--out", default="data/labeled.csv")
-    p.add_argument("--email", default="ilyass.agouzzal@epfl.ch")
+    p.add_argument("--email", default=os.environ.get("NCBI_EMAIL", ""),
+                   help="contact e-mail sent to NCBI (default: $NCBI_EMAIL)")
     args = p.parse_args()
 
     with open(args.labels, newline="", encoding="utf-8") as f:

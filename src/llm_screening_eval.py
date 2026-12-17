@@ -19,6 +19,11 @@ The declared eligibility_score is NOT assumed calibrated: a reliability table
 Per criterion: eligible papers meet all three criteria; for not-eligible papers
 data/labels_reasons.csv says which criteria fail (0 = not met or uncertain).
 
+Inputs : results/llm_screening/raw/*.json, data/labeled_500.csv, data/split_500.csv,
+         data/labels_reasons.csv
+Outputs: results/llm_screening/{cv_per_seed,summary,paired_llm_minus_svm,calibration,
+         criteria,error_overlap_seed0,cost,per_paper}.csv
+
 Usage: python -m src.llm_screening_eval
 """
 import glob
@@ -49,7 +54,7 @@ def k(t):
 def load_llm(dev, raw=RAW):
     rows = []
     for path in glob.glob(f"{raw}/*.json"):
-        rec = json.load(open(path))
+        rec = json.load(open(path, encoding="utf-8"))
         resp = rec["response"]
         usage = resp.get("usage", {})
         row = {"pmid": rec["pmid"], "latency_s": rec["latency_s"],
@@ -210,7 +215,7 @@ def costs(df):
     tin, tout = ok["input_tokens"].sum(), ok["output_tokens"].sum()
     cost = (tin * PRICE_IN + tout * PRICE_OUT) / 1e6
     per = cost / n
-    logs = [json.load(open(p)) for p in glob.glob(f"{OUT}/run_log_2*.json")]
+    logs = [json.load(open(p, encoding="utf-8")) for p in glob.glob(f"{OUT}/run_log_2*.json")]
     req = sum(l["n_requested"] for l in logs)
     wall = sum(l["wall_clock_s"] for l in logs)
     thr_per_s = req / wall if wall else np.nan

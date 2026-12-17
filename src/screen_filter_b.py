@@ -8,7 +8,7 @@ Thresholds are read from results/llm_screening/frozen_thresholds.json.
 Separate, resumable commands (all state lives on disk under --root):
 
   collect        PMIDs from PubMed ESearch (date splitting, count checks)
-                 or --from-file a frozen list (e.g. ../../all_pmids.txt)
+                 or --from-file a frozen list (e.g. data/filter_b/pmids.txt)
   prepare        PubMed EFetch metadata (resumable parts of 200) and
                  batch request chunks (exact validated params)
   verify-prompt  re-fetch the 397 dev papers through this pipeline and compare
@@ -33,7 +33,6 @@ import argparse
 import contextlib
 import csv
 import datetime as dt
-import fcntl
 import glob
 import hashlib
 import json
@@ -54,8 +53,8 @@ EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 TOOL = "lmic_screening"          # NCBI tool name; no e-mail is sent
 NCBI_PAUSE = 0.4                 # < 3 requests/s without an API key
 EFETCH_BATCH = 200
-DATE_START, DATE_END = dt.date(2010, 1, 1), dt.date(2026, 10, 17)   # as in script.py
-QUERY_FILE = "../../filter_b.txt"
+DATE_START, DATE_END = dt.date(2010, 1, 1), dt.date(2026, 10, 17)   # as in the original collection script
+QUERY_FILE = "report/data/filter_b_query.txt"   # exact Filter B query (SHA-256 7a67c4cb...)
 
 CHUNK_SIZE = 10_000              # requests per batch (API max 100,000)
 MAX_BATCH_BYTES = 200 * 2**20    # API max 256 MB per batch
@@ -108,25 +107,39 @@ class Paths:
             os.makedirs(d, exist_ok=True)
 
 
+try:                      # file lock: fcntl on Linux/macOS, msvcrt on Windows
+    import fcntl
+except ImportError:
+    fcntl = None
+    import msvcrt
+
+
 @contextlib.contextmanager
 def locked(P):
     """One process at a time per root (prevents parallel submits)."""
-    f = open(P.lock, "w")
+    f = open(P.lock, "w", encoding="utf-8")
     try:
-        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
+        if fcntl:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        else:
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+    except (BlockingIOError, OSError):
         sys.exit("Another screen_filter_b process holds the lock on this root.")
     try:
         yield
     finally:
-        fcntl.flock(f, fcntl.LOCK_UN)
+        if fcntl:
+            fcntl.flock(f, fcntl.LOCK_UN)
+        else:
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
         f.close()
 
 
 def read_pmids(P):
     if not os.path.exists(P.pmids):
         sys.exit("No pmids.txt: run collect first.")
-    return [int(x) for x in open(P.pmids).read().split()]
+    return [int(x) for x in open(P.pmids, encoding="utf-8").read().split()]
 
 
 # ------------------------------------------------------------------ ledger
@@ -173,7 +186,7 @@ def batch_status_file(P):
 
 def load_batch_status(P):
     p = batch_status_file(P)
-    return json.load(open(p)) if os.path.exists(p) else {}
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
 
 
 # ------------------------------------------------------------------ NCBI
@@ -202,7 +215,7 @@ def esearch(term, retmax):
 
 
 def get_pmids(query, start, end, field="dp", extra="", log=None):
-    """Port of ../../script.py: recursive date splitting (ESearch returns at
+    """Port of the team's original collection script: recursive date splitting (ESearch returns at
     most 10,000 ids), crdt fallback for one [dp] day above 10,000."""
     term = f'({query}){extra} AND ("{start:%Y/%m/%d}"[{field}] : "{end:%Y/%m/%d}"[{field}])'
     count, _, _ = esearch(term, 0)
@@ -232,11 +245,11 @@ def cmd_collect(P, a):
         sys.exit(f"{P.pmids} exists (use --force only before any submission).")
     if a.force and ledger_read(P):
         sys.exit("Refused: batches were already submitted from this PMID list.")
-    query = open(QUERY_FILE).read().strip()
+    query = open(QUERY_FILE, encoding="utf-8").read().strip()
     info = {"collected_at": now(), "query_sha256": hashlib.sha256(query.encode()).hexdigest(),
             "query_chars": len(query)}
     if a.from_file:
-        raw = open(a.from_file).read().split()
+        raw = open(a.from_file, encoding="utf-8").read().split()
         bad = [x for x in raw if not x.isdigit()]
         if bad:
             sys.exit(f"Non-numeric PMIDs in {a.from_file}: {bad[:5]}")
@@ -263,7 +276,7 @@ def cmd_collect(P, a):
     info["n_pmids"] = len(pmids)
     info["pmids_sha256"] = hashlib.sha256("\n".join(map(str, pmids)).encode()).hexdigest()
     if a.compare:
-        ref = {int(x) for x in open(a.compare).read().split()}
+        ref = {int(x) for x in open(a.compare, encoding="utf-8").read().split()}
         s = set(pmids)
         info["compare"] = {"file": a.compare, "n_ref": len(ref), "common": len(s & ref),
                            "only_new": len(s - ref), "only_ref": len(ref - s)}
@@ -286,7 +299,7 @@ def fetch_meta(P, pmids, limit_parts=None):
     manifest = f"{P.meta}/manifest.json"
     sig = hashlib.sha256("\n".join(map(str, pmids)).encode()).hexdigest()
     if os.path.exists(manifest):
-        if json.load(open(manifest))["pmids_sha256"] != sig:
+        if json.load(open(manifest, encoding="utf-8"))["pmids_sha256"] != sig:
             sys.exit("meta/ was built from another PMID list; refusing to mix.")
     else:
         write_json(manifest, {"pmids_sha256": sig, "n": len(pmids), "part_size": EFETCH_BATCH})
@@ -335,7 +348,7 @@ def load_meta(P):
         pd.DataFrame(columns=META_COLS)
     missing = []
     for f in sorted(glob.glob(f"{P.meta}/part_*.missing")):
-        missing += [int(x) for x in open(f).read().split()]
+        missing += [int(x) for x in open(f, encoding="utf-8").read().split()]
     return meta, missing
 
 
@@ -372,7 +385,7 @@ def write_chunk(P, name, rows, kind):
 
 
 def chunk_manifests(P):
-    return {os.path.basename(f)[:-5]: json.load(open(f))
+    return {os.path.basename(f)[:-5]: json.load(open(f, encoding="utf-8"))
             for f in sorted(glob.glob(f"{P.chunks}/*.json"))}
 
 
@@ -414,7 +427,7 @@ def cmd_verify_prompt(P, a):
     dev = L.load_dev()
     cached = {}
     for f in glob.glob(f"{L.RAW}/*.json"):
-        r = json.load(open(f))
+        r = json.load(open(f, encoding="utf-8"))
         cached[int(r["pmid"])] = (r["params_hash"], r["model"], r["effort"])
     code_ok = sum(L.params_hash(L.request_params(r)) == cached[int(r["pmid"])][0]
                   for _, r in dev.iterrows())
@@ -458,7 +471,7 @@ def token_model():
     dev = L.load_dev().set_index("pmid")
     tin = tout = chars = 0
     for f in glob.glob(f"{L.RAW}/*.json"):
-        r = json.load(open(f))
+        r = json.load(open(f, encoding="utf-8"))
         u = r["response"]["usage"]
         tin += u["input_tokens"]
         tout += u["output_tokens"]
@@ -805,7 +818,7 @@ def cmd_retry(P, a):
 
 
 def cmd_export(P, a):
-    thr = json.load(open(L.FROZEN))
+    thr = json.load(open(L.FROZEN, encoding="utf-8"))
     assert thr["model"] == L.MODEL
     t_main, t_alt = float(thr["thresholds"]["0.98"]), float(thr["thresholds"]["0.95"])
     pmids = read_pmids(P)
@@ -813,7 +826,7 @@ def cmd_export(P, a):
     missing = set(missing)
     meta = meta.set_index("pmid")
     state, dup_ok = paper_state(P)
-    no_abs = {int(x) for x in open(f"{P.root}/not_screened_no_abstract.txt").read().split()} \
+    no_abs = {int(x) for x in open(f"{P.root}/not_screened_no_abstract.txt", encoding="utf-8").read().split()} \
         if os.path.exists(f"{P.root}/not_screened_no_abstract.txt") else set()
     labeled = set(pd.read_csv("data/labeled_500.csv")["pmid"].astype(int))
     rows = []
@@ -889,7 +902,7 @@ class FakeClient:
         return self.retrieve(bid)
 
     def retrieve(self, bid):
-        b = json.load(open(self._p(bid)))
+        b = json.load(open(self._p(bid), encoding="utf-8"))
         b["polls"] += 1
         if b["polls"] >= 2:
             b["processing_status"] = "ended"
@@ -907,7 +920,7 @@ class FakeClient:
     def list(self, limit=100):
         out = []
         for f in sorted(glob.glob(f"{self.root}/*.json")):
-            b = json.load(open(f))
+            b = json.load(open(f, encoding="utf-8"))
             out.append({"id": b["id"], "created_at": b["created_at"],
                         "processing_status": b["processing_status"],
                         "request_counts": {"processing": len(b["custom_ids"]), "succeeded": 0,
@@ -930,7 +943,7 @@ class FakeClient:
         return ("succeeded", "ok")
 
     def results(self, bid):
-        b = json.load(open(self._p(bid)))
+        b = json.load(open(self._p(bid), encoding="utf-8"))
         order = list(b["custom_ids"])
         random.Random(bid).shuffle(order)              # results come in any order
         for cid in order:

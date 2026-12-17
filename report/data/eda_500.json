@@ -1,0 +1,57 @@
+{
+ "papers": 500,
+ "by_role_label": {
+  "dev_0": 194,
+  "dev_1": 203,
+  "extra_0": 3,
+  "test_0": 49,
+  "test_1": 51
+ },
+ "abstract_words_median": 259.0,
+ "abstract_words_q1": 227.0,
+ "abstract_words_q3": 303.5,
+ "abstract_words_median_by_label": {
+  "0": 257.5,
+  "1": 262.0
+ },
+ "year_min": 2010,
+ "year_max": 2026,
+ "year_median": 2023.0,
+ "share_2021_or_later": 0.672,
+ "with_pmcid": 331,
+ "eligible_papers_with_llm_country": 254,
+ "top_countries_eligible": [
+  [
+   "China",
+   99
+  ],
+  [
+   "India",
+   23
+  ],
+  [
+   "Iran",
+   14
+  ],
+  [
+   "Turkey",
+   10
+  ],
+  [
+   "Ethiopia",
+   9
+  ],
+  [
+   "Brazil",
+   8
+  ],
+  [
+   "Uganda",
+   7
+  ],
+  [
+   "Nepal",
+   6
+  ]
+ ]
+}

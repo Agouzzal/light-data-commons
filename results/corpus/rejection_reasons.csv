@@ -1,0 +1,12 @@
+combination,papers,share_pct,kind
+LMIC + new dataset,49369,49.54935966919587,exclusive combination
+All three,13168,13.21610662812638,exclusive combination
+LMIC only,11064,11.104420089124412,exclusive combination
+New dataset only,8567,8.598297804006584,exclusive combination
+Health only,7537,7.564534907061705,exclusive combination
+Health + LMIC,4791,4.808502950740696,exclusive combination
+Health + new dataset,3261,3.272913404793448,exclusive combination
+"No ""no"" answer",1879,1.8858645469509012,exclusive combination
+Total: health no,28757,28.86205789072223,per criterion (overlapping)
+Total: LMIC no,78392,78.67838933718737,per criterion (overlapping)
+Total: new dataset no,74365,74.63667750612228,per criterion (overlapping)

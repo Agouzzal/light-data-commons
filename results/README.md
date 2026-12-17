@@ -1,13 +1,21 @@
-# Quels résultats utilisent quels articles ?
+# Results: which papers each file uses
 
-Les labels définitifs (500 articles) ont été intégrés le 14 décembre 2026. Tous les résultats n'ont pas pu être recalculés : **ne pas comparer un chiffre du premier groupe avec un chiffre du second.**
+Final labels (500 papers) were merged on 14 December 2026. Not every result could be recomputed on them,
+so **do not compare a number of the first group with a number of the last group.**
 
-| Groupe | Articles | Fichiers |
+| Group | Papers | Files |
 |---|---|---|
-| **À jour** | 397 articles de développement, labels définitifs | `nb_tfidf*`, `logreg_tfidf*`, `svm_tfidf*`, `rf_tfidf*` (sauf les `*_recall_targets.csv`), `ablation_svm_features*`, `lc500_*`, `finalisation_screening/` (les 197 nouveaux articles), `llm_screening/` |
-| **Test final** | 100 articles, labels définitifs, utilisés deux fois | `final_test/`, `llm_screening/final_test/` |
-| **Anciens, non recalculés** | 200 articles d'origine | `*_specter2*`, `results_setfit_minilm/`, `comparison_*`, `oof_scores_title_abstract.csv`, `<modèle>_recall_targets.csv` |
+| **Current** | 397 development papers, final labels | `nb_tfidf*`, `logreg_tfidf*`, `svm_tfidf*`, `rf_tfidf*`, `ablation_svm_features*`, `lc500_*`, `finalisation_screening/` (the 197 new papers), `llm_screening/`, `criteria/` |
+| **Final test** | 100 test papers, final labels, used twice (SVM, then LLM) | `final_test/`, `llm_screening/final_test/` |
+| **End to end** | the 497 annotated papers (dev + test) | `end_to_end_500/` |
+| **Full corpus** | 311,196 PubMed records (written by `report/scripts/corpus_numbers.py`) | `corpus/` |
+| **Historical, not recomputed** | 200 pilot papers | `*_specter2*`, `specter2_embeddings.npy`, `specter2_index.csv`, `results_setfit_minilm/`, `comparison_title_abstract.csv` |
 
-- Pour comparer tous les modèles sur les mêmes 200 articles, SPECTER2 et SetFit compris, les anciens tableaux TF-IDF sont dans le commit `cab90ec`.
-- SPECTER2 et SetFit demandent des bibliothèques et des calculs absents de l'environnement actuel.
-- Trois articles ajoutés en dernier (41806444, 25194897, 38781369) ne sont ni dans le développement ni dans le test : rôle `extra` dans `data/split_500.csv`.
+- `models/`: saved models. `svm_tfidf_extra_hand_original200.joblib` is the SVM trained on the pilot papers, and
+  `svm_final_B.*` is the same SVM with its recalibrated thresholds (frozen). `criterion_*.joblib` are the
+  per-criterion SVMs.
+- `llm_screening/raw/`, `raw_rep2/`, `raw_test/`: cached LLM answers (one JSON per PMID). Every script reads
+  them, so no evaluation calls the API again. `run_log_*.json` record the paid runs.
+- Three papers added last (41806444, 25194897, 38781369) are in neither the development nor the test set:
+  role `extra` in `data/split_500.csv`.
+- The commands that write each file are listed in the main [README.md](../README.md), "Reproducing the report".

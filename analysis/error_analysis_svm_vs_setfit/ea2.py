@@ -1,3 +1,10 @@
+"""Error analysis, step 2: regex cues per paper (cues.py) and MiniLM token counts
+(needs transformers), to see whether a cue falls after the 256-token limit.
+
+Input : data (src.evaluation.load_data). Output: features.csv in the folder given
+as first argument. Run: see README.md in this folder.
+Historical: runs on the 200 pilot papers only (commit cab90ec).
+"""
 import sys, numpy as np, pandas as pd
 sys.path.insert(0, sys.argv[1])
 from cues import CUES

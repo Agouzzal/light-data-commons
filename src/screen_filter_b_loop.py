@@ -3,6 +3,8 @@ Unattended driver for src/screen_filter_b.py: every --every seconds,
 status -> fetch -> submit (queue and budget guards) ; when every chunk is
 submitted and fetched, retry failures ; stop when nothing is left, then export.
 Safe to kill and restart at any time (all state is in the ledger on disk).
+PAID: submits Anthropic Batch API requests (stops at --budget-usd). Input and
+output: the --root folder of src/screen_filter_b.py (default data/filter_b/).
 
   python -m src.screen_filter_b_loop --yes --budget-usd 70 --queue-limit 90000
 """

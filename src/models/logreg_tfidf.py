@@ -9,6 +9,10 @@ Run from the repo root:
     python -m src.models.logreg_tfidf                  (normal)
     python -m src.models.logreg_tfidf --tuned          (tuned, maximizes PR-AUC)
     python -m src.models.logreg_tfidf --tuned --metric f2
+
+Input : the 397 development papers (data/labeled_500.csv + data/split_500.csv).
+Output: results/logreg_tfidf.csv and results/logreg_tfidf_learning_curve.csv (normal run),
+        results/logreg_tfidf_tuned.csv (--tuned).
 """
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression

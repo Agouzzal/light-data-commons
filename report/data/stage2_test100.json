@@ -1,0 +1,26 @@
+{
+ "papers": 100,
+ "retrieval_same_passage": 98,
+ "step2_rules_on_manual_passage": 81,
+ "end_to_end_category": 80,
+ "end_to_end_3_groups": 89,
+ "end_to_end_errors_predicted_other": 10,
+ "end_to_end_errors_other_category": 10,
+ "manual_categories": {
+  "in_paper": 18,
+  "on_request": 17,
+  "not_mentioned": 17,
+  "open": 17,
+  "restricted": 11,
+  "not_available": 10,
+  "not_applicable": 10
+ },
+ "annotation_status": {
+  "OK": 73,
+  "COMPLÉTÉ": 21,
+  "À TRANCHER": 3,
+  "CORRIGÉ": 2,
+  "PASSAGE AJOUTÉ": 1
+ },
+ "retrieval_same_passage_ncbi_file": 97
+}

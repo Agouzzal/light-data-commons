@@ -1,7 +1,8 @@
 """
 Bulk version of src/fetch_availability.py for the Filter B screening output
-(~140k papers with a PMCID). The extraction is the binome's unchanged
-extract_statement(); only the downloading differs:
+(~140k papers with a PMCID; input --data, default the screening export in
+data/filter_b/export/, outputs in data/filter_b/availability/). The extraction is the unchanged
+extract_statement() of src/fetch_availability.py; only the downloading differs:
 
   * NCBI PMC efetch with BATCH PMCIDs per request (instead of one Europe PMC
     request per paper), global rate limit (< 3 requests/s, no API key, no e-mail);

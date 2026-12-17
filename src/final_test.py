@@ -15,6 +15,12 @@ Step 2 - evaluate (once)
   the 100 final-test papers. 95 % confidence intervals: percentile bootstrap
   over the test papers (5000 resamples), plus paired B - A differences.
 
+Inputs : data/labeled_500.csv, data/split_500.csv (role == test),
+         results/models/svm_tfidf_extra_hand_original200.joblib
+Outputs: results/models/svm_final_B.joblib + .json (only if absent),
+         results/final_test/final_test_results.csv, final_test_paired_B_minus_A.csv,
+         final_test_scores.csv, config.json
+
 Usage: python -m src.final_test
 """
 import json
@@ -67,7 +73,7 @@ def freeze():
                                   for t, v in original["thresholds"].items()},
     }
     joblib.dump(bundle, FINAL)
-    with open(FINAL.replace(".joblib", ".json"), "w") as f:
+    with open(FINAL.replace(".joblib", ".json"), "w", encoding="utf-8") as f:
         json.dump({k: v for k, v in bundle.items() if k != "model"}, f, indent=2,
                   default=str)
     print(f"Final bundle frozen: {FINAL}  thresholds={thresholds}")
@@ -130,7 +136,7 @@ def evaluate(bundle):
     diff.to_csv(f"{OUT}/final_test_paired_B_minus_A.csv", index=False)
     pd.DataFrame({"pmid": test["pmid"], "label": y, "score": s}).to_csv(
         f"{OUT}/final_test_scores.csv", index=False)
-    with open(f"{OUT}/config.json", "w") as f:
+    with open(f"{OUT}/config.json", "w", encoding="utf-8") as f:
         json.dump({"bundle": FINAL, "test": "data/split_500.csv role == test",
                    "bootstrap": {"n": len(boots), "seed": BOOT_SEED,
                                  "method": "percentile, resampling test papers"},

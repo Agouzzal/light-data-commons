@@ -1,5 +1,10 @@
 # Error analysis: SVM TF-IDF vs SetFit tuned (out-of-fold)
 
+**Historical, 200 pilot papers.** These scripts ran on the pilot data (commit `cab90ec`). On the current
+data (397 dev papers) `ea1.py` stops, because the SetFit scores cover only the 200 pilot papers. The outputs
+(`oof_all.csv`, `features.csv`) are kept: the report's "63 % of eligible pilot papers name an LMIC"
+is the `lmic` cue among the 102 eligible papers of `features.csv` (62.7 %).
+
 Analysis only (no model is trained here except the SVM refits needed to get
 out-of-fold scores). Same 5 outer folds as `src/evaluation.py`; recall-target
 thresholds chosen on inner training folds only (`src/recall_targets.py`).

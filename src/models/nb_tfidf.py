@@ -14,6 +14,10 @@ Run from the repo root:
     python -m src.models.nb_tfidf                  (normal)
     python -m src.models.nb_tfidf --tuned          (tuned, maximizes PR-AUC)
     python -m src.models.nb_tfidf --tuned --metric f2
+
+Input : the 397 development papers (data/labeled_500.csv + data/split_500.csv).
+Output: results/nb_tfidf.csv and results/nb_tfidf_learning_curve.csv (normal run),
+        results/nb_tfidf_tuned.csv (--tuned).
 """
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB

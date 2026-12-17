@@ -1,3 +1,17 @@
+"""TF-IDF + Random Forest (300 trees).
+
+Two versions:
+  - rf_tfidf        : hyperparameters fixed by hand
+  - rf_tfidf_tuned  : best hyperparameters found by grid search
+
+Input : the 397 development papers (data/labeled_500.csv + data/split_500.csv).
+Output: results/rf_tfidf.csv and results/rf_tfidf_learning_curve.csv (normal run),
+        results/rf_tfidf_tuned.csv (--tuned).
+
+Run from the repo root:
+    python -m src.models.rf_tfidf                  (normal)
+    python -m src.models.rf_tfidf --tuned          (tuned, maximizes PR-AUC)
+"""
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.pipeline import Pipeline

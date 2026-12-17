@@ -8,6 +8,11 @@ Cohen's kappa), score stability, decision flips at the frozen thresholds, and
 the CV comparison with the SVM (same protocol as src/llm_screening_eval.py)
 recomputed with the second-pass scores.
 
+Inputs : results/llm_screening/raw/ and raw_rep2/ (cached answers),
+         results/llm_screening/summary.csv, frozen_thresholds.json
+Outputs: results/llm_screening/variability_agreement.csv, variability_scores.csv,
+         variability_cv_pass1_vs_pass2.csv
+
 Usage: python -m src.llm_variability
 """
 import json
@@ -33,7 +38,7 @@ def main():
                      "cohen_kappa": cohen_kappa_score(a[col].astype(str), b[col].astype(str)),
                      "n_changed": int((a[col] != b[col]).sum())})
     sa, sb = a["llm_score"].values, b["llm_score"].values
-    frozen = json.load(open(FROZEN))["thresholds"]
+    frozen = json.load(open(FROZEN, encoding="utf-8"))["thresholds"]
     for t, thr in frozen.items():
         fa, fb = sa >= thr, sb >= thr
         rows.append({"item": f"flag at frozen threshold {t} (score >= {thr})",

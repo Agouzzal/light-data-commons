@@ -7,18 +7,17 @@ papers we flag are really eligible (precision), and how many must be read
 (flagged fraction)?"
 
 Protocol (same outer folds as evaluation.py):
-  for each outer fold (160 train / 40 test):
-    1. Inner out-of-fold scores on the 160 training papers (3 inner folds,
+  for each outer fold (about 318 train / 79 test papers on the 397 dev papers):
+    1. Inner out-of-fold scores on the training papers (3 inner folds,
        same inner CV as evaluation.tuned()): every training paper is scored
        by a model that did not see it.
     2. For each target R, the threshold is the HIGHEST score that still gives
        recall >= R on those inner out-of-fold scores. Only training data used.
-    3. A model fitted on the 160 papers scores the 40 test papers; the
+    3. A model fitted on the training papers scores the test papers; the
        threshold is applied and precision / recall / flagged fraction are
        measured on the test papers.
-  Report mean ± std over the 5 folds, and "pooled" values (the 200 test
-  predictions put together), which are less noisy with ~20 eligible papers
-  per test fold.
+  Report mean ± std over the 5 folds, and "pooled" values (all out-of-fold
+  predictions put together), which are less noisy than the per-fold values.
 
 Note: the recall reached on the test folds can be BELOW the target. That is
 the honest answer to "does the threshold chosen on training data transfer?".

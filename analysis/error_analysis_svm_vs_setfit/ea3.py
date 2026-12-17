@@ -1,3 +1,9 @@
+"""Error analysis, step 3: cue frequencies by error group and error rate by length.
+
+Inputs: oof_all.csv and features.csv in the folder given as first argument.
+Output: printed tables only. Run: see README.md in this folder.
+Historical: runs on the 200 pilot papers only (commit cab90ec).
+"""
 import sys, numpy as np, pandas as pd
 S=sys.argv[1]
 O=pd.read_csv(f"{S}/oof_all.csv"); F=pd.read_csv(f"{S}/features.csv")

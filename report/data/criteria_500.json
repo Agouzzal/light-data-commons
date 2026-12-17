@@ -1,0 +1,12 @@
+{
+ "non_eligible": 246,
+ "fail_health": 58,
+ "fail_lmic": 85,
+ "fail_newdata": 153,
+ "criteria_failing_per_paper": {
+  "1": 197,
+  "2": 48,
+  "3": 1
+ },
+ "uncertain": 10
+}

@@ -1,4 +1,18 @@
-"""Run with python -m src.classify_supplements. Metadata only, no downloads."""
+"""Classify the supplementary files of each kept paper (stage 2, full corpus).
+
+Regular expressions on the file captions and extensions give each file a category
+(raw data, questionnaire, dataset, table, figure, code, ...) and a review priority
+(high / possible / unclear). Metadata only, no download.
+
+Input : data/filter_b/availability/availability_details_filter_b.csv
+        (written by src.extract_availability_details; the cached JATS XML is read
+        again when the file list in that CSV is truncated)
+Output: data/filter_b/availability/supplementary_files_classified.csv    one row per file
+        data/filter_b/availability/supplementary_articles_classified.csv one row per paper
+        (read by src.availability_decision)
+
+Run from the repository root: python -m src.classify_supplements
+"""
 import csv
 import gzip
 import re
@@ -68,9 +82,9 @@ def main():
     categories = [*dict.fromkeys([*RULES, *FORMATS]), "unknown"]
     files = Counter()
     papers = Counter()
-    with (BASE / "availability_details_filter_b.csv").open(newline="") as source, \
-         (BASE / "supplementary_files_classified.csv").open("w", newline="") as detail, \
-         (BASE / "supplementary_articles_classified.csv").open("w", newline="") as summary:
+    with (BASE / "availability_details_filter_b.csv").open(newline="", encoding="utf-8") as source, \
+         (BASE / "supplementary_files_classified.csv").open("w", newline="", encoding="utf-8") as detail, \
+         (BASE / "supplementary_articles_classified.csv").open("w", newline="", encoding="utf-8") as summary:
         fw, aw = csv.writer(detail), csv.writer(summary)
         fw.writerow(["pmid", "pmcid", "index", "extension", "category", "review_priority", "cues", "metadata"])
         aw.writerow(["pmid", "pmcid", "fulltext", "n_supplementary", "review_priority",

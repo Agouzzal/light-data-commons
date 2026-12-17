@@ -79,7 +79,7 @@ def load(path, key="pmid"):
 def fulltext_status(progress):
     """PMCID -> fulltext / no_body / other (from the bulk retrieval log)."""
     st = {}
-    with open(progress) as f:
+    with open(progress, encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
             st[r["pmcid"]] = r["status"]
@@ -160,8 +160,8 @@ def main():
                                 "screening", "unknown_reason", "decision_x_screening")}
     gate = Counter()
     emails = 0
-    with open(AV / "availability_final_filter_b.csv", "w", newline="") as f1, \
-         open(AV / "recoverable_candidates_filter_b.csv", "w", newline="") as f2:
+    with open(AV / "availability_final_filter_b.csv", "w", newline="", encoding="utf-8") as f1, \
+         open(AV / "recoverable_candidates_filter_b.csv", "w", newline="", encoding="utf-8") as f2:
         w1 = csv.DictWriter(f1, final_cols)
         w2 = csv.DictWriter(f2, cand_cols)
         w1.writeheader()

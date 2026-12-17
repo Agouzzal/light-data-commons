@@ -1,0 +1,288 @@
+\documentclass[10pt,conference,compsocconf]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,breakindent=1em}
+\usepackage[hidelinks]{hyperref}
+
+% ---- To fill in before submission -------------------------------------
+\newcommand{\commithash}{\textcolor{red}{COMMIT-HASH}}
+\newcommand{\tofill}[1]{\textcolor{red}{[#1]}}
+% -----------------------------------------------------------------------
+
+\definecolor{navy}{HTML}{0B2545}
+\definecolor{lblue}{HTML}{1F5FAD}
+\definecolor{pale}{HTML}{EAF3FC}
+\definecolor{sand}{HTML}{F6EFE6}
+\definecolor{rust}{HTML}{C2672B}
+
+\begin{document}
+
+\title{From 311K Papers to 52K DataCards: LLM Screening for Health Datasets from Low- and Middle-Income Countries}
+
+\author{
+  Ilyass Agouzzal, Ra\"{\i}d Taha, Hedi Kallala\\
+  \textit{School of Computer and Communication Sciences, EPFL, Switzerland}\\
+  \texttt{\{ilyass.agouzzal, raid.taha, hedi.kallala\}@epfl.ch}\\
+  \textit{Hosted by the LiGHT Laboratory, EPFL}
+}
+
+\maketitle
+
+\begin{abstract}
+The Global Data Commons of the LiGHT Laboratory catalogues health datasets collected in low- and middle-income countries (LMICs), most of which are only described in papers. We designed a broad PubMed query (health, dataset and LMIC terms) that returns 311,196 records, then built a two-stage pipeline: it screens titles and abstracts against our eligibility rules (human health, data collected in an LMIC, new dataset), then reads the open full text to classify whether the data are available. On 397 annotated development papers, a zero-shot LLM ranks papers better than TF-IDF baselines and an SVM with handcrafted features (PR-AUC 0.92 vs.\ 0.87). With thresholds frozen on development data, it misses none of the 51 eligible test papers while eliminating 32\% of all papers, against 9\% for the SVM. A rule-based classifier assigns the correct availability category to 80 of 100 verified papers. Applied to all records for about US\$70 of API cost, the pipeline keeps 211,560 papers and produces 52,078 DataCards for datasets available on request or under restrictions.
+\end{abstract}
+
+\section{Introduction}
+Health data can only be reused if they are findable and accessible~\cite{wilkinson2016fair}, yet many datasets collected in LMICs are known only through the papers that describe them. The Global Data Commons of the LiGHT Laboratory catalogues them as \emph{DataCards}, one per dataset, that tell researchers what was collected and how to request it. Whether the data can be obtained is usually stated only in a short free-text statement~\cite{federer2018data}.
+
+Finding them by hand does not scale: our broad PubMed query returns 311,196 records. We therefore treat it like systematic-review screening~\cite{cohen2006reducing,omaraeves2015text}: a classifier must keep almost every eligible paper while removing as many others as possible, and is judged by the share of papers it eliminates at a fixed recall. A second stage then extracts the data availability statement from the full text. Our contributions are:
+\begin{itemize}
+\item a comparison of TF-IDF baselines, feature engineering and a zero-shot LLM for screening, with thresholds frozen before evaluation on a held-out test set;
+\item a full-text pipeline (retrieval, statement extraction, rules) evaluated on held-out statements, 100 verified papers and end to end;
+\item a full-corpus run with costs, coverage and 52,078 DataCards (Fig.~\ref{fig:pipeline}).
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  data/.style={draw=navy, fill=pale, rounded corners=2pt, align=center, minimum height=13mm, text width=24mm, inner sep=3pt},
+  final/.style={data, fill=navy, text=white},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, navy},
+  lab/.style={font=\sffamily\scriptsize, align=center, text=lblue},
+  stage/.style={decorate, decoration={brace, amplitude=5pt}, thick, lblue},
+]
+\node[data] (a) {\textbf{311,196}\\PubMed records\\(Filter B)};
+\node[data, right=15mm of a] (b) {\textbf{211,560}\\papers kept\\(68.0\%)};
+\node[data, right=15mm of b] (c) {\textbf{132,288}\\open full texts};
+\node[data, right=15mm of c] (d) {\textbf{91,314}\\availability\\statements};
+\node[final, right=15mm of d] (e) {\textbf{52,078}\\DataCards};
+\draw[arr] (a) -- node[lab, above]{zero-shot\\LLM} node[lab, below]{score\\$\geq$ 0.05} (b);
+\draw[arr] (b) -- node[lab, above]{NCBI /\\Europe PMC} (c);
+\draw[arr] (c) -- node[lab, above]{statement\\extraction} (d);
+\draw[arr] (d) -- node[lab, above]{rule\\classifier} node[lab, below]{on request,\\restricted} (e);
+\draw[stage] ($(a.north west)+(0,6mm)$) -- node[above=6pt, font=\sffamily\scriptsize\bfseries, text=navy]{Stage 1: screening (500 annotated papers)} ($(b.north east)+(0,6mm)$);
+\draw[stage] ($(c.north west)+(-9mm,6mm)$) -- node[above=6pt, font=\sffamily\scriptsize\bfseries, text=navy]{Stage 2: data availability (70 held-out statements, 100 verified papers)} ($(e.north east)+(0,6mm)$);
+\end{tikzpicture}}
+\caption{Pipeline and its output on the full corpus (counts are papers). Stage~1 keeps papers likely to report a new LMIC health dataset; stage~2 classifies their data availability. Of the kept papers, 15.2\% have public data, 24.9\% non-public data and 59.9\% unknown availability; DataCards are built for data available on request or under restrictions.}
+\label{fig:pipeline}
+\end{figure*}
+\section{Data}\label{sec:data}
+\textbf{Corpus.} ``Filter~B'' is a PubMed query we designed (\texttt{report/data/filter\_b\_query.txt}). It combines three blocks with AND: health terms (MeSH and free text), signs of a dataset or of primary data collection, and LMIC terms (regions, income-group phrases and about 140 country names in the title, abstract or affiliations). It covers papers with an abstract from 2010 to 17~October 2026 and excludes animal-only studies, reviews, editorials, protocols and preprints. A country name in an affiliation suffices to match, so the query favours recall. We froze the 311,196 PMIDs and downloaded their metadata with the NCBI E-utilities~\cite{sayers2010eutils} (14~December 2026).
+
+\textbf{Annotation.} We labelled 500 papers drawn at random from the corpus: a pilot batch of 200, then 300 more to strengthen the evaluation. A paper is \emph{eligible} if (i)~it concerns human health, including health behaviours and knowledge, attitudes and practices (not surveys of professionals about their work); (ii)~the data were collected in an LMIC according to the World Bank FY2026 classification~\cite{worldbank2026income}, judged by the place of collection and not by the affiliations; and (iii)~the authors collected or assembled a new dataset, not a public database, a named earlier study or routine surveillance data. For each rejected paper, the annotator names the failing criteria. Each author labelled a third of the papers, reviewed by the two others; disagreements were resolved by discussion (no blind double annotation). Four labels were later corrected; all numbers use the corrected labels.
+
+Of the 500 papers, 254 are eligible, 243 are rejected and 3, left undecided, are excluded. Of the rejected papers, health fails for 58, LMIC for 85 and new dataset for 153 (49 fail more than one). We fix a \emph{development} set of 397 papers (203 eligible, including all pilot papers) and a \emph{test} set of 100 papers (51 eligible). For stage~2, we labelled 110 availability statements (40 to build the rules, 70 held out) and verified 100 other full-text papers.
+
+\textbf{Exploration.} Abstracts have the same length in both classes (median 259 words); 66\% of papers have a PubMed Central identifier (an upper bound on open full text). LMIC is the hardest criterion: only 63\% of eligible pilot papers name an LMIC in their title or abstract.
+
+\section{Methods}\label{sec:methods}
+\subsection{Stage 1: screening}
+\textbf{Protocol.} All models use title, abstract, affiliations and MeSH terms. We run 5-fold stratified cross-validation (seed~0) on the development set, with hyperparameters tuned in each training fold by a grid search over 3 inner folds that maximises PR-AUC. The test set is never used to choose a model, a feature or a threshold; it is only evaluated after all choices are frozen.
+
+\textbf{Baselines.} TF-IDF features (unigrams or bigrams, \texttt{min\_df}~$\in\{1,2,5\}$, top 5,000 terms or all) feed a multinomial Naive Bayes ($\alpha\in\{0.01,\dots,1\}$), a logistic regression and a linear SVM ($C\in\{0.01,\dots,10\}$, with or without balanced class weights), and a random forest (300 trees), all from scikit-learn~\cite{pedregosa2011sklearn}. Sentence embeddings (SPECTER2~\cite{singh2023scirepeval}, SetFit~\cite{tunstall2022setfit}) scored below TF-IDF on the pilot papers (PR-AUC 0.65--0.79 vs.\ 0.74--0.79) and were dropped.
+
+\textbf{Feature engineering.} To target the errors of the SVM, we add 20 binary features from regular expressions: names of LMIC and high-income countries, multi-country studies, cues of new data collection, named public databases, and study types that are never eligible (reviews, animal studies, models, case reports).
+
+\textbf{Zero-shot LLM.} Claude Haiku~5.5~\cite{anthropic2026models} receives the three criteria in its prompt, without any labelled example, and returns JSON: a yes/no/uncertain answer with a one-line justification per criterion, the countries of data collection, and an eligibility score in $[0,1]$. Nothing is trained and the prompt (Appendix~\ref{app:prompt}) was frozen before evaluation. The corpus was sent through the Message Batches API.
+
+\textbf{Operating point and metrics.} For a recall target $t$ (95\% or 98\%), the threshold is the highest score that keeps recall $\geq t$. In cross-validation it is set on the training folds and applied to the held-out fold; for the final pipeline, the LLM thresholds (0.20 and 0.05) were set on all 397 development papers and frozen before the test. Our main metric is the \emph{share eliminated}, $(TN+FN)/N$, i.e.\ the reading saved at that recall~\cite{cohen2006reducing}. We also report the PR-AUC (average precision), which summarises ranking quality over all thresholds; a random ranking scores the share of eligible papers, 0.51. Recall intervals are Clopper--Pearson~\cite{clopper1934}; other intervals are bootstrap percentiles.
+
+\textbf{Rejection reasons.} The curator also needs \emph{why} a paper is rejected. We compare the LLM's per-criterion answers with three linear TF-IDF SVMs, one per criterion, each trained on the papers where that criterion is labelled.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Ranking quality on the 397 development papers (5-fold CV, mean $\pm$ std over folds).}
+\label{tab:prauc}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Model & PR-AUC \\
+\midrule
+Random forest, TF-IDF & 0.82 $\pm$ 0.06 \\
+Naive Bayes, TF-IDF & 0.84 $\pm$ 0.03 \\
+Logistic regression, TF-IDF & 0.86 $\pm$ 0.04 \\
+Linear SVM, TF-IDF & 0.860 $\pm$ 0.044 \\
+Linear SVM, TF-IDF + handcrafted features & 0.874 $\pm$ 0.035 \\
+Zero-shot LLM (score) & \textbf{0.923} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Stage 2: data availability}
+For each kept paper with a PubMed Central identifier, we fetch the JATS XML from NCBI in batches of 20, with Europe PMC~\cite{europepmc2015} as fallback. The statement is taken from the first method that succeeds: a section titled or typed ``data availability'', a \texttt{custom-meta} field, a paragraph opening with an inline header, or sentences that look like a statement. Ordered regular expressions then assign one of six categories (\emph{not applicable}, \emph{restricted}, \emph{open}, \emph{in paper}, \emph{on request}, \emph{not available}), or \emph{other} if none matches. We chose rules over a learned model because 110 labelled statements cannot train a 7-class model, and statements are short and formulaic. For the catalogue, categories form three groups: public (open, in paper), non-public (on request, restricted, not available) and unknown (no full text, no statement, other, not applicable). Each DataCard is filled from the article XML and enriched by the same LLM (population, variables, data language), every field being marked as stated, inferred or unknown and backed by a quote checked against the text.
+
+\section{Results}\label{sec:results}
+\subsection{A zero-shot LLM ranks papers best}
+Table~\ref{tab:prauc} shows the progression on the development set. The tuned TF-IDF baselines reach PR-AUC 0.82--0.86. The handcrafted features add $+0.014$ to the SVM and, at the 98\% target, more than halve the eligible papers it misses (9 to 4, feature ablation). The zero-shot LLM ranks best (0.923), and its advantage lies in the high-recall region that matters for screening (Fig.~\ref{fig:pr}).
+
+We found no clear evidence that more labels would close this gap. On a learning curve, the SVM with features gains only $+0.027$ PR-AUC (95\% CI $-0.007$ to $+0.061$) between 200 training papers and all of them. Retraining it on the 197 new papers changes its PR-AUC by $+0.037$ (CI $-0.007$ to $+0.081$, corrected resampled $t$-test~\cite{nadeau2003inference}). We therefore kept the SVM trained on the pilot papers, with its threshold recalibrated on the new ones, as the supervised reference, ``SVM (pilot)''.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_pr_dev.pdf}
+\caption{Precision--recall curves on the development set. The LLM keeps a precision near 0.9 up to a recall of about 0.9, where both SVMs fall below 0.8.}
+\label{fig:pr}
+\end{figure}
+
+\subsection{A third of the papers removed at 98\% recall}
+Table~\ref{tab:work} is the main result. In cross-validation, the LLM eliminates 14--15 points more papers than the SVM at both targets, in 10 of 10 seeds, while missing fewer eligible papers. On the test set, at the 98\% target, it misses none of the 51 eligible papers (recall 1.00, 95\% CI 0.93--1.00) and eliminates 32\% of all papers, against 9\% for the SVM: a paired gain of $+23$ points (CI $+15$ to $+32$). The threshold 0.20 saves 10 more points but loses 2 eligible papers. Two identical LLM runs agree on 96.2\% of decisions (Cohen's $\kappa=0.91$). The LLM's own yes/no verdict is too strict (recall 0.74), so we always use its score. Its errors concentrate on the LMIC criterion: when the abstract does not name the country, it often answers ``uncertain'' and lowers its score, which is why the 0.05 threshold is needed for recall at 98\%.
+We therefore use the LLM score with the 0.05 threshold on the full corpus: at the same recall, it eliminates 3.6 times more papers than the SVM on the test set (32\% vs.\ 9\%) and 1.7 times more in cross-validation (33.2\% vs.\ 19.3\%). A curator thus reads 25\% fewer papers on the test set (68 instead of 91 per 100) and 17\% fewer in cross-validation, for less than US\$0.0002 per paper.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Share of papers eliminated (Elim.) and eligible papers missed at each recall target. Development: thresholds set on the training folds, 5 folds $\times$ 10 seeds, mean (203 eligible). Test: thresholds frozen on all development papers, 100 papers (51 eligible).}
+\label{tab:work}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+& & \multicolumn{2}{c}{Development} & \multicolumn{2}{c}{Test} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Target & Model & Elim. & Missed & Elim. & Missed \\
+\midrule
+95\% & SVM (pilot) & 28.2\% & 10.5 & 20\% & 1 \\
+     & LLM ($\geq$0.20) & \textbf{43.4\%} & 8.2 & \textbf{42\%} & 2 \\
+\midrule
+98\% & SVM (pilot) & 19.3\% & 5.1 & 9\% & 0 \\
+     & LLM ($\geq$0.05) & \textbf{33.2\%} & 4.1 & \textbf{32\%} & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The LLM also explains why a paper is rejected}
+The LLM also explains rejections better (Table~\ref{tab:reasons}). Counting only its ``no'' answers, it finds 68--84\% of the failing criteria with very few false alarms, whereas the per-criterion SVMs miss most health failures, for which only 44 training examples exist. Counting ``uncertain'' as a failure raises the LLM's detection to 86--90\%, but adds 51 false LMIC alarms, mostly on papers where the country is implicit.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Rejection reasons on the development papers: rejected papers whose failing criterion is detected (out of 44, 61 and 123; higher is better) and, in parentheses, eligible papers out of 203 wrongly flagged for that criterion (lower is better).}
+\label{tab:reasons}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & Health & LMIC & New dataset \\
+\midrule
+Per-criterion SVMs & 11 (2) & 38 (6) & 94 (16) \\
+LLM, ``no'' answers & \textbf{30} (2) & \textbf{46} (4) & \textbf{103} (4) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Four in five availability statements correctly classified}
+On the 70 held-out statements, the rules give the right category for 65. On the 100 verified papers, sampled across predicted categories, the pipeline finds the annotated statement in 97 cases and returns the right category end to end in 80; the public/non-public/unknown decision is right in 89. Fig.~\ref{fig:confusion} shows where the errors are: half are statements that match no rule (\emph{other}), and 7 of the 10 wrong categories stay inside the non-public group, so they do not change the three-group decision. Weighting each category by its frequency among the 132,288 full-text papers of the corpus gives an estimated 96.3\% correct three-group decisions. Typical misses are wordings the rules do not cover, such as a repository outside our list (``available from Harvard Dataverse''), ``research data are not shared'', or ``available in the paper'' where the rule expects ``within the paper''.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_confusion_stage2.pdf}
+\caption{Stage 2 on the 100 verified papers: annotated vs.\ predicted category (80 on the diagonal). Most errors fall in \emph{other} or stay within the non-public categories.}
+\label{fig:confusion}
+\end{figure}
+
+\subsection{From 500 annotated papers to 311,196 records}
+On the 497 annotated papers, the threshold 0.05 keeps 251 of the 254 eligible papers and 91 non-eligible ones. These false positives propagate: they receive 38 of the 146 informative availability labels (26\%). The threshold 0.20 removes 52 of them but loses 7 more eligible papers. We use 0.05 by default because a missed dataset is lost for good, whereas an extra paper only costs a curator a few seconds; since the choice is ultimately the laboratory's, we deliver both catalogues.
+
+On the corpus (Fig.~\ref{fig:pipeline}), the LLM excluded 99,636 papers (32.0\%, close to the 31.2\% of the annotated sample, so it behaves the same at scale); 63 papers it could not screen were kept. Its per-criterion answers explain these exclusions (Fig.~\ref{fig:reasons}). The LMIC criterion is the main reason, with a ``no'' for 78.7\% of the excluded papers, as expected from a query that matches country names in affiliations and from the prompt's rule that an unconfirmed country fails the criterion; 49.5\% fail exactly LMIC and new dataset. Only 1,879 (1.9\%) have no ``no'' answer: 1,253 have an ``uncertain'' one, and 626 answer ``yes'' to all three criteria with a score below 0.05, an inconsistency of the LLM output. Availability remains unknown for 59.9\% of the kept papers, mainly because 79,272 have no open full text and 40,974 have no statement. Screening cost US\$56.16 and the LLM enrichment of the DataCards US\$13.41.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5_rejection_reasons.pdf}
+\caption{Reasons for the 99,636 exclusions on the corpus: exclusive combinations of the LLM's ``no'' answers, with count and share of excluded papers. Totals per criterion (overlapping): LMIC 78,392, new dataset 74,365, health 28,757.}
+\label{fig:reasons}
+\end{figure}
+
+\section{Discussion and limitations}
+The LLM works because eligibility requires reasoning that bag-of-words models lack, such as inferring the country from a hospital name, while its zero-shot use avoids our label shortage. Feature engineering helped the SVM but did not close the gap.
+
+The evaluation has limits. The test set served twice (SVM, then LLM), and four labels were corrected afterwards; results were recomputed with unchanged models and thresholds. With 51 eligible test papers, a recall of 1.00 is compatible with 0.93, and recall among the 99,636 excluded papers was not audited. The prompt predates our final rules (it uses the income group at the time of collection and has no KAP rule). One of the 3 eligible papers lost at 0.05, a study from T\"urkiye, is a plain LLM error: it judged an upper-middle-income country not to be an LMIC. Labels come from one annotator per paper with non-blind review, and the LLM enrichment of DataCards was not evaluated. Finally, DataCards describe \emph{predicted} eligible papers (about 1 in 4 is not eligible at 0.05), and ``available on request'' often does not mean obtainable in practice~\cite{gabelica2022many}. Future work could add an LLM for unmatched statements, an audit of excluded papers, and contact with the authors listed in the DataCards.
+
+\section{Conclusion}
+A zero-shot LLM, applied with a recall-oriented threshold, screens a 311,196-paper corpus for about US\$56 (US\$70 including the DataCard enrichment) and removes a third of it without losing eligible test papers, which our supervised baselines could not match. Simple rules then classify most availability statements, so that the main limit to cataloguing LMIC health data is no longer screening but access to the full text: 57\% of kept papers have no readable statement. The resulting 52,078 DataCards give the Global Data Commons a starting point for contacting authors.
+
+\clearpage
+\section*{Ethical risks}
+Our tool decides which studies enter a catalogue of LMIC health data. The main risk is \emph{representation bias}. Studies from some countries, languages or journals are less often open access~\cite{smith2021apc} or less often carry a data availability statement, so the catalogue may under-represent them; screening errors remove eligible LMIC studies entirely. Those affected are LMIC researchers and the communities who provided the data, who may be missing from the catalogue or exposed by it~\cite{serwadda2018open}, and data users, who may take the catalogue as complete. The likelihood is high, because open access and data statements are unevenly distributed across regions; the severity is moderate, because an excluded study is not deleted and can still be found by other means, but it becomes invisible to users of the catalogue.
+
+We measured this risk on the 311,133 screened papers, grouped by the World Bank FY2026 income group~\cite{worldbank2026income} of the country of data collection given by the LLM, using the official country list (Appendix~\ref{app:countries}). Table~\ref{tab:ethics} shows that exclusions grow with income, especially at the strict threshold. Many are correct rejections, but on the annotated papers the strict threshold loses 7 of 160 eligible upper-middle-income studies, against 1 at 0.05. Among kept papers, lower-middle-income studies are the least documented: 67.7\% have an unknown availability. The other papers are outside these groups: 45,857 (14.7\%) give no recognised country, 40,983 only high-income countries and 16,001 countries from different income groups.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Ethics metrics by World Bank income group. Excl.: share of papers excluded; full text and unknown availability among papers kept at 0.05.}
+\label{tab:ethics}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcccc@{}}
+\toprule
+Group & Papers & Excl. 0.05 & Excl. 0.20 & Full text & Unknown \\
+\midrule
+Low & 16,311 & 4.2\% & 12.7\% & 86.0\% & 39.6\% \\
+Lower-middle & 46,199 & 6.2\% & 15.6\% & 65.5\% & 67.7\% \\
+Upper-middle & 145,782 & 8.8\% & 23.3\% & 59.2\% & 59.6\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We took the risk into account in four ways: we recommend the recall-oriented threshold (0.05) and provide both catalogues so that users see what the strict one drops; every card is labelled \emph{predicted eligible}; a missing statement is reported as ``unknown'', never as ``not available''; and author e-mail addresses are kept for internal use. Before release, excluded papers should be audited by income group.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\appendices
+\section{Use of AI tools}\label{app:ai}
+A zero-shot LLM (Claude Haiku~5.5, \texttt{claude-haiku-5-5}, via the Anthropic API) is part of the pipeline: it screens papers and fills free-text fields of the DataCards. AI assistants were also used to help write and review code. All stage-1 eligibility labels were assigned by the authors. The team checked all labels, decisions and results and is responsible for the content.
+
+\section{Reproducibility}
+{\raggedright Code: \url{https://github.com/Agouzzal/light-data-commons}, commit \commithash. All commands run from the repository root (Python 3.14, scikit-learn 1.9.1). Commands marked (paid) call the Anthropic API; LLM answers are cached in \texttt{results/llm\_screening/}.
+\begin{itemize}
+\item Table~\ref{tab:prauc}: \texttt{python -m src.models.\{nb,logreg,rf,svm\}\_tfidf -{}-tuned}; \texttt{python -m src.ablation\_svm\_features}; learning curve: \texttt{python -m src.learning\_curve\_500}.
+\item Table~\ref{tab:work}: \texttt{python -m src.llm\_screening\_eval}; \texttt{python -m src.final\_test}; \texttt{python -m src.llm\_final\_test evaluate}.
+\item Table~\ref{tab:reasons}: \texttt{python -m src.criterion\_models}.
+\item Stage 2: \texttt{python -m src.test\_availability}; end to end: \texttt{python -m src.end\_to\_end\_500}.
+\item Corpus: the PMID list is \texttt{data/filter\_b/pmids.txt}; the exact Filter B query is \texttt{report/data/filter\_b\_query.txt} (its SHA-256 matches the one recorded in \texttt{data/filter\_b/collect.json}). \texttt{python -m src.screen\_filter\_b} (submit is paid), \texttt{python -m src.fetch\_availability\_bulk}, \texttt{python -m src.availability\_decision}, \texttt{python -m src.datacards\_llm} (paid).
+\item Full-corpus numbers, Fig.~\ref{fig:reasons} data and ethics metric (needs \texttt{data/filter\_b/}, writes \texttt{results/corpus/}): \texttt{python report/scripts/corpus\_numbers.py}. Income groups: \texttt{report/data/wb\_income\_fy2026.csv}, from the World Bank historical classification file.
+\item Other report numbers and figures: \texttt{python report/scripts/report\_numbers.py}, then \texttt{python report/scripts/make\_figures.py}.
+\end{itemize}}
+
+\section{Screening prompt}\label{app:prompt}
+The same prompt (\texttt{src/llm\_screening.py}) was used for the annotated papers and the corpus; the answer follows a JSON schema with the three criteria, the countries of data collection, \texttt{eligible} and \texttt{eligibility\_score}.
+\begin{lstlisting}
+System prompt:
+You screen biomedical papers for a catalogue of health datasets from low- and middle-income countries. Decide from the title, abstract, author affiliations and MeSH terms given.
+
+A paper is ELIGIBLE only if all 3 criteria are met; otherwise it is NOT ELIGIBLE.
+
+1. Human health: disease, mental health, nutrition, maternal health, etc.
+   - Participants' own health behaviour counts (hygiene, care-seeking, prevention).
+   - Evaluations of a system, of training, or of medical equipment do not count.
+   - Animals, plants, vectors, soil do not count (not human health).
+2. LMIC: data collected in a low- or middle-income country (World Bank classification at the time of collection).
+   - Only the country of data collection counts, not the authors' affiliations.
+   - Multi-country studies: if most countries are high-income -> not met.
+   - Country cannot be confirmed -> not met.
+3. New dataset: data collected or assembled by the authors (recruitment, survey, records from their own hospitals).
+   - Existing public databases (TCGA, GEO, UK Biobank, DHS, DrugBank...) -> not met.
+   - Sub-analysis of a large, named, previously published study -> not met.
+   - Re-analysis of routine surveillance data -> not met.
+   - The main dataset decides: a study built on a public database with a small local validation -> not met; a study built on its own new data with a small public validation set -> met.
+   - Secondary analysis of the authors' own unnamed study ("we recruited...") -> met.
+
+Whether the data are publicly available is NOT a criterion: ignore it.
+
+For each criterion answer "yes", "no" or "uncertain" with a short justification (one sentence). "eligible" is true only if all three criteria are "yes". "eligibility_score" is your estimate, between 0 and 1, that the paper is eligible.
+
+User message:
+Title: {title}
+Abstract: {abstract}
+Author affiliations: {affiliations or 'not available'}
+MeSH terms: {mesh or 'not available'}
+\end{lstlisting}
+
+\section{Country list corrections}\label{app:countries}
+The country lists of our feature extractor differed from the official FY2026 list for nine LMICs: Iran, Mongolia, Cabo Verde and Samoa are upper-middle, not lower-middle income; Namibia is lower-middle, not upper-middle; the Republic of Congo is lower-middle, not low; Georgia was missing; Ethiopia and Venezuela have no FY2026 group, so we used FY2027. All ethics numbers use the official list.
+
+\end{document}

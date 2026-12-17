@@ -1,0 +1,8 @@
+income_group,eligible_papers,missed_at_0.05,missed_at_0.20,kept_at_0.05,open_full_text,unknown_availability,public,non_public,open_full_text_share,unknown_share
+Low,23,0,0,23,22,8,8,7,0.9565217391304348,0.34782608695652173
+Lower-middle,62,0,1,62,35,40,9,13,0.5645161290322581,0.6451612903225806
+Upper-middle,160,1,7,159,91,97,24,38,0.5723270440251572,0.610062893081761
+High,2,1,1,1,1,0,0,1,1.0,0.0
+Several groups,1,0,0,1,1,0,0,1,1.0,0.0
+Not stated,6,1,1,5,4,1,2,2,0.8,0.2
+All,254,3,10,251,154,146,43,62,0.6135458167330677,0.5816733067729084

@@ -1,6 +1,10 @@
 """
 Comparison of all models at IDENTICAL input: title + abstract.
 
+Historical: results/comparison_title_abstract.csv (cited in the report) was computed
+on the 200 pilot papers (commit cab90ec). On the current data this script uses the
+397 dev papers, needs the SPECTER2 / SetFit dependencies, and overwrites that file.
+
 For the TF-IDF and SPECTER2 models (hand-fixed versions, make_model() of each
 file, NOT modified), on the same 5 outer folds:
 - precision at 90/95/98 % recall (src/recall_targets.py, thresholds chosen on

@@ -10,10 +10,15 @@ their weight, so none of them acts as an exclusion rule.
 The functions are stateless (pure regex on each article): nothing is fitted, so computing
 them inside cross-validation cannot leak information between folds.
 
-Country lists: World Bank income classification, FY2026 snapshot (July 2025), written from
-memory -> CHECK against the official list (and against the LMIC definition used by the
-annotators) before relying on it. Recently reclassified countries (e.g. Russia, Bulgaria,
+Country lists: World Bank income classification, FY2026 snapshot (July 2025), typed by hand.
+Compared with the official FY2026 list (report/data/wb_income_fy2026.csv): Cabo Verde, Iran,
+Mongolia and Samoa are listed lower-middle but are upper-middle; Namibia is listed
+upper-middle but is lower-middle; Congo is listed low but is lower-middle; Georgia is missing;
+Czechia is missing from the high-income list. The lists are left unchanged so that the
+reported results reproduce. Recently reclassified countries (e.g. Russia, Bulgaria,
 Costa Rica, Panama) are borderline: the income group at data-collection time may differ.
+
+Input: one article (title, abstract, affiliations, MeSH). Output: a vector of 0/1 hints.
 """
 import re
 import unicodedata

@@ -17,6 +17,12 @@ Stage evaluate (no API call: the test answers must be cached first with
   exact Clopper-Pearson intervals for recall / false negatives; paired
   bootstrap differences LLM - SVM. Nothing is changed after this evaluation.
 
+Inputs : results/llm_screening/raw_test/*.json (cached answers),
+         results/final_test/final_test_scores.csv, results/models/svm_final_B.json
+Outputs: results/llm_screening/frozen_thresholds.json (freeze, written once),
+         results/llm_screening/final_test/{results,paired_llm_minus_svm,per_paper}.csv
+         and config.json (evaluate)
+
 Usage: python -m src.llm_final_test freeze
        python -m src.llm_final_test evaluate
 """
@@ -42,7 +48,7 @@ RESULTS = f"{OUT}/final_test"
 def freeze():
     if os.path.exists(FROZEN):
         print(f"{FROZEN} exists: kept unchanged")
-        print(open(FROZEN).read())
+        print(open(FROZEN, encoding="utf-8").read())
         return
     dev = load_llm(load_dev())
     assert dev["latency_s"].notna().all(), "missing dev answers"
@@ -55,7 +61,7 @@ def freeze():
               "thresholds": {str(t): float(threshold_for_recall(s, y, t))
                              for t in (0.90, ALT, MAIN)},
               "frozen_at": pd.Timestamp.now().isoformat(timespec="seconds")}
-    with open(FROZEN, "w") as f:
+    with open(FROZEN, "w", encoding="utf-8") as f:
         json.dump(frozen, f, indent=2)
     print(json.dumps(frozen, indent=2))
 
@@ -73,12 +79,12 @@ def metrics(y, s, thr):
 
 
 def evaluate():
-    frozen = json.load(open(FROZEN))
+    frozen = json.load(open(FROZEN, encoding="utf-8"))
     test = load_llm(load_test(), raw=f"{OUT}/raw_test")
     if test["latency_s"].isna().any():
         raise SystemExit("missing test answers: run the LLM on the test papers first")
     svm = pd.read_csv("results/final_test/final_test_scores.csv")
-    svm_thr = json.load(open("results/models/svm_final_B.json"))["thresholds"]
+    svm_thr = json.load(open("results/models/svm_final_B.json", encoding="utf-8"))["thresholds"]
     df = test.merge(svm.rename(columns={"score": "svm_score"})[["pmid", "svm_score"]],
                     on="pmid")
     assert len(df) == 100
@@ -139,7 +145,7 @@ def evaluate():
             "lmic_countries", "hh_why", "lmic_why", "nd_why", "svm_score"]
     df[cols].to_csv(f"{RESULTS}/per_paper.csv", index=False)
     cost = (df["input_tokens"].sum() * 0.10 + df["output_tokens"].sum() * 0.50) / 1e6
-    with open(f"{RESULTS}/config.json", "w") as f:
+    with open(f"{RESULTS}/config.json", "w", encoding="utf-8") as f:
         json.dump({"frozen_thresholds": FROZEN, "svm": "results/models/svm_final_B.json",
                    "bootstrap": {"n": len(boots), "seed": BOOT_SEED},
                    "test_cost_usd": cost, "test_set_uses": "used twice: SVM (A/B), then LLM; recomputed once after a "

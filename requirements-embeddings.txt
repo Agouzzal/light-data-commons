@@ -1,0 +1,7 @@
+# Optional: only for the SPECTER2 / SetFit pilot models (src/models/*_specter2.py, src/models/setfit_minilm.py)
+# and analysis/error_analysis_svm_vs_setfit/ea2.py. Unpinned: the versions used were not recorded.
+# Install with: pip install -r requirements-embeddings.txt
+torch
+transformers
+adapters
+setfit

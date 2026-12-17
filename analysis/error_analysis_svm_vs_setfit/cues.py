@@ -1,4 +1,7 @@
-"""Heuristic cue detectors (analysis only, approximate). One entry per line = one phrase."""
+"""Heuristic cue detectors (analysis only, approximate). One entry per line = one phrase.
+
+Imported by ea2.py; no input or output of its own (see README.md in this folder).
+"""
 import re
 def _phrases(block): return [l.strip() for l in block.strip().splitlines() if l.strip()]
 LMIC = _phrases("""

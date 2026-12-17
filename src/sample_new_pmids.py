@@ -9,8 +9,8 @@ Never overwrites an existing sample.
 
 Usage:
     python src/sample_new_pmids.py --size 300 --seed 2027 \
-        --population ../../all_pmids.txt \
-        --exclude-file ../../p2/data/validation_sample_pmids.txt \
+        --population data/filter_b/pmids.txt \
+        --exclude-file <validation_sample_pmids.txt of the other team project> \
         --out data/new_sample_300_pmids.txt
 Then fetch the metadata (label column left empty, to annotate):
     python src/fetch_pubmed.py --labels data/new_sample_300_labels.csv \

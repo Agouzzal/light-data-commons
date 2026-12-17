@@ -33,7 +33,7 @@ import requests
 
 EUROPEPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/{}/fullTextXML"
 NCBI_PMC = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
-EMAIL = "ilyass.agouzzal@epfl.ch"
+EMAIL = os.environ.get("NCBI_EMAIL", "")  # NCBI asks for a contact e-mail; set NCBI_EMAIL
 RAW_DIR = "data/raw/fulltext"
 PAUSE = 0.3  # stay polite with the API
 

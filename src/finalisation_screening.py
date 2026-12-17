@@ -365,7 +365,7 @@ def main():
     fs.to_csv(f"{OUT}/summary_folds.csv", index=False)
     ps.to_csv(f"{OUT}/summary_pooled.csv", index=False)
     pd_.to_csv(f"{OUT}/paired_differences.csv", index=False)
-    with open(f"{OUT}/config.json", "w") as f:
+    with open(f"{OUT}/config.json", "w", encoding="utf-8") as f:
         json.dump({"model": "src.models.svm_tfidf_hand.make_model(hand=True), "
                             "input model_input(df, with_extra=True)",
                    "original_model": ORIGINAL_MODEL,

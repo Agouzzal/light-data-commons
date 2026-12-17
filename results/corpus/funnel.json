@@ -1,0 +1,106 @@
+{
+ "records": 311196,
+ "unique_pmids": 311196,
+ "status": {
+  "ok": 311133,
+  "in_flight": 47,
+  "no_abstract": 10,
+  "no_metadata": 6
+ },
+ "decision_0.05": {
+  "keep": 211497,
+  "exclude": 99636,
+  "not_screened": 63
+ },
+ "decision_0.20": {
+  "keep": 173736,
+  "exclude": 137397,
+  "not_screened": 63
+ },
+ "kept_0.05_incl_unscreened": 211560,
+ "summary_json": {
+  "n_pmids": 311196,
+  "status": {
+   "ok": 311133,
+   "in_flight": 47,
+   "no_abstract": 10,
+   "no_metadata": 6
+  },
+  "decision": {
+   "keep": 211497,
+   "exclude": 99636,
+   "not_screened": 63
+  },
+  "decision_alt95": {
+   "keep": 173736,
+   "exclude": 137397,
+   "not_screened": 63
+  },
+  "spent_usd_batch_price": 55.8058,
+  "input_tokens": 728980427,
+  "output_tokens": 77427217
+ },
+ "ledger_events": {
+  "submitting": 33,
+  "submitted": 33,
+  "fetched": 32
+ },
+ "ledger_fetched_batches": 32,
+ "stage2_rows": 211560,
+ "stage2_rows_in_kept": 211560,
+ "full_text": 132288,
+ "statement_found": 91314,
+ "statement_source": {
+  "section": 85032,
+  "none": 40974,
+  "inline-header": 3730,
+  "sentence": 2552
+ },
+ "categories": {
+  "no_fulltext: no PMCID": 71331,
+  "on_request": 47845,
+  "not_mentioned": 40974,
+  "in_paper": 17948,
+  "open": 14307,
+  "no_fulltext: PMCID without body": 7941,
+  "other": 4312,
+  "restricted": 4233,
+  "not_applicable": 2152,
+  "not_available": 517
+ },
+ "decision_groups": {
+  "unknown": 126710,
+  "non_public": 52595,
+  "public": 32255
+ },
+ "decision_groups_pct": {
+  "unknown": 59.89,
+  "non_public": 24.86,
+  "public": 15.25
+ },
+ "datacards_on_request_plus_restricted": 52078,
+ "excluded_0.05": 99636,
+ "answers_among_excluded": {
+  "human_health": {
+   "yes": 66682,
+   "no": 28757,
+   "uncertain": 4197
+  },
+  "lmic": {
+   "no": 78392,
+   "uncertain": 14350,
+   "yes": 6894
+  },
+  "new_dataset": {
+   "no": 74365,
+   "yes": 19140,
+   "uncertain": 6131
+  }
+ },
+ "features_vs_wb_differences": 12,
+ "countries_without_fy2026_group_used_fy2027": {
+  "Ethiopia": "L",
+  "Venezuela": "LM"
+ },
+ "papers_with_letter_split_country": 311033
+}
